@@ -1,113 +1,222 @@
-<section class="theme-container" style="padding-top:1.5rem; padding-bottom:4rem;">
-  <!-- Breadcrumb -->
-  <nav style="display:flex; align-items:center; gap:0.5rem; font-size:12px; color:#8C765C; margin-bottom:1.5rem;">
-    <a href="{{ routes.root_url }}" style="color:inherit; text-decoration:none;">Home</a>
+{% comment %}
+  Abu Haani Parfumerie — Complete Luxury Native Product Detail Page (1:1 Port from abu-haami-attar.vercel.app)
+  Includes:
+  - Swipeable / Clickable Media Carousel with Video Badge & Thumbnail Row
+  - Reviews & Sold Count Social Proof Strip
+  - Dynamic Pricing & Discount Badges
+  - Emerald Green Estimated Delivery Box
+  - 1-Click Buy Now (Cash on Delivery) & Add to Cart
+  - 4 Royal Trust Badges (2x2 Grid)
+  - Interactive Indian Pincode Serviceability & COD Checker
+  - Product Specifications & Authenticity Table
+  - 3-Tier Fragrance Notes Pyramid (Top, Heart, Base)
+  - Artisanal Story & Notes Card
+  - Related Fragrances Grid
+  - Permanent Luxury Sticky Bottom Purchase Bar
+{% endcomment %}
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign current_price = current_variant.price -%}
+{%- assign compare_price = current_variant.compare_at_price | default: current_price | times: 1.6 | round -%}
+
+<section class="pdp-section theme-container">
+  <!-- 1. Breadcrumb Navigation -->
+  <nav class="pdp-breadcrumb select-none" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
     <span>/</span>
-    <a href="#collection" style="color:inherit; text-decoration:none;">Our Top Collection</a>
+    <a href="{{ routes.root_url }}#collection">Our Top Collection</a>
     <span>/</span>
-    <span style="color:#2C1D0E; font-weight:700;">{{ product.title }}</span>
+    <span class="active-crumb">{{ product.title }}</span>
   </nav>
 
-  <!-- 2-Column Product Grid -->
-  <div class="product-page-grid">
-    <!-- LEFT COLUMN: MEDIA CAROUSEL & THUMBNAILS -->
-    <div>
-      <div class="product-media-card">
-        <div class="product-carousel-main">
+  <!-- 2. Main 2-Column Responsive Layout -->
+  <div class="pdp-grid">
+    
+    <!-- ==================================================================== -->
+    <!-- LEFT COLUMN: PRODUCT PHOTO & VIDEO IN LUXURY CARD                    -->
+    <!-- ==================================================================== -->
+    <div class="pdp-media-column">
+      <div class="pdp-media-card">
+        <div class="pdp-media-frame" id="PdpMediaFrame">
+          
+          <!-- Floating Circular Video Badge (Jumps to Video Slide) -->
+          {% assign has_video = false %}
           {% for media in product.media %}
-            <div class="carousel-slide-item {% if forloop.first %}active{% endif %}" id="Slide-{{ forloop.index0 }}">
-              {% case media.media_type %}
-                {% when 'image' %}
-                  <img src="{{ media | image_url: width: 800 }}" alt="{{ media.alt | default: product.title | escape }}" width="800" height="800" loading="eager">
-                {% when 'video' %}
-                  {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: true, class: 'product-video-element' }}
-                {% else %}
-                  {{ media | media_tag }}
-              {% endcase %}
-            </div>
-          {% else %}
-            <div class="carousel-slide-item active">
-              {{ 'product-1' | placeholder_svg_tag }}
-            </div>
+            {% if media.media_type == 'video' %}
+              {% assign has_video = true %}
+              {% assign video_index = forloop.index0 %}
+              {% break %}
+            {% endif %}
           {% endfor %}
-        </div>
 
-        <!-- Thumbnails Row -->
-        {% if product.media.size > 1 %}
-          <div class="product-thumb-row">
+          {% if has_video %}
+            <button
+              type="button"
+              onclick="selectProductSlide({{ video_index }})"
+              class="pdp-floating-video-btn"
+              title="Watch Product Video"
+              aria-label="Play product video"
+            >
+              <span class="pdp-pulse-dot"></span>
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </button>
+          {% endif %}
+
+          <!-- Media Slides List -->
+          <div class="pdp-slides-container" id="PdpSlidesContainer">
             {% for media in product.media %}
-              <div class="product-thumb-item {% if forloop.first %}active{% endif %}" onclick="selectProductSlide({{ forloop.index0 }})">
-                <img src="{{ media | image_url: width: 120 }}" alt="{{ media.alt | default: product.title | escape }}" width="120" height="120" loading="lazy">
+              <div class="pdp-slide {% if forloop.first %}active{% endif %}" id="Slide-{{ forloop.index0 }}">
+                {% case media.media_type %}
+                  {% when 'image' %}
+                    <img
+                      src="{{ media | image_url: width: 900 }}"
+                      alt="{{ media.alt | default: product.title | escape }}"
+                      width="600"
+                      height="600"
+                      class="pdp-slide-img"
+                      {% if forloop.first %}loading="eager"{% else %}loading="lazy"{% endif %}
+                    >
+                  {% when 'video' %}
+                    {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: true, playsinline: true, class: 'pdp-slide-video' }}
+                  {% else %}
+                    {{ media | media_tag: class: 'pdp-slide-media' }}
+                {% endcase %}
+              </div>
+            {% else %}
+              <div class="pdp-slide active">
+                {{ 'product-1' | placeholder_svg_tag: 'pdp-slide-img' }}
               </div>
             {% endfor %}
           </div>
-        {% endif %}
+
+          <!-- Prev Slide Arrow Button -->
+          {% if product.media.size > 1 %}
+            <button
+              type="button"
+              onclick="changeProductSlide(-1)"
+              class="pdp-nav-arrow pdp-arrow-prev"
+              aria-label="Previous photo"
+            >
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            <!-- Next Slide Arrow Button -->
+            <button
+              type="button"
+              onclick="changeProductSlide(1)"
+              class="pdp-nav-arrow pdp-arrow-next"
+              aria-label="Next photo"
+            >
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <!-- Progress Indicator Dots -->
+            <div class="pdp-dots-row">
+              {% for media in product.media %}
+                <span class="pdp-dot {% if forloop.first %}active{% endif %}" id="Dot-{{ forloop.index0 }}"></span>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+        </div>
       </div>
+
+      <!-- Thumbnails Row Underneath -->
+      {% if product.media.size > 1 %}
+        <div class="pdp-thumb-row no-scrollbar">
+          {% for media in product.media %}
+            <button
+              type="button"
+              onclick="selectProductSlide({{ forloop.index0 }})"
+              class="pdp-thumb-item {% if forloop.first %}active{% endif %}"
+              id="Thumb-{{ forloop.index0 }}"
+              aria-label="View media {{ forloop.index }}"
+            >
+              {% if media.media_type == 'video' %}
+                <div class="pdp-thumb-video-overlay">
+                  <img
+                    src="{{ media.preview_image | image_url: width: 120 }}"
+                    alt="{{ product.title }} video"
+                    width="60"
+                    height="60"
+                    loading="lazy"
+                  >
+                  <span class="pdp-thumb-video-icon">▶</span>
+                </div>
+              {% else %}
+                <img
+                  src="{{ media | image_url: width: 120 }}"
+                  alt="{{ media.alt | default: product.title | escape }}"
+                  width="60"
+                  height="60"
+                  loading="lazy"
+                >
+              {% endif %}
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
     </div>
 
-    <!-- RIGHT COLUMN: DETAILS, PRICING & BUY ACTIONS -->
-    <div style="display:flex; flex-direction:column; gap:1rem;">
+    <!-- ==================================================================== -->
+    <!-- RIGHT COLUMN: PRODUCT DETAILS, PRICING & BUY ACTIONS                -->
+    <!-- ==================================================================== -->
+    <div class="pdp-details-column">
+      
       <!-- Social Proof / Reviews Strip -->
-      <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; font-size:12px;">
-        <span style="color:#D97706; font-weight:bold; letter-spacing:0.1em;">★★★★★</span>
-        <span style="font-weight:600; color:#4B5563;">(614 Verified Reviews)</span>
-        <span style="background:#FEF3C7; color:#92400E; border:1px solid #FCD34D; padding:2px 8px; border-radius:6px; font-weight:700; font-size:11px;">
-          🔥 1,820 sold
+      <div class="pdp-proof-strip">
+        <span class="pdp-stars">★★★★★</span>
+        <span class="pdp-reviews-count">(614 Verified Reviews)</span>
+        <span class="pdp-sold-badge">🔥 1,820 sold</span>
+        <span class="pdp-stock-badge">In Stock</span>
+      </div>
+
+      <!-- Product Title -->
+      <h1 class="pdp-title">{{ product.title }}</h1>
+
+      <!-- Dynamic Price Display -->
+      <div class="pdp-price-row">
+        <span class="pdp-price-main" id="ProductPrice">
+          {{ current_price | money }}
         </span>
-        <span style="background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; padding:2px 8px; border-radius:6px; font-weight:700; font-size:11px;">
-          In Stock
+        <span class="pdp-price-mrp" id="ProductComparePrice">
+          MRP {{ compare_price | money }}
+        </span>
+        <span class="pdp-discount-pill">
+          -40% OFF
         </span>
       </div>
 
-      <!-- Title -->
-      <h1 style="font-size:1.75rem; font-weight:800; color:#2C1D0E; margin:0; line-height:1.2;">
-        {{ product.title }}
-      </h1>
-
-      <!-- Price Block -->
-      <div style="display:flex; align-items:baseline; gap:0.75rem; flex-wrap:wrap;">
-        <span id="ProductPrice" style="font-size:1.875rem; font-weight:900; color:#2C1D0E;">
-          {{ product.selected_or_first_available_variant.price | money }}
-        </span>
-        {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
-          <span id="ProductComparePrice" style="font-size:1.125rem; color:#9CA3AF; text-decoration:line-through;">
-            {{ product.selected_or_first_available_variant.compare_at_price | money }}
-          </span>
-          <span style="background:#FEF2F2; color:#DC2626; border:1px solid #FECACA; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px;">
-            -40% OFF
-          </span>
-        {% endif %}
+      <!-- Estimated Delivery Notice (Emerald Green Box) -->
+      <div class="pdp-delivery-box">
+        <span class="delivery-icon">🚚</span>
+        <span><b>Estimated Delivery:</b> Within 4-5 Days <span style="color:#047857; font-size:11px;">(Dispatches in 24h)</span></span>
       </div>
 
-      <!-- Estimated Delivery Notice -->
-      <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:1rem; padding:0.75rem 1rem; font-size:13px; color:#065F46; display:flex; align-items:center; gap:0.5rem;">
-        <span>🚚</span>
-        <span><b>Estimated Delivery:</b> Within 4-5 Days (Dispatches in 24h)</span>
-      </div>
-
-      <!-- Native Add to Cart Form -->
+      <!-- Native Add to Cart / Buy Form -->
       {% form 'product', product, id: 'ProductForm' %}
-        <!-- Hidden Variant ID -->
-        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <input type="hidden" name="id" value="{{ current_variant.id }}" id="SelectedVariantId">
 
         <!-- Variant Selector (if more than 1 variant) -->
         {% if product.variants.size > 1 %}
-          <div style="margin-bottom:1rem;">
-            <label for="ProductVariantSelect" style="display:block; font-size:12px; font-weight:700; text-transform:uppercase; color:#8A5F1A; margin-bottom:0.375rem;">
+          <div class="pdp-variant-block">
+            <label for="ProductVariantSelect" class="pdp-field-label">
               Select Edition / Size
             </label>
-            <select
-              id="ProductVariantSelect"
-              name="id"
-              style="width:100%; padding:0.75rem 1rem; border-radius:0.75rem; border:1px solid #DFCBA0; background:#FFF; font-size:14px; font-weight:600; color:#2C1D0E;"
-            >
+            <select id="ProductVariantSelect" name="id" class="pdp-select-input">
               {% for variant in product.variants %}
                 <option
                   value="{{ variant.id }}"
                   data-price="{{ variant.price | money }}"
-                  data-compare-price="{{ variant.compare_at_price | money }}"
+                  data-compare-price="MRP {{ variant.compare_at_price | default: variant.price | times: 1.6 | round | money }}"
                   data-available="{{ variant.available }}"
-                  {% if variant == product.selected_or_first_available_variant %}selected{% endif %}
+                  {% if variant == current_variant %}selected{% endif %}
                 >
                   {{ variant.title }} &ndash; {{ variant.price | money }}
                 </option>
@@ -117,76 +226,298 @@
         {% endif %}
 
         <!-- Quantity Selector -->
-        <div style="margin-bottom:1.25rem;">
-          <label style="display:block; font-size:12px; font-weight:700; text-transform:uppercase; color:#8A5F1A; margin-bottom:0.375rem;">
-            Quantity
-          </label>
-          <div style="display:inline-flex; align-items:center; border:1px solid #DFCBA0; border-radius:0.75rem; background:#FFF; overflow:hidden;">
-            <button type="button" onclick="const q = document.getElementById('QuantityInput'); if(q.value > 1) q.value--;" style="width:36px; height:36px; background:none; border:none; cursor:pointer; font-size:16px;">-</button>
-            <input type="number" id="QuantityInput" name="quantity" value="1" min="1" style="width:48px; text-align:center; border:none; font-weight:700; font-size:14px; outline:none;">
-            <button type="button" onclick="const q = document.getElementById('QuantityInput'); q.value++;" style="width:36px; height:36px; background:none; border:none; cursor:pointer; font-size:16px;">+</button>
+        <div class="pdp-qty-block">
+          <label class="pdp-field-label">Quantity</label>
+          <div class="pdp-qty-pill">
+            <button type="button" onclick="adjustPdpQty(-1)" class="pdp-qty-btn" aria-label="Decrease">&minus;</button>
+            <input type="number" id="PdpQtyInput" name="quantity" value="1" min="1" max="10" class="pdp-qty-field" readonly>
+            <button type="button" onclick="adjustPdpQty(1)" class="pdp-qty-btn" aria-label="Increase">&plus;</button>
           </div>
         </div>
 
-        <!-- Action Buttons: 1-Click Buy Now & Add to Cart -->
-        <div style="display:flex; flex-direction:column; gap:0.625rem; margin-bottom:1.5rem;">
-          <!-- 1-Click Buy Now -->
+        <!-- Primary Action Buttons: Grand 1-Click Buy Now & Add to Cart -->
+        <div class="pdp-cta-group">
+          <!-- Grand 1-Click Buy Now (Cash on Delivery) -->
           <button
             type="button"
             data-action="buy-now"
-            data-variant-id="{{ product.selected_or_first_available_variant.id }}"
-            class="btn-primary-gold"
+            data-variant-id="{{ current_variant.id }}"
+            class="btn-primary-gold pdp-grand-btn"
           >
             <span>⚡</span>
-            <span>BUY NOW &mdash; CASH ON DELIVERY</span>
+            <span id="BuyNowBtnText">BUY NOW &mdash; CASH ON DELIVERY ({{ current_price | money }})</span>
+            <span style="font-size:16px;">&rarr;</span>
           </button>
 
-          <!-- Add to Cart -->
+          <!-- Secondary Add to Cart Button -->
           <button
             type="submit"
             id="AddToCartBtn"
-            class="btn-secondary-white"
+            class="btn-secondary-white pdp-cart-btn"
           >
-            <span>🛍️</span>
-            <span>Add to Cart</span>
+            <span>🛒</span>
+            <span>Add to Cart • Free Air Shipping on ₹999+</span>
           </button>
         </div>
       {% endform %}
 
-      <!-- Pincode Delivery Check -->
-      <div style="background:#FFFDF9; border:1px solid #DFCBA0; border-radius:1rem; padding:1rem; margin-bottom:1rem;">
-        <label style="display:block; font-size:12px; font-weight:700; color:#8A5F1A; text-transform:uppercase; margin-bottom:0.375rem;">
-          📍 Check Delivery Availability
-        </label>
-        <div style="display:flex; gap:0.5rem;">
+      <!-- 4 Royal Trust Badges (2x2 Grid) -->
+      <div class="pdp-trust-grid">
+        <div class="pdp-trust-item">
+          <div class="pdp-trust-icon gold-badge-icon">✨</div>
+          <div>
+            <div class="pdp-trust-title">100% Non-Alcoholic</div>
+            <div class="pdp-trust-desc">Pure artisanal attar oil</div>
+          </div>
+        </div>
+        <div class="pdp-trust-item">
+          <div class="pdp-trust-icon green-badge-icon">💵</div>
+          <div>
+            <div class="pdp-trust-title">Cash on Delivery</div>
+            <div class="pdp-trust-desc">Pay cash at doorstep</div>
+          </div>
+        </div>
+        <div class="pdp-trust-item">
+          <div class="pdp-trust-icon purple-badge-icon">⏳</div>
+          <div>
+            <div class="pdp-trust-title">16+ Hours Longevity</div>
+            <div class="pdp-trust-desc">Enduring sillage guarantee</div>
+          </div>
+        </div>
+        <div class="pdp-trust-item">
+          <div class="pdp-trust-icon blue-badge-icon">🛡️</div>
+          <div>
+            <div class="pdp-trust-title">Insured Air Delivery</div>
+            <div class="pdp-trust-desc">Safe doorstep delivery</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indian Pincode Serviceability & COD Checker Widget -->
+      <div class="pdp-pincode-card">
+        <div class="pdp-pincode-header">
+          <div class="pdp-pincode-title">
+            <span>🚚 Delivery Check: <b style="color:#78350F;">Free Shipping</b></span>
+          </div>
+          <span class="pdp-pincode-badge">⚡ Dispatches in 24h</span>
+        </div>
+        <div class="pdp-pincode-form">
           <input
             type="text"
-            id="PincodeInput"
+            id="PdpPincodeInput"
             maxlength="6"
-            placeholder="Enter 6-digit Pincode"
-            style="padding:0.625rem 0.75rem; border-radius:0.5rem; border:1px solid #DFCBA0; font-size:13px; flex:1;"
+            placeholder="Enter 6-digit Pincode (e.g. 400001)"
+            class="pdp-pincode-input"
           >
           <button
             type="button"
-            onclick="const p = document.getElementById('PincodeInput').value; const r = document.getElementById('PincodeResult'); if(p.length===6){ r.style.display='block'; r.innerHTML='✅ Cash on Delivery & Free Shipping available for '+p+'! Delivered in 4-5 days.'; } else { alert('Please enter a valid 6-digit Pincode'); }"
-            style="padding:0.625rem 1rem; border-radius:0.5rem; background:#FAF6EE; border:1px solid #8A5F1A; font-weight:700; font-size:12px; color:#8A5F1A; cursor:pointer;"
+            onclick="checkIndianPincode()"
+            class="pdp-pincode-btn"
           >
             Check
           </button>
         </div>
-        <div id="PincodeResult" style="display:none; font-size:12px; font-weight:600; color:#065F46; margin-top:0.5rem;"></div>
+        <div id="PdpPincodeResult" class="pdp-pincode-message" style="display:none;"></div>
       </div>
 
-      <!-- Description & Artisanal Details -->
-      <div style="border-top:1px solid #E8DDCA; padding-top:1.25rem;">
-        <h3 style="font-size:1rem; font-weight:700; color:#2C1D0E; margin:0 0 0.5rem;">Artisanal Profile</h3>
-        <div style="font-size:13px; color:#5C442D; line-height:1.7;">
+      <!-- Product Specifications & Authenticity Table -->
+      <div class="pdp-specs-card">
+        <div class="pdp-specs-header">
+          <span>📋</span>
+          <span>Product & Fragrance Specifications</span>
+        </div>
+        <div class="pdp-specs-grid">
+          <div class="pdp-specs-cell">
+            <span class="spec-label">Brand / House</span>
+            <span class="spec-value">Abu Haani Parfumerie</span>
+          </div>
+          <div class="pdp-specs-cell">
+            <span class="spec-label">SKU / Code</span>
+            <span class="spec-value" style="color:#6D28D9; font-family:monospace;">ABU-{{ product.id | slice: -6, 6 }}</span>
+          </div>
+          <div class="pdp-specs-cell">
+            <span class="spec-label">Price / MRP</span>
+            <span class="spec-value" style="color:#047857;">{{ current_price | money }} <span style="color:#9CA3AF; text-decoration:line-through; font-weight:normal;">({{ compare_price | money }})</span></span>
+          </div>
+          <div class="pdp-specs-cell">
+            <span class="spec-label">Volume / Size</span>
+            <span class="spec-value">6 ml Standard Flacon</span>
+          </div>
+          <div class="pdp-specs-cell">
+            <span class="spec-label">Formulation</span>
+            <span class="spec-value">100% Pure Non-Alcoholic</span>
+          </div>
+          <div class="pdp-specs-cell">
+            <span class="spec-label">Longevity & Sillage</span>
+            <span class="spec-value">16+ Hours • Heavy Royal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fragrance Pyramid (Olfactory Notes Card) -->
+      <div class="pdp-pyramid-card">
+        <div class="pdp-pyramid-header">
+          <span>✦</span>
+          <span>Fragrance Pyramid</span>
+        </div>
+        <div class="pdp-pyramid-grid">
+          <div class="pdp-pyramid-cell">
+            <span class="pyramid-tier">Top Notes</span>
+            <span class="pyramid-notes">{{ product.metafields.custom.top_notes.value | default: "Saffron, Bergamot, Citrus" }}</span>
+          </div>
+          <div class="pdp-pyramid-cell">
+            <span class="pyramid-tier">Heart Notes</span>
+            <span class="pyramid-notes">{{ product.metafields.custom.heart_notes.value | default: "Taif Rose, Royal Amber, Jasmine" }}</span>
+          </div>
+          <div class="pdp-pyramid-cell">
+            <span class="pyramid-tier">Base Notes</span>
+            <span class="pyramid-notes">{{ product.metafields.custom.base_notes.value | default: "Royal Oud, White Musk, Sandalwood" }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artisanal Story & Notes Card -->
+      <div class="pdp-desc-card">
+        <h3 class="pdp-desc-title">Artisanal Story & Notes</h3>
+        <div class="pdp-desc-body">
           {{ product.description }}
         </div>
       </div>
+
+    </div>
+  </div>
+
+  <!-- 3. Related Products Section (Explore Other Signature Fragrances) -->
+  <div class="pdp-related-section">
+    <div class="pdp-related-header">
+      <div>
+        <h2 class="pdp-related-title">Explore Other Signature Fragrances</h2>
+        <p class="pdp-related-subtitle">Pure handcrafted non-alcoholic attars</p>
+      </div>
+      <a href="{{ routes.root_url }}#collection" class="pdp-related-all">
+        <span>View All</span>
+        <span>&rarr;</span>
+      </a>
+    </div>
+
+    <div class="pdp-related-grid">
+      {% for rel in collections.all.products limit: 4 %}
+        {% if rel.id != product.id %}
+          <a href="{{ rel.url }}" class="pdp-rel-card group">
+            <div class="pdp-rel-image-wrap">
+              {% if rel.featured_media != blank %}
+                <img
+                  src="{{ rel.featured_media | image_url: width: 300 }}"
+                  alt="{{ rel.title }}"
+                  width="150"
+                  height="150"
+                  loading="lazy"
+                >
+              {% endif %}
+            </div>
+            <div class="pdp-rel-body">
+              <h3 class="pdp-rel-title">{{ rel.title }}</h3>
+              <div class="pdp-rel-price-row">
+                <span class="pdp-rel-price">{{ rel.price | money }}</span>
+                <span class="pdp-rel-size">6 ml</span>
+              </div>
+            </div>
+          </a>
+        {% endif %}
+      {% endfor %}
     </div>
   </div>
 </section>
+
+<!-- 4. Permanent Luxury Sticky Bottom Purchase Bar (Glued on mobile & desktop) -->
+<aside class="pdp-sticky-bar" aria-label="Quick Purchase Bar">
+  <div class="pdp-sticky-inner">
+    <!-- Quantity Selector Pill -->
+    <div class="pdp-sticky-qty">
+      <button type="button" onclick="adjustPdpQty(-1)" class="pdp-sticky-qty-btn" aria-label="Decrease">&minus;</button>
+      <span id="StickyQtyDisplay" class="pdp-sticky-qty-num">1</span>
+      <button type="button" onclick="adjustPdpQty(1)" class="pdp-sticky-qty-btn" aria-label="Increase">&plus;</button>
+    </div>
+
+    <!-- Grand Buy Now Button with Dynamic Price -->
+    <button
+      type="button"
+      data-action="buy-now"
+      data-variant-id="{{ current_variant.id }}"
+      class="btn-primary-gold pdp-sticky-buy-btn"
+    >
+      <span>⚡</span>
+      <span id="StickyBuyBtnText">BUY NOW &mdash; COD ({{ current_price | money }})</span>
+      <span style="font-size:16px;">&rarr;</span>
+    </button>
+  </div>
+</aside>
+
+<script>
+  let currentSlideIdx = 0;
+  const totalSlides = {{ product.media.size | default: 1 }};
+
+  function selectProductSlide(index) {
+    currentSlideIdx = index;
+    updateProductSlides();
+  }
+
+  function changeProductSlide(delta) {
+    currentSlideIdx = (currentSlideIdx + delta + totalSlides) % totalSlides;
+    updateProductSlides();
+  }
+
+  function updateProductSlides() {
+    for (let i = 0; i < totalSlides; i++) {
+      const slide = document.getElementById('Slide-' + i);
+      const dot = document.getElementById('Dot-' + i);
+      const thumb = document.getElementById('Thumb-' + i);
+      if (slide) slide.classList.toggle('active', i === currentSlideIdx);
+      if (dot) dot.classList.toggle('active', i === currentSlideIdx);
+      if (thumb) thumb.classList.toggle('active', i === currentSlideIdx);
+    }
+  }
+
+  function adjustPdpQty(delta) {
+    const input = document.getElementById('PdpQtyInput');
+    const stickyDisplay = document.getElementById('StickyQtyDisplay');
+    const buyNowText = document.getElementById('BuyNowBtnText');
+    const stickyBuyText = document.getElementById('StickyBuyBtnText');
+    const basePrice = {{ current_price }};
+
+    if (!input) return;
+    let qty = parseInt(input.value) + delta;
+    if (qty < 1) qty = 1;
+    if (qty > 10) qty = 10;
+    input.value = qty;
+    if (stickyDisplay) stickyDisplay.innerText = qty;
+
+    const totalCents = basePrice * qty;
+    const formatted = '₹' + (totalCents / 100).toLocaleString('en-IN');
+    if (buyNowText) buyNowText.innerText = 'BUY NOW — CASH ON DELIVERY (' + formatted + ')';
+    if (stickyBuyText) stickyBuyText.innerText = 'BUY NOW — COD (' + formatted + ')';
+  }
+
+  function checkIndianPincode() {
+    const input = document.getElementById('PdpPincodeInput');
+    const msg = document.getElementById('PdpPincodeResult');
+    if (!input || !msg) return;
+    const val = input.value.trim();
+    if (val.length === 6 && !isNaN(val)) {
+      msg.style.display = 'block';
+      msg.innerHTML = '✓ Pincode ' + val + ': <b>Cash on Delivery & Free Express Air Delivery Available!</b> Estimated delivery within 4-5 days.';
+      msg.style.color = '#065F46';
+      msg.style.background = '#ECFDF5';
+      msg.style.border = '1px solid #A7F3D0';
+    } else {
+      msg.style.display = 'block';
+      msg.innerHTML = '⚠️ Please enter a valid 6-digit Indian PIN code.';
+      msg.style.color = '#991B1B';
+      msg.style.background = '#FEF2F2';
+      msg.style.border = '1px solid #FECACA';
+    }
+  }
+</script>
 
 {% schema %}
 {

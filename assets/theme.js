@@ -271,24 +271,31 @@ function initVariantSelection() {
     const priceEl = document.getElementById('ProductPrice');
     const compareEl = document.getElementById('ProductComparePrice');
     const submitBtn = document.getElementById('AddToCartBtn');
-    const buyNowBtn = document.querySelector('[data-action="buy-now"]');
+    const buyNowBtns = document.querySelectorAll('[data-action="buy-now"]');
+    const hiddenId = document.getElementById('SelectedVariantId');
+    const buyNowText = document.getElementById('BuyNowBtnText');
+    const stickyBuyText = document.getElementById('StickyBuyBtnText');
 
     if (priceEl && price) priceEl.innerText = price;
     if (compareEl && comparePrice) compareEl.innerText = comparePrice;
+    if (hiddenId) hiddenId.value = selectedOption.value;
+
+    if (buyNowText && price) buyNowText.innerText = `BUY NOW — CASH ON DELIVERY (${price})`;
+    if (stickyBuyText && price) stickyBuyText.innerText = `BUY NOW — COD (${price})`;
 
     if (submitBtn) {
       if (available) {
         submitBtn.disabled = false;
-        submitBtn.innerText = 'Add to Cart';
+        submitBtn.innerHTML = '<span>🛒</span><span>Add to Cart • Free Air Shipping on ₹999+</span>';
       } else {
         submitBtn.disabled = true;
-        submitBtn.innerText = 'Sold Out';
+        submitBtn.innerHTML = '<span>Sold Out</span>';
       }
     }
 
-    if (buyNowBtn) {
-      buyNowBtn.disabled = !available;
-      buyNowBtn.setAttribute('data-variant-id', selectedOption.value);
-    }
+    buyNowBtns.forEach(btn => {
+      btn.disabled = !available;
+      btn.setAttribute('data-variant-id', selectedOption.value);
+    });
   });
 }
