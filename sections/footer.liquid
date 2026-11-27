@@ -1,0 +1,122 @@
+<footer class="site-footer">
+  <div class="theme-container">
+    <!-- 1. TOP 4 TRUST GUARANTEE CARDS -->
+    <div class="footer-trust-grid">
+      <!-- Badge 1: 100% Authentic -->
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <div style="width:40px; height:40px; border-radius:9999px; background:#FAF0D8; border:1px solid #E5CCA0; display:flex; align-items:center; justify-content:center; color:#8A5F1A; flex-shrink:0;">
+          🛡️
+        </div>
+        <div>
+          <p style="margin:0; font-size:13px; font-weight:700; color:#2C1D0E;">100% Alcohol-Free</p>
+          <p style="margin:0; font-size:11px; color:#735A42;">Pure Artisanal Oil</p>
+        </div>
+      </div>
+
+      <!-- Badge 2: Fast Delivery -->
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <div style="width:40px; height:40px; border-radius:9999px; background:#FAF0D8; border:1px solid #E5CCA0; display:flex; align-items:center; justify-content:center; color:#8A5F1A; flex-shrink:0;">
+          🚚
+        </div>
+        <div>
+          <p style="margin:0; font-size:13px; font-weight:700; color:#2C1D0E;">Fast Air Delivery</p>
+          <p style="margin:0; font-size:11px; color:#735A42;">Within 4-5 Days All-India</p>
+        </div>
+      </div>
+
+      <!-- Badge 3: Cash on Delivery -->
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <div style="width:40px; height:40px; border-radius:9999px; background:#FAF0D8; border:1px solid #E5CCA0; display:flex; align-items:center; justify-content:center; color:#8A5F1A; flex-shrink:0;">
+          💵
+        </div>
+        <div>
+          <p style="margin:0; font-size:13px; font-weight:700; color:#2C1D0E;">Cash on Delivery</p>
+          <p style="margin:0; font-size:11px; color:#735A42;">Pay at Doorstep Safely</p>
+        </div>
+      </div>
+
+      <!-- Badge 4: Concierge Support -->
+      <div style="display:flex; align-items:center; gap:0.75rem;">
+        <div style="width:40px; height:40px; border-radius:9999px; background:#FAF0D8; border:1px solid #E5CCA0; display:flex; align-items:center; justify-content:center; color:#8A5F1A; flex-shrink:0;">
+          ✨
+        </div>
+        <div>
+          <p style="margin:0; font-size:13px; font-weight:700; color:#2C1D0E;">Dedicated Support</p>
+          <p style="margin:0; font-size:11px; color:#735A42;">Mon-Sun (10 AM &ndash; 9 PM)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. MAIN 4-COLUMN FOOTER LINKS & NEWSLETTER -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:2rem; margin-bottom:2.5rem;">
+      <!-- Brand & Heritage -->
+      <div>
+        <a href="/" style="display:inline-block; margin-bottom:1rem;">
+          <img src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name }}" width="130" height="42">
+        </a>
+        <p style="font-size:12px; color:#735A42; line-height:1.6; margin:0;">
+          Purveyors of pure non-alcoholic artisanal attars and rare oriental perfumes. Handcrafted using ancient royal hydro-distillation traditions for an enduring 14-18 hour sillage.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#8A5F1A; margin:0 0 1rem;">
+          Explore
+        </h4>
+        <ul style="list-style:none; padding:0; margin:0; font-size:13px; display:flex; flex-direction:column; gap:0.5rem;">
+          <li><a href="#collection" style="color:#5C442D; text-decoration:none;">Our Top Collection</a></li>
+          <li><a href="/pages/about" style="color:#5C442D; text-decoration:none;">Our Heritage & Story</a></li>
+          <li><a href="/policies/shipping-policy" style="color:#5C442D; text-decoration:none;">Shipping Policy</a></li>
+          <li><a href="/policies/refund-policy" style="color:#5C442D; text-decoration:none;">Returns & Exchanges</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter Signup -->
+      <div>
+        <h4 style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#8A5F1A; margin:0 0 1rem;">
+          Royal Newsletter
+        </h4>
+        <p style="font-size:12px; color:#735A42; margin:0 0 0.75rem;">
+          Subscribe to receive private announcements of rare seasonal harvests and collector editions.
+        </p>
+
+        {% form 'customer' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div style="display:flex; gap:0.5rem;">
+            <input
+              type="email"
+              name="contact[email]"
+              placeholder="Your email address"
+              required
+              style="padding:0.625rem 0.75rem; border-radius:0.5rem; border:1px solid #DFCBA0; background:#FFF; font-size:12px; flex:1; outline:none;"
+            >
+            <button
+              type="submit"
+              class="gold-bg-gradient"
+              style="padding:0.625rem 1rem; border-radius:0.5rem; border:1px solid #F3E3B6; font-size:12px; font-weight:700; color:#1A1208; cursor:pointer;"
+            >
+              Join
+            </button>
+          </div>
+          {% if form.posted_successfully? %}
+            <p style="color:#065F46; font-size:11px; margin-top:0.5rem; font-weight:600;">Thank you for subscribing to Abu Haani.</p>
+          {% endif %}
+        {% endform %}
+      </div>
+    </div>
+
+    <!-- 3. COPYRIGHT BAR -->
+    <div style="padding-top:1.5rem; border-top:1px solid #DFCBA0; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; font-size:11px; color:#8C765C;">
+      <p style="margin:0;">&copy; {{ 'now' | date: '%Y' }} Abu Haani Parfumerie. All rights reserved.</p>
+      <p style="margin:0;">100% Artisanal &bull; Made in India &bull; Pure Attar Oils</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": []
+}
+{% endschema %}

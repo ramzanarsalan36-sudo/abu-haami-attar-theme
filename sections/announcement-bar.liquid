@@ -1,0 +1,74 @@
+<div class="announcement-bar" role="region" aria-label="Announcement">
+  <div class="animate-marquee-scroll">
+    <!-- Loop 1 -->
+    {% for block in section.blocks %}
+      <div class="announcement-item">
+        <span style="color:#8F6614; font-size:12px;">✦</span>
+        <span>{{ block.settings.text }}</span>
+      </div>
+    {% endfor %}
+
+    <!-- Loop 2 (for smooth infinite scroll) -->
+    {% for block in section.blocks %}
+      <div class="announcement-item">
+        <span style="color:#8F6614; font-size:12px;">✦</span>
+        <span>{{ block.settings.text }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Ticker Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Announcement Text",
+          "default": "Free Insured Courier Across India on Orders ₹999+"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "announcement",
+        "settings": {
+          "text": "Free Insured Courier Across India on Orders ₹999+"
+        }
+      },
+      {
+        "type": "announcement",
+        "settings": {
+          "text": "100% Pure Non-Alcoholic Artisanal Attar"
+        }
+      },
+      {
+        "type": "announcement",
+        "settings": {
+          "text": "Long-Lasting 16+ Hours Royal Longevity"
+        }
+      },
+      {
+        "type": "announcement",
+        "settings": {
+          "text": "Cash on Delivery Available"
+        }
+      },
+      {
+        "type": "announcement",
+        "settings": {
+          "text": "Handcrafted by Master Perfumers"
+        }
+      }
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,58 @@
+<section class="hero-video-section">
+  <a href="{{ section.settings.link | default: '#collection' }}" class="hero-video-wrapper" style="display:block; text-decoration:none;" title="Explore Our Top Collection">
+    {% if section.settings.video_url != blank %}
+      <video
+        src="{{ section.settings.video_url }}"
+        poster="{{ section.settings.poster | image_url: width: 1200 }}"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="metadata"
+        class="hero-video"
+      ></video>
+    {% else %}
+      <video
+        src="https://cdn.shopify.com/videos/c/vp/8d944a00be3d4e40ac3cbb02298486a6/8d944a00be3d4e40ac3cbb02298486a6.HD-720p-4.5Mbps-101667455.mp4"
+        poster="https://cdn.shopify.com/s/files/1/0852/1826/3299/files/AttarImages_15__jpg.jpg?v=1794904976"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="metadata"
+        class="hero-video"
+      ></video>
+    {% endif %}
+  </a>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Video Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video Direct MP4 URL",
+      "default": "https://cdn.shopify.com/videos/c/vp/8d944a00be3d4e40ac3cbb02298486a6/8d944a00be3d4e40ac3cbb02298486a6.HD-720p-4.5Mbps-101667455.mp4",
+      "info": "Paste a direct MP4 link hosted on Shopify Files"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Video Poster Image"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Banner Click Destination",
+      "info": "Link to collection or product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Video Banner"
+    }
+  ]
+}
+{% endschema %}

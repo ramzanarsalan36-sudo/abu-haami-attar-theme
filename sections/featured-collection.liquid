@@ -1,0 +1,90 @@
+<section id="collection" class="theme-container" style="padding-top:2.5rem; padding-bottom:3.5rem;">
+  <!-- Section Header -->
+  <div style="text-align:center; max-width:640px; margin:0 auto 2rem;">
+    <div style="display:inline-flex; align-items:center; gap:0.5rem; padding:0.25rem 0.75rem; border-radius:9999px; background:#FAF0D8; border:1px solid #E5CCA0; font-size:11px; font-weight:700; color:#8A5F1A; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.5rem;">
+      <span>✦</span>
+      <span>{{ section.settings.badge | default: "Royal Artisanal Attars" }}</span>
+    </div>
+
+    <h2 style="font-size:1.75rem; font-weight:800; color:#2C1D0E; margin:0 0 0.5rem; font-family:'Playfair Display', serif;">
+      {{ section.settings.title | default: "Our Top Collection" }}
+    </h2>
+
+    <p style="font-size:0.875rem; color:#735A42; margin:0; line-height:1.5;">
+      {{ section.settings.subtitle | default: "100% pure, alcohol-free oriental fragrances distilled with authentic heritage craftsmanship." }}
+    </p>
+  </div>
+
+  <!-- Products Grid -->
+  {%- assign target_collection = section.settings.collection -%}
+  {%- if target_collection != blank and target_collection.products.size > 0 -%}
+    <div class="collection-grid">
+      {% for product in target_collection.products limit: section.settings.products_to_show %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    </div>
+  {%- else -%}
+    <div class="collection-grid">
+      {% for product in collections.all.products limit: section.settings.products_to_show %}
+        {% render 'product-card', product: product %}
+      {% else %}
+        {% for i in (1..6) %}
+          <div class="product-card">
+            <div class="product-card-image-wrap">
+              {{ 'product-' | append: i | placeholder_svg_tag: 'product-card-image' }}
+            </div>
+            <div class="product-card-body">
+              <h3 class="product-card-title">Artisanal Attar Sample</h3>
+              <div class="product-card-price-row">₹599</div>
+            </div>
+          </div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Small Top Badge",
+      "default": "Royal Artisanal Attars"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Our Top Collection"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "100% pure, alcohol-free oriental fragrances distilled with authentic heritage craftsmanship."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6,
+      "label": "Maximum products to show"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection"
+    }
+  ]
+}
+{% endschema %}

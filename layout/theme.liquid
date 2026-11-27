@@ -1,0 +1,61 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#FAF6EE">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {{ content_for_header }}
+
+    <!-- Theme Custom CSS -->
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+    <!-- Theme Custom JavaScript -->
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  </head>
+
+  <body class="template-{{ template.name | handle }}">
+    <!-- 1. Top Announcement Marquee Ticker -->
+    {% section 'announcement-bar' %}
+
+    <!-- 2. Main Luxury Header & Navigation -->
+    {% section 'header' %}
+
+    <!-- 3. Dynamic Page Content -->
+    <main id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    <!-- 4. Luxury Footer & Trust Badges -->
+    {% section 'footer' %}
+
+    <!-- 5. Slide-out Navigation Drawer -->
+    {% render 'menu-drawer' %}
+
+    <!-- 6. Slide-out AJAX Cart Drawer -->
+    {% render 'cart-drawer' %}
+
+    <!-- 7. Instant Search Modal -->
+    {% render 'search-modal' %}
+
+    <!-- 8. Shared Modal Backdrop -->
+    <div id="DrawerBackdrop" class="drawer-backdrop"></div>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+<div id="CartDrawer" class="side-drawer" aria-hidden="true">
+  <!-- Drawer Header -->
+  <div class="drawer-header">
+    <div style="display:flex; align-items:center; gap:0.5rem;">
+      <span style="color:#8A5F1A; font-size:1.125rem;">🛍️</span>
+      <h3 style="margin:0; font-size:1rem; font-weight:800; color:#2C1D0E;">Your Fragrance Bag</h3>
+    </div>
+
+    <button type="button" data-action="close-cart" class="icon-button" aria-label="Close cart">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Drawer Body -->
+  <div class="drawer-body">
+    <!-- Empty State -->
+    <div id="CartDrawerEmpty" style="display:none; text-align:center; padding:3rem 1rem;">
+      <p style="font-size:2rem; margin-bottom:0.5rem;">🛍️</p>
+      <h4 style="margin:0 0 0.5rem; font-size:1.125rem; font-weight:700; color:#2C1D0E;">Your bag is empty</h4>
+      <p style="margin:0 0 1.5rem; font-size:0.875rem; color:#735A42;">Explore our royal artisanal attar collection.</p>
+      <a href="#collection" data-action="close-cart" class="btn-primary-gold" style="text-decoration:none; display:inline-flex;">
+        Explore Attars
+      </a>
+    </div>
+
+    <!-- Active Cart Items List -->
+    <div id="CartDrawerItems"></div>
+  </div>
+
+  <!-- Drawer Footer (Subtotal & Checkout) -->
+  <div id="CartDrawerFooter" style="padding:1.25rem; border-top:1px solid #E8DDCA; background:#FFFDF9;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+      <span style="font-size:0.875rem; font-weight:600; color:#735A42;">Estimated Subtotal</span>
+      <span id="CartDrawerSubtotal" style="font-size:1.25rem; font-weight:900; color:#2C1D0E;">₹0</span>
+    </div>
+
+    <a href="/checkout" class="btn-primary-gold" style="text-decoration:none; text-align:center; display:flex;">
+      <span>PROCEED TO CHECKOUT</span>
+      <span>&rarr;</span>
+    </a>
+  </div>
+</div>

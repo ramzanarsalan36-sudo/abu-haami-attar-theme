@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "hero_video": {
+      "type": "hero-video",
+      "settings": {
+        "video_url": "https://cdn.shopify.com/videos/c/vp/8d944a00be3d4e40ac3cbb02298486a6/8d944a00be3d4e40ac3cbb02298486a6.HD-720p-4.5Mbps-101667455.mp4"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "badge": "Royal Artisanal Attars",
+        "title": "Our Top Collection",
+        "subtitle": "100% pure, alcohol-free oriental fragrances distilled with authentic heritage craftsmanship.",
+        "products_to_show": 6
+      }
+    }
+  },
+  "order": [
+    "hero_video",
+    "featured_collection"
+  ]
+}

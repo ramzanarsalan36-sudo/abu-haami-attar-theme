@@ -1,0 +1,51 @@
+{% comment %}
+  Abu Haani Product Card Snippet
+  Accepts:
+  - product: {Object} Product Liquid object
+{% endcomment %}
+
+<a href="{{ product.url }}" class="product-card group">
+  <!-- 1. Full-Fit Product Image Frame -->
+  <div class="product-card-image-wrap">
+    {% if product.featured_media != blank %}
+      <img
+        src="{{ product.featured_media | image_url: width: 600 }}"
+        alt="{{ product.featured_media.alt | default: product.title | escape }}"
+        loading="lazy"
+        width="600"
+        height="600"
+        class="product-card-image"
+      >
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'product-card-image' }}
+    {% endif %}
+  </div>
+
+  <!-- 2. Product Information -->
+  <div class="product-card-body">
+    <div>
+      <h3 class="product-card-title">
+        {{ product.title }}
+      </h3>
+
+      <div class="product-card-price-row">
+        <span style="color:#B88325;">✦</span>
+        <span>{{ product.price | money }}</span>
+        {% if product.compare_at_price > product.price %}
+          <span style="font-size:11px; color:#8C765C; text-decoration:line-through; font-weight:normal;">
+            {{ product.compare_at_price | money }}
+          </span>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- 3. Exact Fatima Calligrapher Style BUY NOW Button -->
+    <div style="margin-top:0.75rem;">
+      <div class="product-card-btn gold-bg-gradient shadow-gold-glow">
+        <span style="color:#92400E; font-size:12px;">⚡</span>
+        <span>BUY NOW</span>
+        <span style="font-size:14px; font-weight:900;">&rarr;</span>
+      </div>
+    </div>
+  </div>
+</a>

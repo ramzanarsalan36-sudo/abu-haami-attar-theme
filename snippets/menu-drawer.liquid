@@ -1,0 +1,54 @@
+<div id="MenuDrawer" class="side-drawer" aria-hidden="true">
+  <!-- Drawer Header -->
+  <div class="drawer-header">
+    <a href="/" class="site-logo">
+      <img src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name }}" width="120" height="40">
+    </a>
+
+    <button type="button" data-action="close-menu" class="icon-button" aria-label="Close menu">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Drawer Body -->
+  <div class="drawer-body">
+    <!-- Quick Explore Buttons Row -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-bottom:1.5rem;">
+      <a href="/" style="padding:0.75rem; border-radius:0.75rem; background:#FFF; border:1px solid #DFCBA0; text-align:center; font-size:12px; font-weight:700; color:#2C1D0E; text-decoration:none;">
+        🏠 Home
+      </a>
+      <a href="#collection" data-action="close-menu" style="padding:0.75rem; border-radius:0.75rem; background:#FFF; border:1px solid #DFCBA0; text-align:center; font-size:12px; font-weight:700; color:#2C1D0E; text-decoration:none;">
+        ✨ Collections
+      </a>
+    </div>
+
+    <div style="margin-bottom:1rem;">
+      <p style="font-size:11px; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; color:#8A5F1A; margin-bottom:0.75rem;">
+        ✦ Signature Collection
+      </p>
+
+      <div style="display:flex; flex-direction:column; gap:0.625rem;">
+        {% for prod in collections.all.products limit: 8 %}
+          <a href="{{ prod.url }}" style="display:flex; align-items:center; gap:0.75rem; padding:0.625rem; border-radius:1rem; background:#FFFDF9; border:1px solid #E8DDCA; text-decoration:none; color:inherit;">
+            <div style="width:50px; height:50px; border-radius:0.75rem; overflow:hidden; background:#FAF6EE; border:1px solid #E5E7EB; flex-shrink:0;">
+              <img src="{{ prod.featured_media | image_url: width: 100 }}" alt="{{ prod.title }}" style="width:100%; height:100%; object-fit:contain;" loading="lazy">
+            </div>
+            <div style="flex:1; min-width:0;">
+              <h4 style="margin:0; font-size:12px; font-weight:700; color:#2C1D0E; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                {{ prod.title }}
+              </h4>
+              <p style="margin:2px 0 0; font-size:12px; font-weight:800; color:#8A5F1A;">
+                {{ prod.price | money }}
+              </p>
+            </div>
+            <div style="width:28px; height:28px; border-radius:9999px; background:#FAF6EE; border:1px solid #DFCBA0; display:flex; align-items:center; justify-content:center; color:#8A5F1A;">
+              &rarr;
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
