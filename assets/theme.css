@@ -88,8 +88,9 @@ h1, h2, h3, h4, .font-serif {
 
 .animate-marquee-scroll {
   display: flex;
+  flex-wrap: nowrap;
   width: max-content;
-  animation: marqueeScroll 24s linear infinite;
+  animation: marqueeScroll 28s linear infinite;
   will-change: transform;
 }
 .animate-marquee-scroll:hover {
@@ -115,26 +116,30 @@ h1, h2, h3, h4, .font-serif {
 .announcement-bar {
   background: linear-gradient(to right, #F3CD68, #FFF0B8, #E5B542);
   color: #221307;
-  padding-top: 0.375rem;
-  padding-bottom: 0.375rem;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
   overflow: hidden;
   border-bottom: 1px solid rgba(207, 160, 50, 0.7);
   display: flex;
   align-items: center;
   position: relative;
   z-index: 30;
+  white-space: nowrap;
 }
 
 .announcement-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
-  margin-left: 1rem;
-  margin-right: 1rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  gap: 0.5rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  line-height: 1.2;
 }
 
 /* Header & Navbar */

@@ -2,16 +2,16 @@
   <div class="animate-marquee-scroll">
     <!-- Loop 1 -->
     {% for block in section.blocks %}
-      <div class="announcement-item">
-        <span style="color:#8F6614; font-size:12px;">✦</span>
+      <div class="announcement-item" {{ block.shopify_attributes }}>
+        <span style="color:#8F6614; font-size:12px; line-height:1;">✦</span>
         <span>{{ block.settings.text }}</span>
       </div>
     {% endfor %}
 
     <!-- Loop 2 (for smooth infinite scroll) -->
     {% for block in section.blocks %}
-      <div class="announcement-item">
-        <span style="color:#8F6614; font-size:12px;">✦</span>
+      <div class="announcement-item" aria-hidden="true">
+        <span style="color:#8F6614; font-size:12px; line-height:1;">✦</span>
         <span>{{ block.settings.text }}</span>
       </div>
     {% endfor %}
