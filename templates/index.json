@@ -2,8 +2,49 @@
   "sections": {
     "hero_video": {
       "type": "hero-video",
+      "blocks": {
+        "ticker_1": {
+          "type": "ticker_item",
+          "settings": {
+            "text": "Free Insured Courier Across India on Orders ₹999+"
+          }
+        },
+        "ticker_2": {
+          "type": "ticker_item",
+          "settings": {
+            "text": "100% Pure Non-Alcoholic Artisanal Attar"
+          }
+        },
+        "ticker_3": {
+          "type": "ticker_item",
+          "settings": {
+            "text": "Long-Lasting 16+ Hours Royal Longevity"
+          }
+        },
+        "ticker_4": {
+          "type": "ticker_item",
+          "settings": {
+            "text": "Cash on Delivery Available"
+          }
+        },
+        "ticker_5": {
+          "type": "ticker_item",
+          "settings": {
+            "text": "Handcrafted by Master Perfumers"
+          }
+        }
+      },
+      "block_order": [
+        "ticker_1",
+        "ticker_2",
+        "ticker_3",
+        "ticker_4",
+        "ticker_5"
+      ],
       "settings": {
-        "video_url": "https://cdn.shopify.com/videos/c/vp/8d944a00be3d4e40ac3cbb02298486a6/8d944a00be3d4e40ac3cbb02298486a6.HD-720p-4.5Mbps-101667455.mp4"
+        "video_url": "https://cdn.shopify.com/videos/c/vp/8d944a00be3d4e40ac3cbb02298486a6/8d944a00be3d4e40ac3cbb02298486a6.HD-720p-4.5Mbps-101667455.mp4",
+        "link": "/products/abu-haami-special-luxury-attar-combo-3-6-ml",
+        "show_ticker": true
       }
     },
     "featured_collection": {
@@ -11,7 +52,7 @@
       "settings": {
         "badge": "Royal Artisanal Attars",
         "title": "Our Top Collection",
-        "subtitle": "100% pure, alcohol-free oriental fragrances distilled with authentic heritage craftsmanship.",
+        "subtitle": "Discover Timeless Fragrances",
         "products_to_show": 6
       }
     }

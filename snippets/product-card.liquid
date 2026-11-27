@@ -1,12 +1,19 @@
 {% comment %}
-  Abu Haani Product Card Snippet
+  Abu Haani Product Card Snippet — Aadil Qadri & Sarkar Store Luxury Conversion Standard
   Accepts:
   - product: {Object} Product Liquid object
 {% endcomment %}
 
-<a href="{{ product.url }}" class="product-card group">
+<a href="{{ product.url }}" class="product-card group" title="{{ product.title }}">
   <!-- 1. Full-Fit Product Image Frame -->
   <div class="product-card-image-wrap">
+    {% if product.compare_at_price > product.price %}
+      {% assign savings = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
+      <span class="product-card-badge-discount">-{{ savings }}% OFF</span>
+    {% else %}
+      <span class="product-card-badge-gold">✦ ROYAL ATTAR</span>
+    {% endif %}
+
     {% if product.featured_media != blank %}
       <img
         src="{{ product.featured_media | image_url: width: 600 }}"
@@ -23,24 +30,34 @@
 
   <!-- 2. Product Information -->
   <div class="product-card-body">
-    <div>
-      <h3 class="product-card-title">
-        {{ product.title }}
-      </h3>
-
-      <div class="product-card-price-row">
-        <span style="color:#B88325;">✦</span>
-        <span>{{ product.price | money }}</span>
-        {% if product.compare_at_price > product.price %}
-          <span style="font-size:11px; color:#8C765C; text-decoration:line-through; font-weight:normal;">
-            {{ product.compare_at_price | money }}
-          </span>
-        {% endif %}
-      </div>
+    <!-- Star Rating Strip -->
+    <div class="product-card-rating">
+      <span class="stars">★★★★★</span>
+      <span class="rating-num">4.9</span>
+      <span class="rating-count">(600+)</span>
     </div>
 
-    <!-- 3. Exact Fatima Calligrapher Style BUY NOW Button -->
-    <div style="margin-top:0.75rem;">
+    <h3 class="product-card-title">
+      {{ product.title }}
+    </h3>
+
+    <div class="product-card-price-row">
+      <span class="price-current">{{ product.price | money }}</span>
+      {% if product.compare_at_price > product.price %}
+        <span class="price-compare">
+          {{ product.compare_at_price | money }}
+        </span>
+      {% endif %}
+    </div>
+
+    <!-- COD Available Notice -->
+    <div class="product-card-cod-badge">
+      <span>💵</span>
+      <span>Cash on Delivery Available</span>
+    </div>
+
+    <!-- Exact 24K Gold 1-Click Buy Now Button -->
+    <div class="product-card-action">
       <div class="product-card-btn gold-bg-gradient shadow-gold-glow">
         <span style="color:#92400E; font-size:12px;">⚡</span>
         <span>BUY NOW</span>

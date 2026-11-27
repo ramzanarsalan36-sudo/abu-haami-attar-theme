@@ -1,5 +1,11 @@
 <section class="hero-video-section">
-  <a href="{{ section.settings.link | default: '#collection' }}" class="hero-video-wrapper" style="display:block; text-decoration:none;" title="Explore Our Top Collection">
+  <!-- 1. Full-Bleed Edge-to-Edge Video (Clicks to Combo Product Page) -->
+  <a
+    href="{{ section.settings.link | default: section.settings.product.url | default: '/products/abu-haami-special-luxury-attar-combo-3-6-ml' }}"
+    class="hero-video-wrapper"
+    style="display:block; text-decoration:none;"
+    title="Explore Abu Haami Special Luxury Combo"
+  >
     {% if section.settings.video_url != blank %}
       <video
         src="{{ section.settings.video_url }}"
@@ -24,12 +30,59 @@
       ></video>
     {% endif %}
   </a>
+
+  <!-- 2. Refined 24K Gold Marquee Ticker Strip (Directly touching video with zero gap) -->
+  {% if section.settings.show_ticker %}
+    <div class="announcement-bar hero-attached-ticker" role="region" aria-label="Key Benefits">
+      <div class="animate-marquee-scroll">
+        <!-- Loop 1 -->
+        {% for block in section.blocks %}
+          <div class="announcement-item" {{ block.shopify_attributes }}>
+            <span style="color:#8F6614; font-size:12px; line-height:1;">✦</span>
+            <span>{{ block.settings.text }}</span>
+          </div>
+        {% else %}
+          <div class="announcement-item"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>Free Insured Courier Across India on Orders ₹999+</span></div>
+          <div class="announcement-item"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>100% Pure Non-Alcoholic Artisanal Attar</span></div>
+          <div class="announcement-item"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>Long-Lasting 16+ Hours Royal Longevity</span></div>
+          <div class="announcement-item"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>Cash on Delivery Available</span></div>
+          <div class="announcement-item"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>Handcrafted by Master Perfumers</span></div>
+        {% endfor %}
+
+        <!-- Loop 2 (for seamless infinite loop) -->
+        {% for block in section.blocks %}
+          <div class="announcement-item" aria-hidden="true">
+            <span style="color:#8F6614; font-size:12px; line-height:1;">✦</span>
+            <span>{{ block.settings.text }}</span>
+          </div>
+        {% else %}
+          <div class="announcement-item" aria-hidden="true"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>Free Insured Courier Across India on Orders ₹999+</span></div>
+          <div class="announcement-item" aria-hidden="true"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>100% Pure Non-Alcoholic Artisanal Attar</span></div>
+          <div class="announcement-item" aria-hidden="true"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>Long-Lasting 16+ Hours Royal Longevity</span></div>
+          <div class="announcement-item" aria-hidden="true"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>Cash on Delivery Available</span></div>
+          <div class="announcement-item" aria-hidden="true"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>Handcrafted by Master Perfumers</span></div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
 </section>
 
 {% schema %}
 {
   "name": "Hero Video Banner",
   "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Featured Product (Combo)",
+      "info": "Select the Special Luxury Combo product to open on click"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Custom Click Destination",
+      "info": "Overrides product link if specified"
+    },
     {
       "type": "text",
       "id": "video_url",
@@ -43,15 +96,61 @@
       "label": "Video Poster Image"
     },
     {
-      "type": "url",
-      "id": "link",
-      "label": "Banner Click Destination",
-      "info": "Link to collection or product"
+      "type": "checkbox",
+      "id": "show_ticker",
+      "label": "Show Attached Bottom Ticker Strip",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ticker_item",
+      "name": "Ticker Benefit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Benefit Message",
+          "default": "Free Insured Courier Across India on Orders ₹999+"
+        }
+      ]
     }
   ],
   "presets": [
     {
-      "name": "Hero Video Banner"
+      "name": "Hero Video Banner",
+      "blocks": [
+        {
+          "type": "ticker_item",
+          "settings": {
+            "text": "Free Insured Courier Across India on Orders ₹999+"
+          }
+        },
+        {
+          "type": "ticker_item",
+          "settings": {
+            "text": "100% Pure Non-Alcoholic Artisanal Attar"
+          }
+        },
+        {
+          "type": "ticker_item",
+          "settings": {
+            "text": "Long-Lasting 16+ Hours Royal Longevity"
+          }
+        },
+        {
+          "type": "ticker_item",
+          "settings": {
+            "text": "Cash on Delivery Available"
+          }
+        },
+        {
+          "type": "ticker_item",
+          "settings": {
+            "text": "Handcrafted by Master Perfumers"
+          }
+        }
+      ]
     }
   ]
 }

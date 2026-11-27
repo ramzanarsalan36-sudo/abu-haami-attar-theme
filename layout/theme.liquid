@@ -32,18 +32,15 @@
   </head>
 
   <body class="template-{{ template.name | handle }}">
-    <!-- 1. Top Announcement Marquee Ticker -->
-    {% section 'announcement-bar' %}
-
-    <!-- 2. Main Luxury Header & Navigation -->
+    <!-- 1. Main Luxury Header & Navigation -->
     {% section 'header' %}
 
-    <!-- 3. Dynamic Page Content -->
+    <!-- 2. Dynamic Page Content -->
     <main id="MainContent" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
 
-    <!-- 4. Luxury Footer & Trust Badges -->
+    <!-- 3. Luxury Footer & Trust Badges -->
     {% section 'footer' %}
 
     <!-- 5. Slide-out Navigation Drawer -->
