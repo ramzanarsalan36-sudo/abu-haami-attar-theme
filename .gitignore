@@ -4,3 +4,6 @@ Thumbs.db
 *.tar.gz
 .vscode/
 .idea/
+node_modules/
+.shopify/
+package-lock.json

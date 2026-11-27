@@ -2,7 +2,7 @@
   <div class="theme-container">
     <div class="header-inner">
       <!-- 1. Left: Official Brand 3D Gold Logo -->
-      <a href="/" class="site-logo" aria-label="{{ shop.name }}">
+      <a href="{{ routes.root_url }}" class="site-logo" aria-label="{{ shop.name }}">
         {% if section.settings.logo != blank %}
           <img
             src="{{ section.settings.logo | image_url: width: 200 }}"

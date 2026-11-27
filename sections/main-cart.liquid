@@ -7,7 +7,7 @@
         {% for item in cart.items %}
           <div style="display:flex; gap:1.25rem; padding:1rem 0; border-bottom:1px solid #E8DDCA; align-items:center;">
             <div style="width:80px; height:80px; border-radius:1rem; overflow:hidden; background:#FAF6EE; border:1px solid #E5E7EB; flex-shrink:0;">
-              <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" style="width:100%; height:100%; object-fit:contain;">
+              <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" width="80" height="80" loading="lazy" style="width:100%; height:100%; object-fit:contain;">
             </div>
 
             <div style="flex:1; min-width:0;">

@@ -1,7 +1,7 @@
 <section class="theme-container" style="padding-top:1.5rem; padding-bottom:4rem;">
   <!-- Breadcrumb -->
   <nav style="display:flex; align-items:center; gap:0.5rem; font-size:12px; color:#8C765C; margin-bottom:1.5rem;">
-    <a href="/" style="color:inherit; text-decoration:none;">Home</a>
+    <a href="{{ routes.root_url }}" style="color:inherit; text-decoration:none;">Home</a>
     <span>/</span>
     <a href="#collection" style="color:inherit; text-decoration:none;">Our Top Collection</a>
     <span>/</span>
@@ -18,7 +18,7 @@
             <div class="carousel-slide-item {% if forloop.first %}active{% endif %}" id="Slide-{{ forloop.index0 }}">
               {% case media.media_type %}
                 {% when 'image' %}
-                  <img src="{{ media | image_url: width: 800 }}" alt="{{ media.alt | default: product.title | escape }}" loading="eager">
+                  <img src="{{ media | image_url: width: 800 }}" alt="{{ media.alt | default: product.title | escape }}" width="800" height="800" loading="eager">
                 {% when 'video' %}
                   {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: true, class: 'product-video-element' }}
                 {% else %}
@@ -37,7 +37,7 @@
           <div class="product-thumb-row">
             {% for media in product.media %}
               <div class="product-thumb-item {% if forloop.first %}active{% endif %}" onclick="selectProductSlide({{ forloop.index0 }})">
-                <img src="{{ media | image_url: width: 120 }}" alt="{{ media.alt | default: product.title | escape }}" loading="lazy">
+                <img src="{{ media | image_url: width: 120 }}" alt="{{ media.alt | default: product.title | escape }}" width="120" height="120" loading="lazy">
               </div>
             {% endfor %}
           </div>

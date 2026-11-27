@@ -1,0 +1,10 @@
+{
+  "name": "abu-haami-attar-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Abu Haami Artisanal Parfumerie Official Shopify OS 2.0 Theme",
+  "scripts": {
+    "dev": "npx @shopify/cli theme dev --store ezf1x7-pn.myshopify.com",
+    "check": "npx @shopify/cli theme check"
+  }
+}
