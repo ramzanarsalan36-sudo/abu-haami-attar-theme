@@ -22,13 +22,18 @@
       <meta name="description" content="{{ page_description | escape }}">
     {% endif %}
 
-    {{ content_for_header }}
+    <!-- High-Performance Preconnects for Instant Font & Asset Delivery -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap">
 
-    <!-- Theme Custom CSS -->
-    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    <!-- Theme Custom CSS (Loaded synchronously before scripts to prevent flash) -->
+    {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
 
     <!-- Theme Custom JavaScript -->
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+    {{ content_for_header }}
   </head>
 
   <body class="template-{{ template.name | handle }}">
