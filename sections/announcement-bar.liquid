@@ -1,3 +1,40 @@
+<style>
+  .announcement-bar {
+    background: linear-gradient(to right, #F3CD68, #FFF0B8, #E5B542) !important;
+    color: #221307 !important;
+    padding: 0.45rem 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    display: flex !important;
+    align-items: center !important;
+    border-bottom: 1px solid rgba(207, 160, 50, 0.7) !important;
+  }
+  .animate-marquee-scroll {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: max-content !important;
+    animation: marqueeScroll 28s linear infinite !important;
+    will-change: transform;
+  }
+  .announcement-item {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    gap: 0.5rem !important;
+    padding: 0 1.5rem !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    line-height: 1.2 !important;
+  }
+  .announcement-item span {
+    white-space: nowrap !important;
+    display: inline-block !important;
+  }
+</style>
+
 <div class="announcement-bar" role="region" aria-label="Announcement">
   <div class="animate-marquee-scroll">
     <!-- Loop 1 -->

@@ -9,7 +9,11 @@
     {% if section.settings.video_url != blank %}
       <video
         src="{{ section.settings.video_url }}"
-        poster="{{ section.settings.poster | image_url: width: 1200 }}"
+        {% if section.settings.poster != blank %}
+          poster="{{ section.settings.poster | image_url: width: 1200 }}"
+        {% else %}
+          poster="https://cdn.shopify.com/s/files/1/0852/1826/3299/files/AttarImages_15__jpg.jpg?v=1794904976"
+        {% endif %}
         autoplay
         loop
         muted
@@ -33,6 +37,43 @@
 
   <!-- 2. Refined 24K Gold Marquee Ticker Strip (Directly touching video with zero gap) -->
   {% if section.settings.show_ticker %}
+    <style>
+      .hero-attached-ticker {
+        background: linear-gradient(to right, #F3CD68, #FFF0B8, #E5B542) !important;
+        color: #221307 !important;
+        padding: 0.45rem 0 !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+        display: flex !important;
+        align-items: center !important;
+        border-top: none !important;
+        border-bottom: 1px solid rgba(207, 160, 50, 0.7) !important;
+      }
+      .hero-attached-ticker .animate-marquee-scroll {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        width: max-content !important;
+        animation: marqueeScroll 28s linear infinite !important;
+        will-change: transform;
+      }
+      .hero-attached-ticker .announcement-item {
+        display: inline-flex !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+        gap: 0.5rem !important;
+        padding: 0 1.5rem !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.06em !important;
+        text-transform: uppercase !important;
+        line-height: 1.2 !important;
+      }
+      .hero-attached-ticker .announcement-item span {
+        white-space: nowrap !important;
+        display: inline-block !important;
+      }
+    </style>
     <div class="announcement-bar hero-attached-ticker" role="region" aria-label="Key Benefits">
       <div class="animate-marquee-scroll">
         <!-- Loop 1 -->
