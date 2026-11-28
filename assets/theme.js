@@ -280,13 +280,13 @@ function initVariantSelection() {
     if (compareEl && comparePrice) compareEl.innerText = comparePrice;
     if (hiddenId) hiddenId.value = selectedOption.value;
 
-    if (buyNowText && price) buyNowText.innerText = `BUY NOW — CASH ON DELIVERY (${price})`;
+    if (buyNowText && price) buyNowText.innerText = `BUY NOW — COD (${price})`;
     if (stickyBuyText && price) stickyBuyText.innerText = `BUY NOW — COD (${price})`;
 
     if (submitBtn) {
       if (available) {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>🛒</span><span>Add to Cart • Free Air Shipping on ₹999+</span>';
+        submitBtn.innerHTML = '<span>🛒</span><span>Add to Cart • Free Air Delivery</span>';
       } else {
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<span>Sold Out</span>';

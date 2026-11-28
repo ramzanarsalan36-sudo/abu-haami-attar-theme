@@ -33,11 +33,10 @@
   <div class="pdp-grid">
     
     <!-- ==================================================================== -->
-    <!-- LEFT COLUMN: PRODUCT PHOTO & VIDEO IN LUXURY CARD                    -->
+    <!-- LEFT COLUMN: PRODUCT PHOTO & VIDEO (Clean Edge-to-Edge Without Card) -->
     <!-- ==================================================================== -->
     <div class="pdp-media-column">
-      <div class="pdp-media-card">
-        <div class="pdp-media-frame" id="PdpMediaFrame">
+      <div class="pdp-media-frame" id="PdpMediaFrame">
           
           <!-- Floating Circular Video Badge (Jumps to Video Slide) -->
           {% assign has_video = false %}
@@ -125,7 +124,6 @@
           {% endif %}
 
         </div>
-      </div>
 
       <!-- Thumbnails Row Underneath -->
       {% if product.media.size > 1 %}
@@ -245,7 +243,7 @@
             class="btn-primary-gold pdp-grand-btn"
           >
             <span>⚡</span>
-            <span id="BuyNowBtnText">BUY NOW &mdash; CASH ON DELIVERY ({{ current_price | money }})</span>
+            <span id="BuyNowBtnText">BUY NOW &mdash; COD ({{ current_price | money }})</span>
             <span style="font-size:16px;">&rarr;</span>
           </button>
 
@@ -256,7 +254,7 @@
             class="btn-secondary-white pdp-cart-btn"
           >
             <span>🛒</span>
-            <span>Add to Cart • Free Air Shipping on ₹999+</span>
+            <span>Add to Cart &bull; Free Air Delivery</span>
           </button>
         </div>
       {% endform %}
