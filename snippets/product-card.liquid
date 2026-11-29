@@ -5,15 +5,8 @@
 {% endcomment %}
 
 <a href="{{ product.url }}" class="product-card group" title="{{ product.title }}">
-  <!-- 1. Full-Fit Product Image Frame -->
+  <!-- 1. Full-Fit Product Image Frame (Clean without overlay label) -->
   <div class="product-card-image-wrap">
-    {% if product.compare_at_price > product.price %}
-      {% assign savings = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
-      <span class="product-card-badge-discount">SAVE {{ savings }}%</span>
-    {% else %}
-      <span class="product-card-badge-gold">ROYAL EDITION</span>
-    {% endif %}
-
     {% if product.featured_media != blank %}
       <img
         src="{{ product.featured_media | image_url: width: 600 }}"
@@ -61,11 +54,11 @@
       <span>Cash on Delivery</span>
     </div>
 
-    <!-- 1-Click Buy Now Button with 24K Gold Gradient & Shine Splash -->
+    <!-- 1-Click Buy Now Button (Sleek, Proportional, Single-Line) -->
     <div class="product-card-action">
       <div class="product-card-btn gold-bg-gradient shine-splash shadow-gold-glow">
-        <span>BUY NOW &mdash; COD</span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        <span>BUY NOW</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
       </div>
     </div>
   </div>

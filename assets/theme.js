@@ -137,27 +137,35 @@ function initCartDrawer() {
     });
   });
 
-  // Intercept 1-Click Buy Now buttons
-  document.querySelectorAll('[data-action="buy-now"]').forEach(btn => {
+  // Intercept 1-Click Buy Now buttons (Buy COD & Buy Online)
+  document.querySelectorAll('[data-action^="buy-now"]').forEach(btn => {
     btn.addEventListener('click', async (e) => {
       e.preventDefault();
       const variantId = btn.getAttribute('data-variant-id') || document.querySelector('input[name="id"]')?.value;
-      const quantity = document.querySelector('input[name="quantity"]')?.value || 1;
+      const quantity = document.querySelector('input[name="quantity"]')?.value || document.getElementById('StickyQtyDisplay')?.innerText || 1;
 
       if (!variantId) return;
 
-      btn.innerText = 'CONNECTING TO CHECKOUT...';
-      btn.style.opacity = '0.7';
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = '<span>Connecting...</span>';
+      btn.style.opacity = '0.75';
+      btn.disabled = true;
 
       try {
         await fetch('/cart/add.js', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ id: variantId, quantity: parseInt(quantity) })
+          body: JSON.stringify({ id: variantId, quantity: parseInt(quantity) || 1 })
         });
         window.location.href = '/checkout';
       } catch (err) {
         window.location.href = `/cart/${variantId}:${quantity}`;
+      } finally {
+        setTimeout(() => {
+          btn.innerHTML = originalHtml;
+          btn.style.opacity = '1';
+          btn.disabled = false;
+        }, 4000);
       }
     });
   });
@@ -271,17 +279,14 @@ function initVariantSelection() {
     const priceEl = document.getElementById('ProductPrice');
     const compareEl = document.getElementById('ProductComparePrice');
     const submitBtn = document.getElementById('AddToCartBtn');
-    const buyNowBtns = document.querySelectorAll('[data-action="buy-now"]');
+    const buyNowBtns = document.querySelectorAll('[data-action^="buy-now"]');
     const hiddenId = document.getElementById('SelectedVariantId');
-    const buyNowText = document.getElementById('BuyNowBtnText');
-    const stickyBuyText = document.getElementById('StickyBuyBtnText');
+    const buyCodPriceText = document.getElementById('BuyCodPriceText');
 
     if (priceEl && price) priceEl.innerText = price;
     if (compareEl && comparePrice) compareEl.innerText = comparePrice;
     if (hiddenId) hiddenId.value = selectedOption.value;
-
-    if (buyNowText && price) buyNowText.innerText = `BUY NOW — COD (${price})`;
-    if (stickyBuyText && price) stickyBuyText.innerText = `BUY NOW — COD (${price})`;
+    if (buyCodPriceText && price) buyCodPriceText.innerText = price;
 
     if (submitBtn) {
       if (available) {
