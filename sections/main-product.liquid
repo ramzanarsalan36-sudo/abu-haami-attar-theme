@@ -18,6 +18,8 @@
 {%- assign current_variant = product.selected_or_first_available_variant -%}
 {%- assign current_price = current_variant.price -%}
 {%- assign compare_price = current_variant.compare_at_price | default: current_price | times: 1.6 | round -%}
+{%- assign online_discount = current_price | times: 0.05 | round -%}
+{%- assign online_price = current_price | minus: online_discount -%}
 
 <section class="pdp-section theme-container">
   <!-- 1. Breadcrumb Navigation (Ultra-Compact Editorial) -->
@@ -209,28 +211,45 @@
           </div>
         </div>
 
-        <!-- Primary Action Buttons: Buy COD & Buy Online -->
-        <div class="pdp-cta-group">
-          <!-- Button 1: Buy COD -->
-          <button
-            type="button"
-            data-action="buy-now-cod"
-            data-variant-id="{{ current_variant.id }}"
-            class="btn-primary-gold pdp-action-btn pdp-btn-cod shine-splash shadow-gold-glow"
-          >
-            <span>BUY VIA COD &mdash; <span id="BuyCodPriceText">{{ current_price | money }}</span></span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </button>
-
-          <!-- Button 2: Buy Online -->
+        <!-- Dual Luxury Checkout Buttons (Equal Dimensions, High-Converting) -->
+        <div class="pdp-dual-cta">
+          <!-- Button 1: Buy Online (Incentivized Gold Hero Button with Specular Shine) -->
           <button
             type="button"
             data-action="buy-now-online"
             data-variant-id="{{ current_variant.id }}"
-            class="pdp-action-btn pdp-btn-online"
+            class="pdp-cta-btn pdp-cta-online shine-splash shadow-gold-glow"
+            title="Pay Online with Extra 5% Off"
           >
-            <span>BUY ONLINE &bull; EXTRA 5% OFF</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            <div class="pdp-cta-row pdp-cta-row-top">
+              <span class="pdp-cta-title">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                PAY ONLINE
+              </span>
+              <span class="pdp-cta-pill-green">5% OFF</span>
+            </div>
+            <div class="pdp-cta-row pdp-cta-row-bot">
+              <span class="pdp-cta-subtext">Free Express Air</span>
+              <span class="pdp-cta-price" id="OnlinePriceText">{{ online_price | money }}</span>
+            </div>
+          </button>
+
+          <!-- Button 2: Buy COD (Deep Onyx Luxury Flacon Button) -->
+          <button
+            type="button"
+            data-action="buy-now-cod"
+            data-variant-id="{{ current_variant.id }}"
+            class="pdp-cta-btn pdp-cta-cod"
+            title="Pay Cash on Delivery at Doorstep"
+          >
+            <div class="pdp-cta-row pdp-cta-row-top">
+              <span class="pdp-cta-title">PAY COD</span>
+              <span class="pdp-cta-pill-muted">Doorstep</span>
+            </div>
+            <div class="pdp-cta-row pdp-cta-row-bot">
+              <span class="pdp-cta-subtext">Cash on Delivery</span>
+              <span class="pdp-cta-price" id="CodPriceText">{{ current_price | money }}</span>
+            </div>
           </button>
         </div>
       {% endform %}
@@ -319,44 +338,6 @@
         </div>
       </div>
 
-      <!-- Product Specifications (Clean Key-Value Definition List) -->
-      <div class="pdp-specs-card">
-        <h3 class="pdp-card-heading">Product Details & Specifications</h3>
-        <dl class="pdp-specs-dl">
-          <div class="pdp-specs-row">
-            <dt>House / Brand</dt>
-            <dd>Abu Haani Artisanal Parfumerie</dd>
-          </div>
-          <div class="pdp-specs-row">
-            <dt>SKU / Batch</dt>
-            <dd>ABU-{{ product.id | slice: -6, 6 }}</dd>
-          </div>
-          <div class="pdp-specs-row">
-            <dt>Volume</dt>
-            <dd>6 ml Concentrated Flacon</dd>
-          </div>
-          <div class="pdp-specs-row">
-            <dt>Concentration</dt>
-            <dd>100% Pure Attar (Non-Alcoholic)</dd>
-          </div>
-          <div class="pdp-specs-row">
-            <dt>Longevity</dt>
-            <dd>14 &ndash; 18 Hours Royal Sillage</dd>
-          </div>
-          <div class="pdp-specs-row">
-            <dt>Distillation</dt>
-            <dd>Traditional Artisanal Hydro-Distilled</dd>
-          </div>
-        </dl>
-      </div>
-
-      <!-- Artisanal Story & Notes Card -->
-      <div class="pdp-desc-card">
-        <h3 class="pdp-card-heading">Artisanal Story & Heritage</h3>
-        <div class="pdp-desc-body">
-          {{ product.description }}
-        </div>
-      </div>
 
     </div>
   </div>
@@ -618,26 +599,40 @@
       <button type="button" onclick="adjustPdpQty(1)" class="pdp-sticky-qty-btn" aria-label="Increase">&plus;</button>
     </div>
 
-    <!-- Buy COD Sticky Button -->
-    <button
-      type="button"
-      data-action="buy-now-cod"
-      data-variant-id="{{ current_variant.id }}"
-      class="btn-primary-gold pdp-sticky-btn pdp-sticky-btn-cod shine-splash shadow-gold-glow"
-      title="Buy with Cash on Delivery"
-    >
-      <span>BUY COD</span>
-    </button>
-
-    <!-- Buy Online Sticky Button -->
+    <!-- Buy Online Sticky Button (Gold Hero) -->
     <button
       type="button"
       data-action="buy-now-online"
       data-variant-id="{{ current_variant.id }}"
-      class="pdp-sticky-btn pdp-sticky-btn-online"
-      title="Buy Online via UPI / Card"
+      class="pdp-sticky-btn pdp-sticky-btn-online shine-splash shadow-gold-glow"
+      title="Pay Online with Extra 5% Off"
     >
-      <span>BUY ONLINE</span>
+      <div class="pdp-sbtn-row pdp-sbtn-top">
+        <span class="pdp-sbtn-title">PAY ONLINE</span>
+        <span class="pdp-sbtn-badge">5% OFF</span>
+      </div>
+      <div class="pdp-sbtn-row pdp-sbtn-bot">
+        <span class="pdp-sbtn-note">Free Air</span>
+        <span class="pdp-sbtn-price" id="StickyOnlinePrice">{{ online_price | money }}</span>
+      </div>
+    </button>
+
+    <!-- Buy COD Sticky Button (Dark Onyx) -->
+    <button
+      type="button"
+      data-action="buy-now-cod"
+      data-variant-id="{{ current_variant.id }}"
+      class="pdp-sticky-btn pdp-sticky-btn-cod"
+      title="Buy with Cash on Delivery"
+    >
+      <div class="pdp-sbtn-row pdp-sbtn-top">
+        <span class="pdp-sbtn-title">PAY COD</span>
+        <span class="pdp-sbtn-subtag">Doorstep</span>
+      </div>
+      <div class="pdp-sbtn-row pdp-sbtn-bot">
+        <span class="pdp-sbtn-note">Cash</span>
+        <span class="pdp-sbtn-price" id="StickyCodPrice">{{ current_price | money }}</span>
+      </div>
     </button>
   </div>
 </aside>
@@ -670,7 +665,10 @@
   function adjustPdpQty(delta) {
     const input = document.getElementById('PdpQtyInput');
     const stickyDisplay = document.getElementById('StickyQtyDisplay');
-    const buyCodPrice = document.getElementById('BuyCodPriceText');
+    const codPriceEl = document.getElementById('CodPriceText');
+    const onlinePriceEl = document.getElementById('OnlinePriceText');
+    const stickyCodPriceEl = document.getElementById('StickyCodPrice');
+    const stickyOnlinePriceEl = document.getElementById('StickyOnlinePrice');
     const basePrice = {{ current_price }};
 
     if (!input) return;
@@ -681,8 +679,14 @@
     if (stickyDisplay) stickyDisplay.innerText = qty;
 
     const totalCents = basePrice * qty;
-    const formatted = '₹' + (totalCents / 100).toLocaleString('en-IN');
-    if (buyCodPrice) buyCodPrice.innerText = formatted;
+    const onlineTotalCents = Math.round(totalCents * 0.95);
+    const formattedCod = '₹' + (totalCents / 100).toLocaleString('en-IN');
+    const formattedOnline = '₹' + (onlineTotalCents / 100).toLocaleString('en-IN');
+
+    if (codPriceEl) codPriceEl.innerText = formattedCod;
+    if (onlinePriceEl) onlinePriceEl.innerText = formattedOnline;
+    if (stickyCodPriceEl) stickyCodPriceEl.innerText = formattedCod;
+    if (stickyOnlinePriceEl) stickyOnlinePriceEl.innerText = formattedOnline;
   }
 
   function checkIndianPincode() {

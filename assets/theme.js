@@ -281,12 +281,28 @@ function initVariantSelection() {
     const submitBtn = document.getElementById('AddToCartBtn');
     const buyNowBtns = document.querySelectorAll('[data-action^="buy-now"]');
     const hiddenId = document.getElementById('SelectedVariantId');
-    const buyCodPriceText = document.getElementById('BuyCodPriceText');
+    const codPriceEl = document.getElementById('CodPriceText');
+    const onlinePriceEl = document.getElementById('OnlinePriceText');
+    const stickyCodPriceEl = document.getElementById('StickyCodPrice');
+    const stickyOnlinePriceEl = document.getElementById('StickyOnlinePrice');
 
     if (priceEl && price) priceEl.innerText = price;
     if (compareEl && comparePrice) compareEl.innerText = comparePrice;
     if (hiddenId) hiddenId.value = selectedOption.value;
-    if (buyCodPriceText && price) buyCodPriceText.innerText = price;
+
+    if (price) {
+      if (codPriceEl) codPriceEl.innerText = price;
+      if (stickyCodPriceEl) stickyCodPriceEl.innerText = price;
+
+      const numMatch = price.replace(/[^0-9.]/g, '');
+      if (numMatch) {
+        const numVal = parseFloat(numMatch);
+        const discVal = Math.round(numVal * 0.95);
+        const onlineFormatted = '₹' + discVal.toLocaleString('en-IN');
+        if (onlinePriceEl) onlinePriceEl.innerText = onlineFormatted;
+        if (stickyOnlinePriceEl) stickyOnlinePriceEl.innerText = onlineFormatted;
+      }
+    }
 
     if (submitBtn) {
       if (available) {
