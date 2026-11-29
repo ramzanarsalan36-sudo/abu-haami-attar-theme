@@ -137,6 +137,38 @@ function initCartDrawer() {
     });
   });
 
+  // Intercept Quick Add to Cart buttons
+  document.querySelectorAll('[data-action="add-to-cart"]').forEach(btn => {
+    btn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const variantId = btn.getAttribute('data-variant-id') || document.querySelector('input[name="id"]')?.value;
+      const quantity = document.querySelector('input[name="quantity"]')?.value || 1;
+
+      if (!variantId) return;
+
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = '<span>Adding...</span>';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ id: variantId, quantity: parseInt(quantity) || 1 })
+        });
+        if (res.ok) {
+          await fetchCartAndRender();
+          openCart();
+        }
+      } catch (err) {
+        console.error('Quick Add to Cart error:', err);
+      } finally {
+        btn.innerHTML = originalHtml;
+        btn.disabled = false;
+      }
+    });
+  });
+
   // Intercept 1-Click Buy Now buttons (Buy COD & Buy Online)
   document.querySelectorAll('[data-action^="buy-now"]').forEach(btn => {
     btn.addEventListener('click', async (e) => {

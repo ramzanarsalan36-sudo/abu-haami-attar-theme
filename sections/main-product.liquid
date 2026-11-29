@@ -92,164 +92,136 @@
               </svg>
             </button>
 
-            <!-- Progress Indicator Dots -->
-            <div class="pdp-dots-row">
+            <!-- Single Segmented Progress Line (Sarkar.store Style) -->
+            <div class="pdp-segmented-line" id="PdpSegmentedLine">
               {% for media in product.media %}
-                <span class="pdp-dot {% if forloop.first %}active{% endif %}" id="Dot-{{ forloop.index0 }}"></span>
+                <button
+                  type="button"
+                  class="pdp-line-segment {% if forloop.first %}active{% endif %}"
+                  id="Segment-{{ forloop.index0 }}"
+                  onclick="selectProductSlide({{ forloop.index0 }})"
+                  aria-label="Slide {{ forloop.index }}"
+                ></button>
               {% endfor %}
             </div>
           {% endif %}
-
         </div>
-
-      <!-- Thumbnails Row Underneath -->
-      {% if product.media.size > 1 %}
-        <div class="pdp-thumb-row no-scrollbar">
-          {% for media in product.media %}
-            <button
-              type="button"
-              onclick="selectProductSlide({{ forloop.index0 }})"
-              class="pdp-thumb-item {% if forloop.first %}active{% endif %}"
-              id="Thumb-{{ forloop.index0 }}"
-              aria-label="View media {{ forloop.index }}"
-            >
-              {% if media.media_type == 'video' %}
-                <div class="pdp-thumb-video-overlay">
-                  <img
-                    src="{{ media.preview_image | image_url: width: 120 }}"
-                    alt="{{ product.title }} video"
-                    width="60"
-                    height="60"
-                    loading="lazy"
-                  >
-                  <span class="pdp-thumb-video-icon">▶</span>
-                </div>
-              {% else %}
-                <img
-                  src="{{ media | image_url: width: 120 }}"
-                  alt="{{ media.alt | default: product.title | escape }}"
-                  width="60"
-                  height="60"
-                  loading="lazy"
-                >
-              {% endif %}
-            </button>
-          {% endfor %}
-        </div>
-      {% endif %}
-    </div>
+      </div>
 
     <!-- ==================================================================== -->
     <!-- RIGHT COLUMN: PRODUCT DETAILS, PRICING & BUY ACTIONS                -->
     <!-- ==================================================================== -->
     <div class="pdp-details-column">
       
-      <!-- Social Proof / Reviews Strip (Clean Editorial with Anchor) -->
-      <div class="pdp-proof-strip">
-        <a href="#CustomerReviewsSection" class="pdp-stars-wrap" title="Read customer reviews">
-          <span class="pdp-stars">★★★★★</span>
-          <span class="pdp-reviews-count">4.9 (614 Verified Reviews)</span>
-        </a>
-        <span class="pdp-stock-pill">In Stock &bull; Ready to Ship</span>
+      <!-- 1. Product Title & Volume (Sarkar.store Clean Modern Luxury Standard) -->
+      <h1 class="pdp-sarkar-title">
+        {{ product.title | split: '–' | first | split: '-' | first | strip | upcase }}
+        <span class="pdp-sarkar-vol">{% if product.title contains 'Combo' %}(3&times;6ML){% else %}(6ML){% endif %}</span>
+      </h1>
+
+      <!-- 2. Badges / Pills Row -->
+      <div class="pdp-sarkar-tags">
+        <span class="pdp-stag">UNISEX</span>
+        <span class="pdp-stag">ARTISANAL</span>
+        <span class="pdp-stag">100% PURE ATTAR</span>
       </div>
 
-      <!-- Product Title -->
-      <h1 class="pdp-title">{{ product.title }}</h1>
-
-      <!-- Dynamic Price Display -->
-      <div class="pdp-price-row">
-        <span class="pdp-price-main" id="ProductPrice">
-          {{ current_price | money }}
-        </span>
-        <span class="pdp-price-mrp" id="ProductComparePrice">
-          MRP {{ compare_price | money }}
-        </span>
-        <span class="pdp-discount-pill">
-          SAVE 40%
-        </span>
+      <!-- 3. Occasion / Vibe Hook Line -->
+      <div class="pdp-sarkar-vibe">
+        <div class="pdp-sarkar-vibe-caps">ROYAL OCCASIONS &bull; EVENING SILLAGE &bull; THE EVERYDAY LUXURY</div>
+        <div class="pdp-sarkar-vibe-smell">It smells like aged Cambodian oud, royal Taif rose and velvety amber.</div>
       </div>
 
-      <!-- Estimated Delivery Notice (Subtle Muted Linen Pill) -->
-      <div class="pdp-delivery-badge">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pdp-delivery-svg"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-        <span><b>Express Courier:</b> Dispatches within 24h &bull; Free delivery across India</span>
+      <!-- 4. Pricing Row -->
+      <div class="pdp-sarkar-price-row">
+        <span class="pdp-sarkar-price" id="ProductPrice">{{ current_price | money }}</span>
+        <span class="pdp-sarkar-compare" id="ProductComparePrice">MRP {{ compare_price | money }}</span>
+        <div class="pdp-sarkar-sale-pill">
+          <span class="pdp-sarkar-dot"></span>
+          <span>BLACK FRIDAY &bull; 40% OFF</span>
+        </div>
+      </div>
+      <div class="pdp-sarkar-tax-note">Incl. of all taxes &bull; Free express delivery across India</div>
+
+      <!-- 5. Express Dispatch & COD Strip (Replaces EMI box) -->
+      <div class="pdp-sarkar-perk-strip">
+        <div class="pdp-sarkar-perk-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+          <span><b>Express Delivery:</b> Dispatches within 24h &bull; Cash on Delivery Available</span>
+        </div>
       </div>
 
-      <!-- Native Add to Cart / Buy Form -->
+      <!-- 6. Choose Variants (Sarkar.store Visual Flacon Cards) -->
+      <div class="pdp-sarkar-variants-box">
+        <div class="pdp-sarkar-section-title">Choose variants</div>
+        <div class="pdp-sarkar-variants-grid no-scrollbar">
+          {% for variant_prod in collections.all.products limit: 5 %}
+            <a
+              href="{{ variant_prod.url }}"
+              class="pdp-sarkar-vcard {% if variant_prod.id == product.id %}active{% endif %}"
+              title="{{ variant_prod.title }}"
+            >
+              {% if variant_prod.id == product.id %}
+                <span class="pdp-sarkar-vbadge active-badge">ACTIVE</span>
+              {% elsif forloop.first %}
+                <span class="pdp-sarkar-vbadge">NEW</span>
+              {% endif %}
+              <div class="pdp-sarkar-vimg">
+                {% if variant_prod.featured_media != blank %}
+                  <img
+                    src="{{ variant_prod.featured_media | image_url: width: 180 }}"
+                    alt="{{ variant_prod.title | escape }}"
+                    width="70"
+                    height="70"
+                    loading="lazy"
+                  >
+                {% endif %}
+              </div>
+              <div class="pdp-sarkar-vname">{{ variant_prod.title | split: '–' | first | split: '-' | first | strip | upcase }}</div>
+              <div class="pdp-sarkar-vsize">{% if variant_prod.title contains 'Combo' %}(3&times;6ML){% else %}(6ML){% endif %}</div>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- 7. Primary Action Form: Quantity + ADD TO CART / BUY NOW -->
       {% form 'product', product, id: 'ProductForm' %}
         <input type="hidden" name="id" value="{{ current_variant.id }}" id="SelectedVariantId">
 
-        <!-- Variant Selector (if more than 1 variant) -->
-        {% if product.variants.size > 1 %}
-          <div class="pdp-variant-block">
-            <label for="ProductVariantSelect" class="pdp-field-label">
-              Select Edition / Size
-            </label>
-            <select id="ProductVariantSelect" name="id" class="pdp-select-input">
-              {% for variant in product.variants %}
-                <option
-                  value="{{ variant.id }}"
-                  data-price="{{ variant.price | money }}"
-                  data-compare-price="MRP {{ variant.compare_at_price | default: variant.price | times: 1.6 | round | money }}"
-                  data-available="{{ variant.available }}"
-                  {% if variant == current_variant %}selected{% endif %}
-                >
-                  {{ variant.title }} &ndash; {{ variant.price | money }}
-                </option>
-              {% endfor %}
-            </select>
+        <div class="pdp-sarkar-action-row">
+          <div class="pdp-sarkar-qty">
+            <button type="button" onclick="adjustPdpQty(-1)" class="pdp-sqty-btn" aria-label="Decrease">&minus;</button>
+            <input type="number" id="PdpQtyInput" name="quantity" value="1" min="1" max="10" class="pdp-sqty-field" readonly>
+            <button type="button" onclick="adjustPdpQty(1)" class="pdp-sqty-btn" aria-label="Increase">&plus;</button>
           </div>
-        {% endif %}
 
-        <!-- Quantity Selector -->
-        <div class="pdp-qty-block">
-          <label class="pdp-field-label">Quantity</label>
-          <div class="pdp-qty-pill">
-            <button type="button" onclick="adjustPdpQty(-1)" class="pdp-qty-btn" aria-label="Decrease">&minus;</button>
-            <input type="number" id="PdpQtyInput" name="quantity" value="1" min="1" max="10" class="pdp-qty-field" readonly>
-            <button type="button" onclick="adjustPdpQty(1)" class="pdp-qty-btn" aria-label="Increase">&plus;</button>
-          </div>
-        </div>
-
-        <!-- Dual Luxury Checkout Buttons (Equal Dimensions, High-Converting) -->
-        <div class="pdp-dual-cta">
-          <!-- Button 1: Buy Online (Incentivized Gold Hero Button with Specular Shine) -->
           <button
             type="button"
-            data-action="buy-now-online"
+            data-action="buy-now"
             data-variant-id="{{ current_variant.id }}"
-            class="pdp-cta-btn pdp-cta-online shine-splash shadow-gold-glow"
-            title="Pay Online with Extra 5% Off"
+            id="AddToCartBtn"
+            class="pdp-sarkar-add-btn"
           >
-            <div class="pdp-cta-row pdp-cta-row-top">
-              <span class="pdp-cta-title">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                PAY ONLINE
-              </span>
-              <span class="pdp-cta-pill-green">5% OFF</span>
-            </div>
-            <div class="pdp-cta-row pdp-cta-row-bot">
-              <span class="pdp-cta-subtext">Free Express Air</span>
-              <span class="pdp-cta-price" id="OnlinePriceText">{{ online_price | money }}</span>
-            </div>
+            <span>ADD TO CART</span>
           </button>
+        </div>
 
-          <!-- Button 2: Buy COD (Deep Onyx Luxury Flacon Button) -->
+        <div class="pdp-sarkar-dual-checkout">
           <button
             type="button"
             data-action="buy-now-cod"
             data-variant-id="{{ current_variant.id }}"
-            class="pdp-cta-btn pdp-cta-cod"
-            title="Pay Cash on Delivery at Doorstep"
+            class="pdp-sarkar-sub-btn pdp-sub-cod"
           >
-            <div class="pdp-cta-row pdp-cta-row-top">
-              <span class="pdp-cta-title">PAY COD</span>
-              <span class="pdp-cta-pill-muted">Doorstep</span>
-            </div>
-            <div class="pdp-cta-row pdp-cta-row-bot">
-              <span class="pdp-cta-subtext">Cash on Delivery</span>
-              <span class="pdp-cta-price" id="CodPriceText">{{ current_price | money }}</span>
-            </div>
+            <span>BUY VIA COD (₹<span id="CodPriceText">{{ current_price | money_without_currency }}</span>)</span>
+          </button>
+          <button
+            type="button"
+            data-action="buy-now-online"
+            data-variant-id="{{ current_variant.id }}"
+            class="pdp-sarkar-sub-btn pdp-sub-online"
+          >
+            <span>PAY ONLINE &bull; EXTRA 5% OFF</span>
           </button>
         </div>
       {% endform %}
@@ -589,50 +561,27 @@
   </div>
 </section>
 
-<!-- 4. Permanent Luxury Sticky Bottom Purchase Bar (Glued on mobile & desktop) -->
-<aside class="pdp-sticky-bar" aria-label="Quick Purchase Bar">
-  <div class="pdp-sticky-inner">
-    <!-- Quantity Selector Pill -->
-    <div class="pdp-sticky-qty">
-      <button type="button" onclick="adjustPdpQty(-1)" class="pdp-sticky-qty-btn" aria-label="Decrease">&minus;</button>
-      <span id="StickyQtyDisplay" class="pdp-sticky-qty-num">1</span>
-      <button type="button" onclick="adjustPdpQty(1)" class="pdp-sticky-qty-btn" aria-label="Increase">&plus;</button>
+<!-- 4. Permanent Luxury Sticky Bottom Purchase Bar (Sarkar.store Standard) -->
+<aside class="pdp-sarkar-sticky" aria-label="Quick Purchase Bar">
+  <div class="pdp-sarkar-sticky-banner">
+    <span>BLACK FRIDAY SALE | FLAT 40% OFF</span>
+  </div>
+  <div class="pdp-sarkar-sticky-body">
+    <div class="pdp-sarkar-sticky-meta">
+      <div class="pdp-ssticky-name">{{ product.title | split: '–' | first | split: '-' | first | strip | upcase }} &bull; (6ML)</div>
+      <div class="pdp-ssticky-prices">
+        <span class="pdp-ssticky-cur" id="StickyPriceText">{{ current_price | money }}</span>
+        <span class="pdp-ssticky-mrp">{{ compare_price | money }}</span>
+      </div>
     </div>
 
-    <!-- Buy Online Sticky Button (Gold Hero) -->
     <button
       type="button"
-      data-action="buy-now-online"
+      data-action="buy-now"
       data-variant-id="{{ current_variant.id }}"
-      class="pdp-sticky-btn pdp-sticky-btn-online shine-splash shadow-gold-glow"
-      title="Pay Online with Extra 5% Off"
+      class="pdp-sarkar-sticky-btn"
     >
-      <div class="pdp-sbtn-row pdp-sbtn-top">
-        <span class="pdp-sbtn-title">PAY ONLINE</span>
-        <span class="pdp-sbtn-badge">5% OFF</span>
-      </div>
-      <div class="pdp-sbtn-row pdp-sbtn-bot">
-        <span class="pdp-sbtn-note">Free Air</span>
-        <span class="pdp-sbtn-price" id="StickyOnlinePrice">{{ online_price | money }}</span>
-      </div>
-    </button>
-
-    <!-- Buy COD Sticky Button (Dark Onyx) -->
-    <button
-      type="button"
-      data-action="buy-now-cod"
-      data-variant-id="{{ current_variant.id }}"
-      class="pdp-sticky-btn pdp-sticky-btn-cod"
-      title="Buy with Cash on Delivery"
-    >
-      <div class="pdp-sbtn-row pdp-sbtn-top">
-        <span class="pdp-sbtn-title">PAY COD</span>
-        <span class="pdp-sbtn-subtag">Doorstep</span>
-      </div>
-      <div class="pdp-sbtn-row pdp-sbtn-bot">
-        <span class="pdp-sbtn-note">Cash</span>
-        <span class="pdp-sbtn-price" id="StickyCodPrice">{{ current_price | money }}</span>
-      </div>
+      <span>ADD TO CART</span>
     </button>
   </div>
 </aside>
@@ -654,21 +603,17 @@
   function updateProductSlides() {
     for (let i = 0; i < totalSlides; i++) {
       const slide = document.getElementById('Slide-' + i);
-      const dot = document.getElementById('Dot-' + i);
-      const thumb = document.getElementById('Thumb-' + i);
+      const seg = document.getElementById('Segment-' + i);
       if (slide) slide.classList.toggle('active', i === currentSlideIdx);
-      if (dot) dot.classList.toggle('active', i === currentSlideIdx);
-      if (thumb) thumb.classList.toggle('active', i === currentSlideIdx);
+      if (seg) seg.classList.toggle('active', i === currentSlideIdx);
     }
   }
 
   function adjustPdpQty(delta) {
     const input = document.getElementById('PdpQtyInput');
-    const stickyDisplay = document.getElementById('StickyQtyDisplay');
+    const priceEl = document.getElementById('ProductPrice');
+    const stickyPriceEl = document.getElementById('StickyPriceText');
     const codPriceEl = document.getElementById('CodPriceText');
-    const onlinePriceEl = document.getElementById('OnlinePriceText');
-    const stickyCodPriceEl = document.getElementById('StickyCodPrice');
-    const stickyOnlinePriceEl = document.getElementById('StickyOnlinePrice');
     const basePrice = {{ current_price }};
 
     if (!input) return;
@@ -676,17 +621,12 @@
     if (qty < 1) qty = 1;
     if (qty > 10) qty = 10;
     input.value = qty;
-    if (stickyDisplay) stickyDisplay.innerText = qty;
 
     const totalCents = basePrice * qty;
-    const onlineTotalCents = Math.round(totalCents * 0.95);
-    const formattedCod = '₹' + (totalCents / 100).toLocaleString('en-IN');
-    const formattedOnline = '₹' + (onlineTotalCents / 100).toLocaleString('en-IN');
-
-    if (codPriceEl) codPriceEl.innerText = formattedCod;
-    if (onlinePriceEl) onlinePriceEl.innerText = formattedOnline;
-    if (stickyCodPriceEl) stickyCodPriceEl.innerText = formattedCod;
-    if (stickyOnlinePriceEl) stickyOnlinePriceEl.innerText = formattedOnline;
+    const formatted = '₹ ' + (totalCents / 100).toLocaleString('en-IN');
+    if (priceEl) priceEl.innerText = formatted;
+    if (stickyPriceEl) stickyPriceEl.innerText = formatted;
+    if (codPriceEl) codPriceEl.innerText = (totalCents / 100).toLocaleString('en-IN');
   }
 
   function checkIndianPincode() {
