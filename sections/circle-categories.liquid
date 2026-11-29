@@ -65,8 +65,22 @@
               {% endif %}
             </div>
           </div>
+          {%- assign raw_name = prod.title | split: '–' | first | split: '-' | first | strip -%}
+          {%- if raw_name contains 'Combo' or raw_name contains 'COMBO' or raw_name contains 'combo' -%}
+            {%- assign clean_cat_title = 'COMBOS' -%}
+          {%- elsif raw_name contains 'Dream' or raw_name contains 'DREAM' -%}
+            {%- assign clean_cat_title = 'DREAM OUD' -%}
+          {%- elsif raw_name contains 'Ameer' or raw_name contains 'AMEER' -%}
+            {%- assign clean_cat_title = 'AMEER AL OUD' -%}
+          {%- elsif raw_name contains 'Gulab' or raw_name contains 'GULAB' or raw_name contains 'Rose' -%}
+            {%- assign clean_cat_title = 'RUH GULAB' -%}
+          {%- elsif raw_name contains 'White' or raw_name contains 'WHITE' -%}
+            {%- assign clean_cat_title = 'WHITE OUDH' -%}
+          {%- else -%}
+            {%- assign clean_cat_title = raw_name | remove: 'Abu Haami' | remove: 'ABU HAAMI' | remove: 'Special Luxury' | remove: 'Attar' | strip | upcase -%}
+          {%- endif -%}
           <span class="circle-cat-label">
-            {{ prod.title | split: '–' | first | split: '-' | first | split: 'Attar' | first | strip | upcase }}
+            {{ clean_cat_title }}
           </span>
         </a>
       {% else %}

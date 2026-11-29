@@ -212,11 +212,32 @@
         </div>
       </div>
 
-      <!-- 6. Choose Variants (Sarkar.store Visual Flacon Cards) -->
+      <!-- 6. Choose Variants (Compact Image-Centric Visual Cards) -->
       <div class="pdp-sarkar-variants-box">
         <div class="pdp-sarkar-section-title">Choose variants</div>
         <div class="pdp-sarkar-variants-grid no-scrollbar">
           {% for variant_prod in collections.all.products limit: 5 %}
+            {%- assign v_raw = variant_prod.title | split: '–' | first | split: '-' | first | strip -%}
+            {%- if v_raw contains 'Combo' or v_raw contains 'COMBO' or v_raw contains 'combo' -%}
+              {%- assign v_short = 'COMBO' -%}
+              {%- assign v_vol = '(3×6ML)' -%}
+            {%- elsif v_raw contains 'Dream' or v_raw contains 'DREAM' -%}
+              {%- assign v_short = 'DREAM OUD' -%}
+              {%- assign v_vol = '(6ML)' -%}
+            {%- elsif v_raw contains 'Ameer' or v_raw contains 'AMEER' -%}
+              {%- assign v_short = 'AMEER OUD' -%}
+              {%- assign v_vol = '(6ML)' -%}
+            {%- elsif v_raw contains 'Gulab' or v_raw contains 'GULAB' or v_raw contains 'Rose' -%}
+              {%- assign v_short = 'RUH GULAB' -%}
+              {%- assign v_vol = '(6ML)' -%}
+            {%- elsif v_raw contains 'White' or v_raw contains 'WHITE' -%}
+              {%- assign v_short = 'WHITE OUDH' -%}
+              {%- assign v_vol = '(6ML)' -%}
+            {%- else -%}
+              {%- assign v_short = v_raw | remove: 'Abu Haami' | remove: 'ABU HAAMI' | remove: 'Special Luxury' | remove: 'Attar' | strip | upcase -%}
+              {%- assign v_vol = '(6ML)' -%}
+            {%- endif -%}
+
             <a
               href="{{ variant_prod.url }}"
               class="pdp-sarkar-vcard {% if variant_prod.id == product.id %}active{% endif %}"
@@ -232,14 +253,14 @@
                   <img
                     src="{{ variant_prod.featured_media | image_url: width: 180 }}"
                     alt="{{ variant_prod.title | escape }}"
-                    width="70"
-                    height="70"
+                    width="60"
+                    height="60"
                     loading="lazy"
                   >
                 {% endif %}
               </div>
-              <div class="pdp-sarkar-vname">{{ variant_prod.title | split: '–' | first | split: '-' | first | strip | upcase }}</div>
-              <div class="pdp-sarkar-vsize">{% if variant_prod.title contains 'Combo' %}(3&times;6ML){% else %}(6ML){% endif %}</div>
+              <div class="pdp-sarkar-vname">{{ v_short }}</div>
+              <div class="pdp-sarkar-vsize">{{ v_vol }}</div>
             </a>
           {% endfor %}
         </div>
@@ -264,25 +285,6 @@
             class="pdp-sarkar-add-btn"
           >
             <span>ADD TO CART</span>
-          </button>
-        </div>
-
-        <div class="pdp-sarkar-dual-checkout">
-          <button
-            type="button"
-            data-action="buy-now-cod"
-            data-variant-id="{{ current_variant.id }}"
-            class="pdp-sarkar-sub-btn pdp-sub-cod"
-          >
-            <span>BUY VIA COD (₹<span id="CodPriceText">{{ current_price | money_without_currency }}</span>)</span>
-          </button>
-          <button
-            type="button"
-            data-action="buy-now-online"
-            data-variant-id="{{ current_variant.id }}"
-            class="pdp-sarkar-sub-btn pdp-sub-online"
-          >
-            <span>PAY ONLINE &bull; EXTRA 5% OFF</span>
           </button>
         </div>
       {% endform %}
@@ -624,9 +626,6 @@
 
 <!-- 4. Permanent Luxury Sticky Bottom Purchase Bar (Sarkar.store Standard) -->
 <aside class="pdp-sarkar-sticky" aria-label="Quick Purchase Bar">
-  <div class="pdp-sarkar-sticky-banner">
-    <span>ROYAL ARTISANAL SALE | FLAT 40% OFF &bull; FREE AIR SHIPPING</span>
-  </div>
   <div class="pdp-sarkar-sticky-body">
     <div class="pdp-sarkar-sticky-meta">
       <div class="pdp-ssticky-name">{{ product.title | split: '–' | first | split: '-' | first | strip | upcase }} &bull; (6ML)</div>
