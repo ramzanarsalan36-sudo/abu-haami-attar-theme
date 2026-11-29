@@ -66,9 +66,10 @@
         </h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:13px; display:flex; flex-direction:column; gap:0.5rem;">
           <li><a href="#collection" style="color:#5C442D; text-decoration:none;">Our Top Collection</a></li>
-          <li><a href="/pages/about" style="color:#5C442D; text-decoration:none;">Our Heritage & Story</a></li>
-          <li><a href="/policies/shipping-policy" style="color:#5C442D; text-decoration:none;">Shipping Policy</a></li>
-          <li><a href="/policies/refund-policy" style="color:#5C442D; text-decoration:none;">Returns & Exchanges</a></li>
+          <li><a href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}" style="color:#5C442D; text-decoration:none;">Shipping Policy</a></li>
+          <li><a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}" style="color:#5C442D; text-decoration:none;">Returns & Exchanges</a></li>
+          <li><a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}" style="color:#5C442D; text-decoration:none;">Privacy Policy</a></li>
+          <li><a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}" style="color:#5C442D; text-decoration:none;">Terms of Service</a></li>
         </ul>
       </div>
 
@@ -100,7 +101,7 @@
             </button>
           </div>
           {% if form.posted_successfully? %}
-            <p style="color:#065F46; font-size:11px; margin-top:0.5rem; font-weight:600;">Thank you for subscribing to Abu Haani.</p>
+            <p style="color:#065F46; font-size:11px; margin-top:0.5rem; font-weight:600;">Thank you for subscribing to Abu Haami.</p>
           {% endif %}
         {% endform %}
       </div>
@@ -108,7 +109,7 @@
 
     <!-- 3. COPYRIGHT BAR -->
     <div style="padding-top:1.5rem; border-top:1px solid #DFCBA0; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; font-size:11px; color:#8C765C;">
-      <p style="margin:0;">&copy; {{ 'now' | date: '%Y' }} Abu Haani Parfumerie. All rights reserved.</p>
+      <p style="margin:0;">&copy; {{ 'now' | date: '%Y' }} Abu Haami Parfumerie. All rights reserved.</p>
       <p style="margin:0;">100% Artisanal &bull; Made in India &bull; Pure Attar Oils</p>
     </div>
   </div>

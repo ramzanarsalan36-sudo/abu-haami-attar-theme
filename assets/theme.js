@@ -1,5 +1,5 @@
 /**
- * Abu Haani Artisanal Parfumerie - Official Native Shopify Theme Scripts
+ * Abu Haami Artisanal Parfumerie - Official Native Shopify Theme Scripts
  * Handles AJAX Cart Drawer, Navigation Drawer, Search Modal, and PDP Variant Switching
  */
 
@@ -235,10 +235,12 @@ async function fetchCartAndRender() {
       subtotalEl.innerText = formatMoney(cart.total_price);
     }
 
-    itemsContainer.innerHTML = cart.items.map((item, index) => `
+    itemsContainer.innerHTML = cart.items.map((item, index) => {
+      const itemImg = (item.featured_image && item.featured_image.url) || item.image || '';
+      return `
       <div class="cart-item-row" style="display:flex; gap:0.75rem; padding:0.75rem 0; border-bottom:1px solid #E8DDCA; align-items:center;">
         <div style="width:56px; height:56px; border-radius:0.75rem; overflow:hidden; background:#FFF; border:1px solid #E8DDCA; flex-shrink:0;">
-          <img src="${item.featured_image.url}" alt="${item.title}" style="width:100%; height:100%; object-fit:contain;" />
+          <img src="${itemImg}" alt="${item.title || item.product_title}" style="width:100%; height:100%; object-fit:contain;" />
         </div>
         <div style="flex:1; min-width:0;">
           <h4 style="margin:0; font-size:0.8125rem; font-weight:700; color:#2C1D0E; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
@@ -255,7 +257,8 @@ async function fetchCartAndRender() {
           </div>
         </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
 
   } catch (err) {
     console.error('Cart render error:', err);
