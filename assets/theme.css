@@ -1027,43 +1027,59 @@ h1, h2, h3, h4, .font-serif {
 .pdp-assurance-bar {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.625rem;
-  background: #FFF;
-  border-radius: 0.875rem;
-  padding: 0.75rem;
-  border: 1px solid #E8E0D2;
-  margin-bottom: 0.5rem;
+  gap: 1rem 0.85rem;
+  background: #FFFDF9;
+  border-radius: 1.25rem;
+  padding: 1.15rem 1rem;
+  border: 1px solid #E8DCBE;
+  margin-bottom: 1.25rem;
   width: 100%;
   box-sizing: border-box;
 }
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .pdp-assurance-bar {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    padding: 0.75rem 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 1.25rem 1.25rem;
+    gap: 1.25rem 1rem;
   }
 }
 .pdp-assurance-item {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
   min-width: 0;
 }
-.pdp-assurance-item svg {
-  color: #8A5F1A;
+.pdp-assurance-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #FAF3E0;
+  border: 1px solid #DFC685;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7A5318;
   flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(184, 146, 72, 0.12);
+}
+.pdp-assurance-icon svg {
+  color: #7A5318;
+  width: 20px;
+  height: 20px;
 }
 .pdp-assurance-title {
   display: block;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
-  color: #2C1D0E;
-  line-height: 1.2;
+  color: #1A1005;
+  line-height: 1.25;
 }
 .pdp-assurance-sub {
   display: block;
-  font-size: 9px;
+  font-size: 11px;
   color: #7A6956;
-  line-height: 1.2;
+  line-height: 1.3;
+  margin-top: 2px;
 }
 
 .pdp-pincode-card {
@@ -1245,94 +1261,371 @@ h1, h2, h3, h4, .font-serif {
   line-height: 1.6;
 }
 
+/* ========================================================================== */
+/* CUSTOMER REVIEWS SECTION (Official D2C Luxury Standard)                    */
+/* ========================================================================== */
+.pdp-reviews-section {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid #E8DCBE;
+}
+.pdp-reviews-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 1.75rem;
+}
+.pdp-reviews-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8A5F1A;
+  background: #FAF3E0;
+  border: 1px solid #E8DCBE;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  margin-bottom: 0.5rem;
+}
+.pdp-reviews-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: #1A1005;
+  margin: 0 0 0.35rem;
+}
+.pdp-reviews-subtitle {
+  font-size: 12.5px;
+  color: #6B5B4B;
+  margin: 0;
+}
+
+/* Reviews Summary Card */
+.pdp-reviews-summary-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  background: #FFFDF9;
+  border: 1px solid #E8DCBE;
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+@media (min-width: 768px) {
+  .pdp-reviews-summary-card {
+    grid-template-columns: 1.1fr 1.3fr 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.75rem 2rem;
+  }
+}
+.pdp-reviews-score-box {
+  text-align: center;
+}
+.pdp-reviews-score-num {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #1A1005;
+  line-height: 1;
+  font-family: 'Playfair Display', serif;
+}
+.pdp-reviews-stars {
+  color: #D4AF37;
+  font-size: 1.25rem;
+  letter-spacing: 0.15em;
+  margin: 0.35rem 0 0.25rem;
+}
+.pdp-reviews-count-text {
+  font-size: 12px;
+  color: #6B5B4B;
+  font-weight: 600;
+}
+.pdp-reviews-rec-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 11px;
+  color: #2F6F3E;
+  background: #EDF7EE;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+/* Rating Breakdown Bars */
+.pdp-reviews-bars-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.pdp-rating-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 11.5px;
+}
+.pdp-bar-label {
+  width: 24px;
+  font-weight: 600;
+  color: #4B3A2B;
+}
+.pdp-bar-track {
+  flex: 1;
+  height: 7px;
+  background: #EFE8DA;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.pdp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #E5B542 0%, #D4AF37 100%);
+  border-radius: 9999px;
+}
+.pdp-bar-num {
+  width: 28px;
+  text-align: right;
+  font-size: 11px;
+  color: #7A6956;
+}
+
+/* Quick Highlights & Write Review CTA */
+.pdp-reviews-highlights-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+.pdp-highlight-metric {
+  text-align: center;
+}
+.pdp-metric-val {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #8A5F1A;
+  line-height: 1.2;
+}
+.pdp-metric-lbl {
+  font-size: 10.5px;
+  color: #7A6956;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.pdp-write-review-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: #1F150D;
+  color: #FAF3E0;
+  border: 1px solid #DFC685;
+  border-radius: 0.5rem;
+  padding: 0.55rem 1rem;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  width: 100%;
+  max-width: 200px;
+  transition: all 0.2s ease;
+}
+.pdp-write-review-btn:hover {
+  background: #332314;
+  border-color: #F3CD68;
+}
+
+/* Filter Chips */
+.pdp-review-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+.pdp-filter-chip {
+  background: #FFF;
+  border: 1px solid #DFC685;
+  color: #4B3A2B;
+  border-radius: 9999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+.pdp-filter-chip.active, .pdp-filter-chip:hover {
+  background: #1F150D;
+  color: #FAF4E8;
+  border-color: #1F150D;
+}
+
+/* Review Cards Grid */
+.pdp-review-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .pdp-review-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+.pdp-review-card {
+  background: #FFFDF9;
+  border: 1px solid #E8DCBE;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease;
+}
+.pdp-review-card:hover {
+  box-shadow: 0 4px 16px rgba(44, 29, 14, 0.06);
+}
+.pdp-review-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+.pdp-review-card .pdp-review-stars {
+  color: #D4AF37;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+.pdp-review-date {
+  font-size: 11px;
+  color: #8C765C;
+}
+.pdp-reviewer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+.pdp-reviewer-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1A1005;
+}
+.pdp-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 10.5px;
+  color: #2F6F3E;
+  font-weight: 600;
+}
+.pdp-review-product-tag {
+  font-size: 10.5px;
+  color: #8A5F1A;
+  margin-bottom: 0.65rem;
+}
+.pdp-review-headline {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1A1005;
+  margin: 0 0 0.4rem;
+  line-height: 1.35;
+}
+.pdp-review-text {
+  font-size: 12px;
+  color: #4B3A2B;
+  line-height: 1.6;
+  margin: 0 0 0.85rem;
+  flex: 1;
+}
+.pdp-review-helpful {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.65rem;
+  border-top: 1px solid #EFE8DA;
+  font-size: 11px;
+  color: #7A6956;
+}
+.pdp-helpful-btn {
+  background: #FAF5EB;
+  border: 1px solid #DFC685;
+  border-radius: 0.35rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 11px;
+  color: #4B3A2B;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pdp-helpful-btn.active {
+  background: #1F150D;
+  color: #FAF4E8;
+  border-color: #1F150D;
+}
+
 /* Related Fragrances Section */
 .pdp-related-section {
-  margin-top: 2.5rem;
+  margin-top: 3rem;
   padding-top: 2rem;
-  border-top: 1px solid #E5E7EB;
+  border-top: 1px solid #E8DCBE;
 }
 .pdp-related-header {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  gap: 0.5rem;
+}
+.pdp-related-pretitle {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8A5F1A;
+  margin-bottom: 0.2rem;
 }
 .pdp-related-title {
-  font-size: 1.125rem;
-  font-weight: 800;
-  color: #2C1D0E;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1A1005;
   margin: 0;
 }
 .pdp-related-subtitle {
-  font-size: 11px;
-  color: #6B7280;
+  font-size: 11.5px;
+  color: #6B5B4B;
   margin: 2px 0 0;
 }
 .pdp-related-all {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   color: #8A5F1A;
   text-decoration: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.15s ease;
+}
+.pdp-related-all:hover {
+  color: #1A1005;
 }
 .pdp-related-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
-@media (min-width: 640px) {
-  .pdp-related-grid { grid-template-columns: repeat(4, 1fr); }
-}
-.pdp-rel-card {
-  background: #FFF;
-  border-radius: 1rem;
-  padding: 0.75rem;
-  border: 1px solid #E5E7EB;
-  text-decoration: none;
-  color: inherit;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-.pdp-rel-card:hover {
-  transform: translateY(-2px);
-  border-color: #8A5F1A;
-}
-.pdp-rel-image-wrap {
-  aspect-ratio: 1 / 1;
-  border-radius: 0.75rem;
-  overflow: hidden;
-  background: #FAF6EE;
-  margin-bottom: 0.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.pdp-rel-image-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.pdp-rel-title {
-  font-size: 11px;
-  font-weight: 700;
-  color: #2C1D0E;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin: 0;
-}
-.pdp-rel-price-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 0.25rem;
-}
-.pdp-rel-price {
-  font-size: 11px;
-  font-weight: 800;
-  color: #8A5F1A;
-}
-.pdp-rel-size {
-  font-size: 10px;
-  color: #9CA3AF;
+@media (min-width: 768px) {
+  .pdp-related-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
 }
 
 /* Permanent Luxury Sticky Bottom Purchase Bar */
