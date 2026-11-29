@@ -286,7 +286,7 @@ function initVariantSelection() {
     if (submitBtn) {
       if (available) {
         submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>🛒</span><span>Add to Cart • Free Air Delivery</span>';
+        submitBtn.innerHTML = '<span>Add to Bag &bull; Free Air Delivery</span>';
       } else {
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<span>Sold Out</span>';

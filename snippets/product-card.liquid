@@ -1,5 +1,5 @@
 {% comment %}
-  Abu Haani Product Card Snippet — Aadil Qadri & Sarkar Store Luxury Conversion Standard
+  Abu Haani Product Card Snippet — Authentic High-End Fragrance D2C Standard
   Accepts:
   - product: {Object} Product Liquid object
 {% endcomment %}
@@ -9,9 +9,7 @@
   <div class="product-card-image-wrap">
     {% if product.compare_at_price > product.price %}
       {% assign savings = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
-      <span class="product-card-badge-discount">-{{ savings }}% OFF</span>
-    {% else %}
-      <span class="product-card-badge-gold">✦ ROYAL ATTAR</span>
+      <span class="product-card-badge-discount">SAVE {{ savings }}%</span>
     {% endif %}
 
     {% if product.featured_media != blank %}
@@ -30,12 +28,8 @@
 
   <!-- 2. Product Information -->
   <div class="product-card-body">
-    <!-- Star Rating Strip -->
-    <div class="product-card-rating">
-      <span class="stars">★★★★★</span>
-      <span class="rating-num">4.9</span>
-      <span class="rating-count">(600+)</span>
-    </div>
+    <!-- Subtitle / Formulation Category -->
+    <p class="product-card-category">Pure Artisanal Attar &bull; 6 ml</p>
 
     <h3 class="product-card-title">
       {{ product.title }}
@@ -52,16 +46,15 @@
 
     <!-- COD Available Notice -->
     <div class="product-card-cod-badge">
-      <span>💵</span>
-      <span>Cash on Delivery Available</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      <span>Cash on Delivery</span>
     </div>
 
-    <!-- Exact 24K Gold 1-Click Buy Now Button -->
+    <!-- Refined 1-Click Buy Now Button -->
     <div class="product-card-action">
-      <div class="product-card-btn gold-bg-gradient shadow-gold-glow">
-        <span style="color:#92400E; font-size:12px;">⚡</span>
+      <div class="product-card-btn gold-bg-gradient">
         <span>BUY NOW</span>
-        <span style="font-size:14px; font-weight:900;">&rarr;</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
       </div>
     </div>
   </div>
