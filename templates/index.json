@@ -47,6 +47,13 @@
         "show_ticker": true
       }
     },
+    "circle_categories": {
+      "type": "circle-categories",
+      "settings": {
+        "heading": "Wear The RARE",
+        "subheading": "100% Pure Artisanal Royal Attars"
+      }
+    },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
@@ -59,6 +66,7 @@
   },
   "order": [
     "hero_video",
+    "circle_categories",
     "featured_collection"
   ]
 }

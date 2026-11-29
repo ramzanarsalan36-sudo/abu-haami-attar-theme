@@ -1,0 +1,182 @@
+<section class="circle-categories-section theme-container" aria-label="Signature Collections">
+  <!-- Section Title (Exact "Wear The RARE" Luxury Serif Styling) -->
+  <div class="circle-categories-header">
+    <h2 class="circle-categories-title">{{ section.settings.heading | default: "Wear The RARE" }}</h2>
+    {% if section.settings.subheading != blank %}
+      <p class="circle-categories-subtitle">{{ section.settings.subheading }}</p>
+    {% endif %}
+  </div>
+
+  <!-- Horizontal Scrollable Story Circles -->
+  <div class="circle-categories-track no-scrollbar">
+    {% if section.blocks.size > 0 %}
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.link | default: '#collection' }}" class="circle-cat-item" {{ block.shopify_attributes }}>
+          <div class="circle-cat-ring">
+            <div class="circle-cat-frame">
+              {% if block.settings.image != blank %}
+                <img
+                  src="{{ block.settings.image | image_url: width: 240 }}"
+                  alt="{{ block.settings.title | escape }}"
+                  width="110"
+                  height="110"
+                  class="circle-cat-img"
+                  loading="lazy"
+                >
+              {% else %}
+                <img
+                  src="https://cdn.shopify.com/s/files/1/0852/1826/3299/files/AttarImages_15__jpg.jpg?v=1794904976"
+                  alt="{{ block.settings.title | escape }}"
+                  width="110"
+                  height="110"
+                  class="circle-cat-img"
+                  loading="lazy"
+                >
+              {% endif %}
+            </div>
+          </div>
+          <span class="circle-cat-label">{{ block.settings.title }}</span>
+        </a>
+      {% endfor %}
+    {% else %}
+      {% comment %} Auto-generate circles from products in collection with fallback {% endcomment %}
+      {% for prod in collections.all.products limit: 6 %}
+        <a href="{{ prod.url }}" class="circle-cat-item" title="{{ prod.title }}">
+          <div class="circle-cat-ring">
+            <div class="circle-cat-frame">
+              {% if prod.featured_media != blank %}
+                <img
+                  src="{{ prod.featured_media | image_url: width: 240 }}"
+                  alt="{{ prod.title | escape }}"
+                  width="110"
+                  height="110"
+                  class="circle-cat-img"
+                  loading="lazy"
+                >
+              {% else %}
+                <img
+                  src="https://cdn.shopify.com/s/files/1/0852/1826/3299/files/AttarImages_15__jpg.jpg?v=1794904976"
+                  alt="{{ prod.title | escape }}"
+                  width="110"
+                  height="110"
+                  class="circle-cat-img"
+                  loading="lazy"
+                >
+              {% endif %}
+            </div>
+          </div>
+          <span class="circle-cat-label">
+            {{ prod.title | split: '–' | first | split: '-' | first | split: 'Attar' | first | strip | upcase }}
+          </span>
+        </a>
+      {% else %}
+        <!-- Fallback items matching reference image layout -->
+        <a href="#collection" class="circle-cat-item">
+          <div class="circle-cat-ring">
+            <div class="circle-cat-frame">
+              <img src="https://cdn.shopify.com/s/files/1/0852/1826/3299/files/AttarImages_15__jpg.jpg?v=1794904976" alt="Oud Collection" class="circle-cat-img" loading="lazy">
+            </div>
+          </div>
+          <span class="circle-cat-label">OUD</span>
+        </a>
+        <a href="#collection" class="circle-cat-item">
+          <div class="circle-cat-ring">
+            <div class="circle-cat-frame">
+              <img src="https://cdn.shopify.com/s/files/1/0852/1826/3299/files/AttarImages_15__jpg.jpg?v=1794904976" alt="Rose Attar" class="circle-cat-img" loading="lazy">
+            </div>
+          </div>
+          <span class="circle-cat-label">ROSE</span>
+        </a>
+        <a href="#collection" class="circle-cat-item">
+          <div class="circle-cat-ring">
+            <div class="circle-cat-frame">
+              <img src="https://cdn.shopify.com/s/files/1/0852/1826/3299/files/AttarImages_15__jpg.jpg?v=1794904976" alt="White Musk" class="circle-cat-img" loading="lazy">
+            </div>
+          </div>
+          <span class="circle-cat-label">MUSK</span>
+        </a>
+        <a href="#collection" class="circle-cat-item">
+          <div class="circle-cat-ring">
+            <div class="circle-cat-frame">
+              <img src="https://cdn.shopify.com/s/files/1/0852/1826/3299/files/AttarImages_15__jpg.jpg?v=1794904976" alt="Royal Amber" class="circle-cat-img" loading="lazy">
+            </div>
+          </div>
+          <span class="circle-cat-label">AMBER</span>
+        </a>
+        <a href="/products/abu-haami-special-luxury-attar-combo-3-6-ml" class="circle-cat-item">
+          <div class="circle-cat-ring">
+            <div class="circle-cat-frame">
+              <img src="https://cdn.shopify.com/s/files/1/0852/1826/3299/files/AttarImages_15__jpg.jpg?v=1794904976" alt="Luxury Combo" class="circle-cat-img" loading="lazy">
+            </div>
+          </div>
+          <span class="circle-cat-label">COMBOS</span>
+        </a>
+        <a href="#collection" class="circle-cat-item">
+          <div class="circle-cat-ring">
+            <div class="circle-cat-frame">
+              <img src="https://cdn.shopify.com/s/files/1/0852/1826/3299/files/AttarImages_15__jpg.jpg?v=1794904976" alt="All Attars" class="circle-cat-img" loading="lazy">
+            </div>
+          </div>
+          <span class="circle-cat-label">ALL ATTARS</span>
+        </a>
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Circle Categories",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Wear The RARE"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "100% Pure Artisanal Royal Attars"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category_item",
+      "name": "Category Circle",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Circle Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Name",
+          "default": "OUD"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link Destination"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Circle Categories",
+      "blocks": [
+        { "type": "category_item", "settings": { "title": "OUD" } },
+        { "type": "category_item", "settings": { "title": "ROSE" } },
+        { "type": "category_item", "settings": { "title": "MUSK" } },
+        { "type": "category_item", "settings": { "title": "AMBER" } },
+        { "type": "category_item", "settings": { "title": "COMBOS" } },
+        { "type": "category_item", "settings": { "title": "ALL ATTARS" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

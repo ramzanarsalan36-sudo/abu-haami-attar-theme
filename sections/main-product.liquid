@@ -40,60 +40,104 @@
     <div class="pdp-media-column">
       <div class="pdp-media-frame" id="PdpMediaFrame">
           
-          <!-- Media Slides List -->
+          <!-- Media Slides List (Video First Standard) -->
+          {%- assign video_items = product.media | where: 'media_type', 'video' -%}
+          {%- assign ext_video_items = product.media | where: 'media_type', 'external_video' -%}
+          {%- assign image_items = product.media | where: 'media_type', 'image' -%}
+          {%- assign has_native_video = false -%}
+          {%- if video_items.size > 0 or ext_video_items.size > 0 -%}
+            {%- assign has_native_video = true -%}
+          {%- endif -%}
+
           <div class="pdp-slides-container" id="PdpSlidesContainer">
-            {% for media in product.media %}
-              <div class="pdp-slide {% if forloop.first %}active{% endif %}" id="Slide-{{ forloop.index0 }}">
-                {% case media.media_type %}
-                  {% when 'image' %}
-                    <img
-                      src="{{ media | image_url: width: 900 }}"
-                      alt="{{ media.alt | default: product.title | escape }}"
-                      width="600"
-                      height="600"
-                      class="pdp-slide-img"
-                      {% if forloop.first %}loading="eager"{% else %}loading="lazy"{% endif %}
-                    >
-                  {% when 'video' %}
-                    {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: true, playsinline: true, class: 'pdp-slide-video' }}
-                  {% else %}
-                    {{ media | media_tag: class: 'pdp-slide-media' }}
-                {% endcase %}
-              </div>
+            {% if has_native_video %}
+              {%- assign slide_counter = 0 -%}
+              {% for media in video_items %}
+                <div class="pdp-slide {% if slide_counter == 0 %}active{% endif %}" id="Slide-{{ slide_counter }}">
+                  {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: true, playsinline: true, class: 'pdp-slide-video' }}
+                </div>
+                {%- assign slide_counter = slide_counter | plus: 1 -%}
+              {% endfor %}
+              {% for media in ext_video_items %}
+                <div class="pdp-slide {% if slide_counter == 0 %}active{% endif %}" id="Slide-{{ slide_counter }}">
+                  {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: true, playsinline: true, class: 'pdp-slide-video' }}
+                </div>
+                {%- assign slide_counter = slide_counter | plus: 1 -%}
+              {% endfor %}
+              {% for media in image_items %}
+                <div class="pdp-slide {% if slide_counter == 0 %}active{% endif %}" id="Slide-{{ slide_counter }}">
+                  <img
+                    src="{{ media | image_url: width: 900 }}"
+                    alt="{{ media.alt | default: product.title | escape }}"
+                    width="600"
+                    height="600"
+                    class="pdp-slide-img"
+                    {% if slide_counter == 0 %}loading="eager"{% else %}loading="lazy"{% endif %}
+                  >
+                </div>
+                {%- assign slide_counter = slide_counter | plus: 1 -%}
+              {% endfor %}
             {% else %}
-              <div class="pdp-slide active">
-                {{ 'product-1' | placeholder_svg_tag: 'pdp-slide-img' }}
+              <!-- Slide 0: High-Definition Artisanal Attar Video First -->
+              <div class="pdp-slide active" id="Slide-0">
+                <video
+                  src="https://cdn.shopify.com/videos/c/vp/8d944a00be3d4e40ac3cbb02298486a6/8d944a00be3d4e40ac3cbb02298486a6.HD-720p-4.5Mbps-101667455.mp4"
+                  poster="https://cdn.shopify.com/s/files/1/0852/1826/3299/files/AttarImages_15__jpg.jpg?v=1794904976"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  class="pdp-slide-video"
+                ></video>
               </div>
-            {% endfor %}
+
+              {% for media in product.media %}
+                <div class="pdp-slide" id="Slide-{{ forloop.index }}">
+                  <img
+                    src="{{ media | image_url: width: 900 }}"
+                    alt="{{ media.alt | default: product.title | escape }}"
+                    width="600"
+                    height="600"
+                    class="pdp-slide-img"
+                    loading="lazy"
+                  >
+                </div>
+              {% else %}
+                <div class="pdp-slide" id="Slide-1">
+                  {{ 'product-1' | placeholder_svg_tag: 'pdp-slide-img' }}
+                </div>
+              {% endfor %}
+            {% endif %}
           </div>
 
           <!-- Prev Slide Arrow Button -->
-          {% if product.media.size > 1 %}
-            <button
-              type="button"
-              onclick="changeProductSlide(-1)"
-              class="pdp-nav-arrow pdp-arrow-prev"
-              aria-label="Previous photo"
-            >
-              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
+          <button
+            type="button"
+            onclick="changeProductSlide(-1)"
+            class="pdp-nav-arrow pdp-arrow-prev"
+            aria-label="Previous photo"
+          >
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
 
-            <!-- Next Slide Arrow Button -->
-            <button
-              type="button"
-              onclick="changeProductSlide(1)"
-              class="pdp-nav-arrow pdp-arrow-next"
-              aria-label="Next photo"
-            >
-              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
+          <!-- Next Slide Arrow Button -->
+          <button
+            type="button"
+            onclick="changeProductSlide(1)"
+            class="pdp-nav-arrow pdp-arrow-next"
+            aria-label="Next photo"
+          >
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
 
-            <!-- Single Segmented Progress Line (Sarkar.store Style) -->
-            <div class="pdp-segmented-line" id="PdpSegmentedLine">
+          <!-- Single Segmented Progress Line (Sarkar.store Style) -->
+          <div class="pdp-segmented-line" id="PdpSegmentedLine">
+            {% if has_native_video %}
               {% for media in product.media %}
                 <button
                   type="button"
@@ -103,8 +147,25 @@
                   aria-label="Slide {{ forloop.index }}"
                 ></button>
               {% endfor %}
-            </div>
-          {% endif %}
+            {% else %}
+              <button
+                type="button"
+                class="pdp-line-segment active"
+                id="Segment-0"
+                onclick="selectProductSlide(0)"
+                aria-label="Slide 1 (Video)"
+              ></button>
+              {% for media in product.media %}
+                <button
+                  type="button"
+                  class="pdp-line-segment"
+                  id="Segment-{{ forloop.index }}"
+                  onclick="selectProductSlide({{ forloop.index }})"
+                  aria-label="Slide {{ forloop.index | plus: 1 }}"
+                ></button>
+              {% endfor %}
+            {% endif %}
+          </div>
         </div>
       </div>
 
@@ -138,7 +199,7 @@
         <span class="pdp-sarkar-compare" id="ProductComparePrice">MRP {{ compare_price | money }}</span>
         <div class="pdp-sarkar-sale-pill">
           <span class="pdp-sarkar-dot"></span>
-          <span>BLACK FRIDAY &bull; 40% OFF</span>
+          <span>SPECIAL OFFER &bull; 40% OFF</span>
         </div>
       </div>
       <div class="pdp-sarkar-tax-note">Incl. of all taxes &bull; Free express delivery across India</div>
@@ -564,7 +625,7 @@
 <!-- 4. Permanent Luxury Sticky Bottom Purchase Bar (Sarkar.store Standard) -->
 <aside class="pdp-sarkar-sticky" aria-label="Quick Purchase Bar">
   <div class="pdp-sarkar-sticky-banner">
-    <span>BLACK FRIDAY SALE | FLAT 40% OFF</span>
+    <span>ROYAL ARTISANAL SALE | FLAT 40% OFF &bull; FREE AIR SHIPPING</span>
   </div>
   <div class="pdp-sarkar-sticky-body">
     <div class="pdp-sarkar-sticky-meta">
@@ -588,26 +649,48 @@
 
 <script>
   let currentSlideIdx = 0;
-  const totalSlides = {{ product.media.size | default: 1 }};
+  const totalSlides = {% if has_native_video %}{{ product.media.size | default: 1 }}{% else %}{{ product.media.size | plus: 1 }}{% endif %};
 
   function selectProductSlide(index) {
     currentSlideIdx = index;
-    updateProductSlides();
+    const container = document.getElementById('PdpSlidesContainer');
+    if (container) {
+      const slideWidth = container.clientWidth;
+      container.scrollTo({ left: index * slideWidth, behavior: 'smooth' });
+    }
+    updateSegmentIndicators();
   }
 
   function changeProductSlide(delta) {
     currentSlideIdx = (currentSlideIdx + delta + totalSlides) % totalSlides;
-    updateProductSlides();
+    selectProductSlide(currentSlideIdx);
   }
 
-  function updateProductSlides() {
+  function updateSegmentIndicators() {
     for (let i = 0; i < totalSlides; i++) {
-      const slide = document.getElementById('Slide-' + i);
       const seg = document.getElementById('Segment-' + i);
-      if (slide) slide.classList.toggle('active', i === currentSlideIdx);
       if (seg) seg.classList.toggle('active', i === currentSlideIdx);
     }
   }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.getElementById('PdpSlidesContainer');
+    if (container) {
+      let isScrollingTimer;
+      container.addEventListener('scroll', () => {
+        window.clearTimeout(isScrollingTimer);
+        isScrollingTimer = setTimeout(() => {
+          const scrollPos = container.scrollLeft;
+          const slideWidth = container.clientWidth || 1;
+          const idx = Math.round(scrollPos / slideWidth);
+          if (idx >= 0 && idx < totalSlides && idx !== currentSlideIdx) {
+            currentSlideIdx = idx;
+            updateSegmentIndicators();
+          }
+        }, 30);
+      }, { passive: true });
+    }
+  });
 
   function adjustPdpQty(delta) {
     const input = document.getElementById('PdpQtyInput');

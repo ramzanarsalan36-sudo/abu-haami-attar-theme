@@ -325,7 +325,7 @@ h1, h2, h3, h4, .font-serif {
 .product-card {
   background: var(--bg-card);
   border: 1px solid var(--border-gold);
-  border-radius: 1.25rem;
+  border-radius: 4px; /* Crisp Square Luxury Standard */
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -687,18 +687,32 @@ h1, h2, h3, h4, .font-serif {
 .pdp-slides-container {
   width: 100%;
   height: 100%;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-snap-type: x mandatory !important;
+  scroll-behavior: smooth !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important;
   position: relative;
+}
+.pdp-slides-container::-webkit-scrollbar {
+  display: none !important;
 }
 
 .pdp-slide {
-  width: 100%;
-  height: 100%;
-  display: none;
+  flex: 0 0 100% !important;
+  min-width: 100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  scroll-snap-align: start !important;
+  scroll-snap-stop: always !important;
+  display: flex !important;
   align-items: center;
   justify-content: center;
-}
-.pdp-slide.active {
-  display: flex;
+  position: relative;
 }
 
 .pdp-slide-img,
@@ -744,7 +758,7 @@ h1, h2, h3, h4, .font-serif {
 .pdp-arrow-prev { left: 0.25rem; }
 .pdp-arrow-next { right: 0.25rem; }
 
-/* Single Segmented Progress Line (Sarkar.store Style) */
+/* Single Segmented Progress Line (Sarkar.store Style with Abu Haami Gold) */
 .pdp-segmented-line {
   position: absolute;
   bottom: 0.5rem;
@@ -759,8 +773,8 @@ h1, h2, h3, h4, .font-serif {
 .pdp-line-segment {
   flex: 1 1 0;
   height: 3.5px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.45);
+  border-radius: 2px;
+  background: rgba(184, 131, 37, 0.25);
   backdrop-filter: blur(4px);
   border: none;
   padding: 0;
@@ -768,8 +782,8 @@ h1, h2, h3, h4, .font-serif {
   transition: all 0.25s ease;
 }
 .pdp-line-segment.active {
-  background: #111827;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  background: #B88325;
+  box-shadow: 0 1px 6px rgba(184, 131, 37, 0.55);
 }
 
 /* Right Details Column */
@@ -997,7 +1011,7 @@ h1, h2, h3, h4, .font-serif {
 .pdp-sarkar-price {
   font-size: 1.95rem;
   font-weight: 900;
-  color: #111827;
+  color: #2C1D0E;
   letter-spacing: -0.02em;
   line-height: 1;
 }
@@ -1011,8 +1025,9 @@ h1, h2, h3, h4, .font-serif {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  background: #000;
-  color: #FFF;
+  background: #2C1D0E;
+  color: #F3CD68;
+  border: 1px solid #B88325;
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -1034,9 +1049,9 @@ h1, h2, h3, h4, .font-serif {
 
 /* Express Dispatch Perk Strip */
 .pdp-sarkar-perk-strip {
-  background: #F9FAFB;
-  border: 1px solid #E5E7EB;
-  border-radius: 8px;
+  background: #FFFDF9;
+  border: 1px solid #EBDCBA;
+  border-radius: 6px;
   padding: 0.65rem 0.85rem;
   margin-bottom: 1.15rem;
 }
@@ -1048,7 +1063,7 @@ h1, h2, h3, h4, .font-serif {
   color: #374151;
 }
 .pdp-sarkar-perk-item svg {
-  color: #111827;
+  color: #8F6614;
   flex-shrink: 0;
 }
 
@@ -1059,7 +1074,7 @@ h1, h2, h3, h4, .font-serif {
 .pdp-sarkar-section-title {
   font-size: 13.5px;
   font-weight: 800;
-  color: #111827;
+  color: #2C1D0E;
   margin-bottom: 0.55rem;
 }
 .pdp-sarkar-variants-grid {
@@ -1072,8 +1087,8 @@ h1, h2, h3, h4, .font-serif {
 .pdp-sarkar-vcard {
   flex: 0 0 88px;
   background: #FFF;
-  border: 1.5px solid #E5E7EB;
-  border-radius: 8px;
+  border: 1.5px solid #DEC99D;
+  border-radius: 4px; /* Crisp Square Luxury */
   padding: 0.5rem 0.35rem;
   text-align: center;
   text-decoration: none;
@@ -1083,9 +1098,10 @@ h1, h2, h3, h4, .font-serif {
   box-sizing: border-box;
 }
 .pdp-sarkar-vcard.active {
-  border-color: #111827;
+  border-color: #B88325;
   border-width: 2px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  background: #FFFDF9;
+  box-shadow: 0 3px 12px rgba(184, 131, 37, 0.2);
 }
 .pdp-sarkar-vbadge {
   position: absolute;
@@ -1099,8 +1115,8 @@ h1, h2, h3, h4, .font-serif {
   border-radius: 2px;
 }
 .pdp-sarkar-vbadge.active-badge {
-  background: #111827;
-  color: #FFF;
+  background: #2C1D0E;
+  color: #F3CD68;
 }
 .pdp-sarkar-vimg {
   width: 55px;
@@ -1118,7 +1134,7 @@ h1, h2, h3, h4, .font-serif {
 .pdp-sarkar-vname {
   font-size: 9.5px;
   font-weight: 800;
-  color: #111827;
+  color: #2C1D0E;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1127,7 +1143,7 @@ h1, h2, h3, h4, .font-serif {
 }
 .pdp-sarkar-vsize {
   font-size: 8.5px;
-  color: #6B7280;
+  color: #8F6614;
   font-weight: 700;
   margin-top: 1px;
 }
@@ -1142,8 +1158,8 @@ h1, h2, h3, h4, .font-serif {
 .pdp-sarkar-qty {
   display: flex;
   align-items: center;
-  border: 1.5px solid #111827;
-  border-radius: 8px;
+  border: 1.5px solid #DEC99D;
+  border-radius: 4px;
   background: #FFF;
   height: 50px;
   padding: 0 0.25rem;
@@ -1157,7 +1173,7 @@ h1, h2, h3, h4, .font-serif {
   border: none;
   font-size: 16px;
   font-weight: 700;
-  color: #111827;
+  color: #2C1D0E;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -1169,29 +1185,31 @@ h1, h2, h3, h4, .font-serif {
   border: none;
   font-weight: 800;
   font-size: 14px;
-  color: #111827;
+  color: #2C1D0E;
   outline: none;
   background: transparent;
 }
 .pdp-sarkar-add-btn {
   flex: 1;
   height: 50px;
-  background: #111827;
-  color: #FFF;
+  background: linear-gradient(135deg, #F3CD68 0%, #FFF0B8 45%, #E5B542 80%, #C99726 100%);
+  color: #1A1005;
   font-size: 13.5px;
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  border: none;
-  border-radius: 8px;
+  border: 1px solid #DFC685;
+  border-radius: 4px;
   cursor: pointer;
-  transition: background 0.15s ease;
+  box-shadow: 0 4px 18px rgba(229, 181, 66, 0.42);
+  transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .pdp-sarkar-add-btn:hover {
-  background: #000;
+  box-shadow: 0 6px 22px rgba(229, 181, 66, 0.65);
+  transform: translateY(-1px);
 }
 
 /* 1-Click Instant COD / Online Checkout Sub-action */
@@ -1204,7 +1222,7 @@ h1, h2, h3, h4, .font-serif {
 }
 .pdp-sarkar-sub-btn {
   height: 38px;
-  border-radius: 6px;
+  border-radius: 4px;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -1218,9 +1236,9 @@ h1, h2, h3, h4, .font-serif {
   white-space: nowrap;
 }
 .pdp-sub-cod {
-  background: #FFF;
-  border-color: #D1D5DB;
-  color: #1F2937;
+  background: #2C1D0E;
+  border-color: #DFC685;
+  color: #FAF4E8;
 }
 .pdp-sub-online {
   background: linear-gradient(135deg, #F3CD68 0%, #FFF0B8 45%, #E5B542 80%, #C99726 100%);
@@ -1850,8 +1868,9 @@ h1, h2, h3, h4, .font-serif {
   to { transform: translateY(0); }
 }
 .pdp-sarkar-sticky-banner {
-  background: #000;
-  color: #FFF;
+  background: linear-gradient(135deg, #2C1D0E 0%, #3D2916 100%);
+  color: #F3CD68;
+  border-bottom: 1px solid #C99726;
   text-align: center;
   font-size: 11px;
   font-weight: 800;
@@ -1860,8 +1879,8 @@ h1, h2, h3, h4, .font-serif {
   padding: 0.35rem 0.5rem;
 }
 .pdp-sarkar-sticky-body {
-  background: #FFF;
-  border-top: 1px solid #E5E7EB;
+  background: #FFFDF9;
+  border-top: 1px solid #DFCBA0;
   padding: 0.6rem 1rem;
   padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
   display: flex;
@@ -1880,7 +1899,7 @@ h1, h2, h3, h4, .font-serif {
 .pdp-ssticky-name {
   font-size: 12px;
   font-weight: 800;
-  color: #111827;
+  color: #2C1D0E;
   text-transform: uppercase;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -1895,7 +1914,7 @@ h1, h2, h3, h4, .font-serif {
 .pdp-ssticky-cur {
   font-size: 15px;
   font-weight: 900;
-  color: #111827;
+  color: #2C1D0E;
 }
 .pdp-ssticky-mrp {
   font-size: 11.5px;
@@ -1906,24 +1925,25 @@ h1, h2, h3, h4, .font-serif {
 .pdp-sarkar-sticky-btn {
   height: 44px;
   padding: 0 1.5rem;
-  background: #000;
-  color: #FFF;
+  background: linear-gradient(135deg, #F3CD68 0%, #FFF0B8 45%, #E5B542 80%, #C99726 100%);
+  color: #1A1005;
   font-size: 12.5px;
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  border: none;
-  border-radius: 6px;
+  border: 1px solid #DFC685;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(229, 181, 66, 0.4);
   cursor: pointer;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.15s ease, transform 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .pdp-sarkar-sticky-btn:hover {
-  background: #1F2937;
   transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(229, 181, 66, 0.6);
 }
 @media (min-width: 640px) {
   .pdp-sarkar-sticky-body {
@@ -2012,5 +2032,125 @@ h1, h2, h3, h4, .font-serif {
 @media (min-width: 1024px) {
   .footer-trust-grid {
     grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ========================================================================== */
+/* CIRCLE CATEGORIES STORIES (Exact "Wear The RARE" Reference Styling)        */
+/* ========================================================================== */
+.circle-categories-section {
+  padding-top: 1.75rem;
+  padding-bottom: 1.25rem;
+}
+.circle-categories-header {
+  text-align: left;
+  margin-bottom: 1rem;
+  padding: 0 0.5rem;
+}
+.circle-categories-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: #2C1D0E;
+  margin: 0;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.circle-categories-subtitle {
+  font-size: 0.8rem;
+  color: #8F6614;
+  margin-top: 0.2rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.circle-categories-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.15rem;
+  overflow-x: auto;
+  padding: 0.35rem 0.5rem 0.85rem;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+}
+.circle-cat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: #2C1D0E;
+  min-width: 78px;
+  max-width: 90px;
+  scroll-snap-align: start;
+  transition: transform 0.2s ease;
+}
+.circle-cat-item:hover {
+  transform: translateY(-2px);
+}
+.circle-cat-ring {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  padding: 2.5px;
+  border: 1.8px solid #C59A3F;
+  background: #FFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 12px rgba(184, 131, 37, 0.16);
+  transition: all 0.25s ease;
+}
+.circle-cat-item:hover .circle-cat-ring {
+  border-color: #8F2424;
+  box-shadow: 0 4px 16px rgba(143, 36, 36, 0.25);
+  transform: scale(1.04);
+}
+.circle-cat-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #FAF6EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.circle-cat-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.circle-cat-label {
+  margin-top: 0.55rem;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #2C1D0E;
+  text-align: center;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .circle-categories-track {
+    gap: 1.75rem;
+  }
+  .circle-cat-ring {
+    width: 92px;
+    height: 92px;
+    padding: 3px;
+    border-width: 2px;
+  }
+  .circle-cat-item {
+    min-width: 92px;
+    max-width: 105px;
+  }
+  .circle-cat-label {
+    font-size: 11.5px;
   }
 }
