@@ -29,7 +29,7 @@
       {% for product in collections.all.products limit: section.settings.products_to_show %}
         {% render 'product-card', product: product %}
       {% else %}
-        {% for i in (1..6) %}
+        {% for i in (1..8) %}
           <div class="product-card">
             <div class="product-card-image-wrap">
               {{ 'product-' | append: i | placeholder_svg_tag: 'product-card-image' }}
@@ -78,7 +78,7 @@
       "min": 2,
       "max": 12,
       "step": 1,
-      "default": 6,
+      "default": 8,
       "label": "Maximum products to show"
     }
   ],
