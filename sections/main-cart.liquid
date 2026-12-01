@@ -7,12 +7,16 @@
         {% for item in cart.items %}
           <div style="display:flex; gap:1.25rem; padding:1rem 0; border-bottom:1px solid #E8DDCA; align-items:center;">
             <div style="width:80px; height:80px; border-radius:1rem; overflow:hidden; background:#FAF6EE; border:1px solid #E5E7EB; flex-shrink:0;">
-              <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" width="80" height="80" loading="lazy" style="width:100%; height:100%; object-fit:contain;">
+              {% if item.image != blank %}
+                <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" width="80" height="80" loading="lazy" style="width:100%; height:100%; object-fit:contain;">
+              {% else %}
+                {{ 'product-1' | placeholder_svg_tag: 'w-full h-full object-contain' }}
+              {% endif %}
             </div>
 
             <div style="flex:1; min-width:0;">
               <h3 style="margin:0 0 0.25rem; font-size:1rem; font-weight:700; color:#2C1D0E;">{{ item.product.title }}</h3>
-              <p style="margin:0; font-size:13px; color:#735A42;">{{ item.variant.title }}</p>
+              <p style="margin:0; font-size:13px; color:#735A42;">{% unless item.variant.title == 'Default Title' %}{{ item.variant.title }}{% endunless %}</p>
               <p style="margin:0.25rem 0 0; font-size:14px; font-weight:800; color:#8A5F1A;">{{ item.final_price | money }}</p>
             </div>
 
@@ -23,7 +27,7 @@
           </div>
         {% endfor %}
 
-        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:1.5rem;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; padding-top:1.5rem;">
           <button type="submit" name="update" class="btn-secondary-white" style="width:auto; padding:0.625rem 1.25rem;">
             Update Bag
           </button>
@@ -43,7 +47,7 @@
       <p style="font-size:3rem; margin-bottom:1rem;">🛍️</p>
       <h2 style="font-size:1.5rem; color:#2C1D0E; margin-bottom:0.5rem;">Your bag is empty</h2>
       <p style="color:#735A42; margin-bottom:1.5rem;">Discover our pure artisanal attars and fragrance sets.</p>
-      <a href="/#collection" class="btn-primary-gold" style="display:inline-flex; width:auto; text-decoration:none; padding:0.875rem 2rem;">
+      <a href="{{ routes.root_url }}#collection" class="btn-primary-gold" style="display:inline-flex; width:auto; text-decoration:none; padding:0.875rem 2rem;">
         Explore Our Top Collection
       </a>
     </div>

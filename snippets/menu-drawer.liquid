@@ -19,7 +19,7 @@
       <a href="{{ routes.root_url }}" style="padding:0.75rem; border-radius:0.75rem; background:#FFF; border:1px solid #DFCBA0; text-align:center; font-size:12px; font-weight:700; color:#2C1D0E; text-decoration:none;">
         🏠 Home
       </a>
-      <a href="#collection" data-action="close-menu" style="padding:0.75rem; border-radius:0.75rem; background:#FFF; border:1px solid #DFCBA0; text-align:center; font-size:12px; font-weight:700; color:#2C1D0E; text-decoration:none;">
+      <a href="{{ routes.root_url }}#collection" data-action="close-menu" style="padding:0.75rem; border-radius:0.75rem; background:#FFF; border:1px solid #DFCBA0; text-align:center; font-size:12px; font-weight:700; color:#2C1D0E; text-decoration:none;">
         ✨ Collections
       </a>
     </div>
@@ -33,7 +33,11 @@
         {% for prod in collections.all.products limit: 8 %}
           <a href="{{ prod.url }}" style="display:flex; align-items:center; gap:0.75rem; padding:0.625rem; border-radius:1rem; background:#FFFDF9; border:1px solid #E8DDCA; text-decoration:none; color:inherit;">
             <div style="width:50px; height:50px; border-radius:0.75rem; overflow:hidden; background:#FAF6EE; border:1px solid #E5E7EB; flex-shrink:0;">
-              <img src="{{ prod.featured_media | image_url: width: 100 }}" alt="{{ prod.title }}" width="50" height="50" style="width:100%; height:100%; object-fit:contain;" loading="lazy">
+              {% if prod.featured_media != blank %}
+                <img src="{{ prod.featured_media | image_url: width: 100 }}" alt="{{ prod.title | escape }}" width="50" height="50" style="width:100%; height:100%; object-fit:contain;" loading="lazy">
+              {% else %}
+                {{ 'product-1' | placeholder_svg_tag: 'w-full h-full object-contain' }}
+              {% endif %}
             </div>
             <div style="flex:1; min-width:0;">
               <h4 style="margin:0; font-size:12px; font-weight:700; color:#2C1D0E; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">

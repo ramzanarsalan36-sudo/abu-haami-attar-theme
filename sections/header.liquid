@@ -27,8 +27,12 @@
             {{ link.title }}
           </a>
         {% else %}
-          <a href="#collection" class="nav-link">Our Top Collection</a>
-          <a href="/pages/about" class="nav-link">About Heritage</a>
+          <a href="{{ routes.root_url }}#collection" class="nav-link">Our Top Collection</a>
+          {% if pages['about'] != blank %}
+            <a href="{{ pages['about'].url }}" class="nav-link">About Heritage</a>
+          {% else %}
+            <a href="{{ routes.all_products_collection_url }}" class="nav-link">All Attars</a>
+          {% endif %}
         {% endfor %}
       </nav>
 

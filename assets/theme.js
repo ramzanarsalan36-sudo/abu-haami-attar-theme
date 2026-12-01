@@ -1,114 +1,159 @@
 /**
  * Abu Haami Artisanal Parfumerie - Official Native Shopify Theme Scripts
- * Handles AJAX Cart Drawer, Navigation Drawer, Search Modal, and PDP Variant Switching
+ * Handles AJAX Cart Drawer, Navigation Drawer, Search Modal, Buy Now, and PDP Variant Switching
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initMenuDrawer();
-  initSearchModal();
-  initCartDrawer();
+  initDrawersAndModals();
+  initCartActions();
   initProductGallery();
   initVariantSelection();
 });
 
-/* ==========================================================================
-   1. MENU DRAWER (Mobile & Desktop)
-   ========================================================================== */
-function initMenuDrawer() {
-  const menuButtons = document.querySelectorAll('[data-action="open-menu"]');
-  const closeButtons = document.querySelectorAll('[data-action="close-menu"]');
-  const drawer = document.getElementById('MenuDrawer');
-  const backdrop = document.getElementById('DrawerBackdrop');
+// Reset button states when returning via browser Back button (bfcache)
+window.addEventListener('pageshow', () => {
+  document.querySelectorAll('[data-action^="buy-now"], [data-action="add-to-cart"]').forEach(btn => {
+    if (btn.dataset.originalHtml) {
+      btn.innerHTML = btn.dataset.originalHtml;
+    }
+    btn.style.opacity = '';
+    btn.disabled = false;
+  });
+});
 
-  if (!drawer || !backdrop) return;
-
-  function openMenu() {
-    backdrop.classList.add('active');
-    drawer.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeMenu() {
-    backdrop.classList.remove('active');
-    drawer.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  menuButtons.forEach(btn => btn.addEventListener('click', openMenu));
-  closeButtons.forEach(btn => btn.addEventListener('click', closeMenu));
-  backdrop.addEventListener('click', closeMenu);
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 /* ==========================================================================
-   2. SEARCH MODAL
+   1. UNIFIED DRAWERS & MODALS (Menu Drawer, Cart Drawer, Search Modal)
    ========================================================================== */
-function initSearchModal() {
-  const searchButtons = document.querySelectorAll('[data-action="open-search"]');
-  const closeButtons = document.querySelectorAll('[data-action="close-search"]');
-  const modal = document.getElementById('SearchModal');
-  const input = document.getElementById('SearchInput');
+function initDrawersAndModals() {
+  const menuDrawer = document.getElementById('MenuDrawer');
+  const cartDrawer = document.getElementById('CartDrawer');
+  const searchModal = document.getElementById('SearchModal');
+  const searchInput = document.getElementById('SearchInput');
+  const backdrop = document.getElementById('DrawerBackdrop');
 
-  if (!modal) return;
-
-  function openSearch() {
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    setTimeout(() => {
-      if (input) input.focus();
-    }, 100);
-  }
-
-  function closeSearch() {
-    modal.classList.remove('active');
+  function closeAllOverlays() {
+    if (menuDrawer) {
+      menuDrawer.classList.remove('active');
+      menuDrawer.setAttribute('aria-hidden', 'true');
+    }
+    if (cartDrawer) {
+      cartDrawer.classList.remove('active');
+      cartDrawer.setAttribute('aria-hidden', 'true');
+    }
+    if (searchModal) {
+      searchModal.classList.remove('active');
+      searchModal.setAttribute('aria-hidden', 'true');
+    }
+    if (backdrop) {
+      backdrop.classList.remove('active');
+    }
+    const reviewModal = document.getElementById('PdpReviewModal');
+    if (reviewModal) {
+      reviewModal.classList.remove('open');
+    }
     document.body.style.overflow = '';
   }
 
-  searchButtons.forEach(btn => btn.addEventListener('click', openSearch));
-  closeButtons.forEach(btn => btn.addEventListener('click', closeSearch));
+  function openMenu() {
+    closeAllOverlays();
+    if (!menuDrawer || !backdrop) return;
+    backdrop.classList.add('active');
+    menuDrawer.classList.add('active');
+    menuDrawer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function openCart() {
+    closeAllOverlays();
+    if (!cartDrawer || !backdrop) return;
+    fetchCartAndRender();
+    backdrop.classList.add('active');
+    cartDrawer.classList.add('active');
+    cartDrawer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function openSearch() {
+    closeAllOverlays();
+    if (!searchModal) return;
+    searchModal.classList.add('active');
+    searchModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => {
+      if (searchInput) searchInput.focus();
+    }, 100);
+  }
+
+  window.openAbuHaamiCart = openCart;
+  window.closeAbuHaamiOverlays = closeAllOverlays;
+
+  document.querySelectorAll('[data-action="open-menu"]').forEach(btn => btn.addEventListener('click', openMenu));
+  document.querySelectorAll('[data-action="close-menu"]').forEach(btn => btn.addEventListener('click', closeAllOverlays));
+
+  document.querySelectorAll('[data-action="open-cart"]').forEach(btn => btn.addEventListener('click', openCart));
+  document.querySelectorAll('[data-action="close-cart"]').forEach(btn => btn.addEventListener('click', closeAllOverlays));
+
+  document.querySelectorAll('[data-action="open-search"]').forEach(btn => btn.addEventListener('click', openSearch));
+  document.querySelectorAll('[data-action="close-search"]').forEach(btn => btn.addEventListener('click', closeAllOverlays));
+
+  if (backdrop) {
+    backdrop.addEventListener('click', closeAllOverlays);
+  }
+
+  if (searchModal) {
+    searchModal.addEventListener('click', (e) => {
+      if (e.target === searchModal) {
+        closeAllOverlays();
+      }
+    });
+  }
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) {
-      closeSearch();
+    if (e.key === 'Escape') {
+      closeAllOverlays();
     }
   });
 }
 
 /* ==========================================================================
-   3. NATIVE AJAX CART DRAWER
+   2. NATIVE AJAX CART & 1-CLICK BUY NOW ACTIONS
    ========================================================================== */
-function initCartDrawer() {
-  const cartButtons = document.querySelectorAll('[data-action="open-cart"]');
-  const closeButtons = document.querySelectorAll('[data-action="close-cart"]');
-  const drawer = document.getElementById('CartDrawer');
-  const backdrop = document.getElementById('DrawerBackdrop');
+function getSelectedVariantAndQty(btn) {
+  const variantId =
+    btn?.getAttribute('data-variant-id') ||
+    document.getElementById('SelectedVariantId')?.value ||
+    document.querySelector('input[name="id"]')?.value;
 
-  if (!drawer || !backdrop) return;
+  const qtyRaw =
+    document.getElementById('PdpQtyInput')?.value ||
+    document.querySelector('input[name="quantity"]')?.value ||
+    document.getElementById('StickyQtyDisplay')?.innerText ||
+    '1';
 
-  function openCart() {
-    fetchCartAndRender();
-    backdrop.classList.add('active');
-    drawer.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
+  const quantity = Math.max(1, Math.min(99, parseInt(qtyRaw, 10) || 1));
+  return { variantId, quantity };
+}
 
-  function closeCart() {
-    backdrop.classList.remove('active');
-    drawer.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  cartButtons.forEach(btn => btn.addEventListener('click', openCart));
-  closeButtons.forEach(btn => btn.addEventListener('click', closeCart));
-
-  // Intercept Add To Cart Forms
+function initCartActions() {
+  // Intercept Standard Add To Cart Forms
   document.querySelectorAll('form[action$="/cart/add"]').forEach(form => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const submitBtn = form.querySelector('[type="submit"]');
-      const originalText = submitBtn ? submitBtn.innerText : '';
+      const originalHtml = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerText = 'Adding to Bag...';
+        submitBtn.innerHTML = '<span>Adding to Cart...</span>';
       }
 
       try {
@@ -121,32 +166,35 @@ function initCartDrawer() {
 
         if (res.ok) {
           await fetchCartAndRender();
-          openCart();
+          if (typeof window.openAbuHaamiCart === 'function') {
+            window.openAbuHaamiCart();
+          }
         } else {
-          const err = await res.json();
-          alert(err.description || 'Could not add to bag.');
+          const err = await res.json().catch(() => ({}));
+          alert(err.description || err.message || 'Could not add item to your bag.');
         }
       } catch (err) {
         console.error('Add to cart error:', err);
+        alert('Network error while adding to bag. Please try again.');
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.innerText = originalText;
+          submitBtn.innerHTML = originalHtml;
         }
       }
     });
   });
 
-  // Intercept Quick Add to Cart buttons
+  // Intercept Add to Cart buttons
   document.querySelectorAll('[data-action="add-to-cart"]').forEach(btn => {
     btn.addEventListener('click', async (e) => {
       e.preventDefault();
-      const variantId = btn.getAttribute('data-variant-id') || document.querySelector('input[name="id"]')?.value;
-      const quantity = document.querySelector('input[name="quantity"]')?.value || 1;
-
+      const { variantId, quantity } = getSelectedVariantAndQty(btn);
       if (!variantId) return;
 
-      const originalHtml = btn.innerHTML;
+      if (!btn.dataset.originalHtml) {
+        btn.dataset.originalHtml = btn.innerHTML;
+      }
       btn.innerHTML = '<span>Adding...</span>';
       btn.disabled = true;
 
@@ -154,50 +202,59 @@ function initCartDrawer() {
         const res = await fetch('/cart/add.js', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ id: variantId, quantity: parseInt(quantity) || 1 })
+          body: JSON.stringify({ id: Number(variantId), quantity })
         });
         if (res.ok) {
           await fetchCartAndRender();
-          openCart();
+          if (typeof window.openAbuHaamiCart === 'function') {
+            window.openAbuHaamiCart();
+          }
+        } else {
+          const err = await res.json().catch(() => ({}));
+          alert(err.description || err.message || 'Could not add item to your bag.');
         }
       } catch (err) {
         console.error('Quick Add to Cart error:', err);
+        alert('Unable to add item right now. Please try again.');
       } finally {
-        btn.innerHTML = originalHtml;
+        btn.innerHTML = btn.dataset.originalHtml;
         btn.disabled = false;
       }
     });
   });
 
-  // Intercept 1-Click Buy Now buttons (Buy COD & Buy Online)
+  // Intercept 1-Click Buy Now buttons
   document.querySelectorAll('[data-action^="buy-now"]').forEach(btn => {
     btn.addEventListener('click', async (e) => {
       e.preventDefault();
-      const variantId = btn.getAttribute('data-variant-id') || document.querySelector('input[name="id"]')?.value;
-      const quantity = document.querySelector('input[name="quantity"]')?.value || document.getElementById('StickyQtyDisplay')?.innerText || 1;
-
+      const { variantId, quantity } = getSelectedVariantAndQty(btn);
       if (!variantId) return;
 
-      const originalHtml = btn.innerHTML;
-      btn.innerHTML = '<span>Connecting...</span>';
+      if (!btn.dataset.originalHtml) {
+        btn.dataset.originalHtml = btn.innerHTML;
+      }
+      btn.innerHTML = '<span>Proceeding...</span>';
       btn.style.opacity = '0.75';
       btn.disabled = true;
 
       try {
-        await fetch('/cart/add.js', {
+        const res = await fetch('/cart/add.js', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ id: variantId, quantity: parseInt(quantity) || 1 })
+          body: JSON.stringify({ id: Number(variantId), quantity })
         });
-        window.location.href = '/checkout';
+
+        if (res.ok) {
+          window.location.href = '/checkout';
+        } else {
+          const err = await res.json().catch(() => ({}));
+          alert(err.description || err.message || 'This item could not be added for checkout.');
+          btn.innerHTML = btn.dataset.originalHtml;
+          btn.style.opacity = '';
+          btn.disabled = false;
+        }
       } catch (err) {
         window.location.href = `/cart/${variantId}:${quantity}`;
-      } finally {
-        setTimeout(() => {
-          btn.innerHTML = originalHtml;
-          btn.style.opacity = '1';
-          btn.disabled = false;
-        }, 4000);
       }
     });
   });
@@ -206,7 +263,8 @@ function initCartDrawer() {
 // Fetch and render items in Cart Drawer
 async function fetchCartAndRender() {
   try {
-    const res = await fetch('/cart.js');
+    const res = await fetch('/cart.js', { headers: { 'Accept': 'application/json' } });
+    if (!res.ok) return;
     const cart = await res.json();
 
     // Update cart badge counts
@@ -237,29 +295,38 @@ async function fetchCartAndRender() {
 
     itemsContainer.innerHTML = cart.items.map((item, index) => {
       const itemImg = (item.featured_image && item.featured_image.url) || item.image || '';
+      const safeTitle = escapeHtml(item.product_title || item.title || 'Artisanal Attar');
+      const safeVariant =
+        item.variant_title && item.variant_title !== 'Default Title'
+          ? `<p style="margin:1px 0 0; font-size:0.7rem; color:#735A42;">${escapeHtml(item.variant_title)}</p>`
+          : '';
+      const imgHtml = itemImg
+        ? `<img src="${escapeHtml(itemImg)}" alt="${safeTitle}" style="width:100%; height:100%; object-fit:contain;" />`
+        : `<div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#8A5F1A; font-size:18px;">✦</div>`;
+
       return `
       <div class="cart-item-row" style="display:flex; gap:0.75rem; padding:0.75rem 0; border-bottom:1px solid #E8DDCA; align-items:center;">
         <div style="width:56px; height:56px; border-radius:0.75rem; overflow:hidden; background:#FFF; border:1px solid #E8DDCA; flex-shrink:0;">
-          <img src="${itemImg}" alt="${item.title || item.product_title}" style="width:100%; height:100%; object-fit:contain;" />
+          ${imgHtml}
         </div>
         <div style="flex:1; min-width:0;">
           <h4 style="margin:0; font-size:0.8125rem; font-weight:700; color:#2C1D0E; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-            ${item.product_title}
+            ${safeTitle}
           </h4>
+          ${safeVariant}
           <p style="margin:2px 0 0; font-size:0.75rem; color:#7A5B1C; font-weight:700;">
-            ${formatMoney(item.final_price)} × ${item.quantity}
+            ${formatMoney(item.final_price)} &times; ${item.quantity}
           </p>
           <div style="display:flex; align-items:center; gap:0.5rem; margin-top:0.375rem;">
-            <button onclick="updateCartQuantity(${index + 1}, ${item.quantity - 1})" style="border:1px solid #DFCBA0; background:#FFF; border-radius:4px; width:22px; height:22px; cursor:pointer; font-size:12px;">-</button>
+            <button type="button" onclick="updateCartQuantity(${index + 1}, ${item.quantity - 1})" aria-label="Decrease quantity" style="border:1px solid #DFCBA0; background:#FFF; border-radius:4px; width:22px; height:22px; cursor:pointer; font-size:12px;">-</button>
             <span style="font-size:12px; font-weight:700;">${item.quantity}</span>
-            <button onclick="updateCartQuantity(${index + 1}, ${item.quantity + 1})" style="border:1px solid #DFCBA0; background:#FFF; border-radius:4px; width:22px; height:22px; cursor:pointer; font-size:12px;">+</button>
-            <button onclick="updateCartQuantity(${index + 1}, 0)" style="margin-left:auto; background:none; border:none; color:#991B1B; font-size:11px; cursor:pointer; text-decoration:underline;">Remove</button>
+            <button type="button" onclick="updateCartQuantity(${index + 1}, ${item.quantity + 1})" aria-label="Increase quantity" style="border:1px solid #DFCBA0; background:#FFF; border-radius:4px; width:22px; height:22px; cursor:pointer; font-size:12px;">+</button>
+            <button type="button" onclick="updateCartQuantity(${index + 1}, 0)" style="margin-left:auto; background:none; border:none; color:#991B1B; font-size:11px; cursor:pointer; text-decoration:underline;">Remove</button>
           </div>
         </div>
       </div>
     `;
     }).join('');
-
   } catch (err) {
     console.error('Cart render error:', err);
   }
@@ -268,12 +335,14 @@ async function fetchCartAndRender() {
 // Update quantity helper
 window.updateCartQuantity = async function(line, quantity) {
   try {
-    await fetch('/cart/change.js', {
+    const res = await fetch('/cart/change.js', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ line, quantity })
+      body: JSON.stringify({ line, quantity: Math.max(0, quantity) })
     });
-    fetchCartAndRender();
+    if (res.ok) {
+      fetchCartAndRender();
+    }
   } catch (err) {
     console.error('Cart change error:', err);
   }
@@ -284,7 +353,7 @@ function formatMoney(cents) {
 }
 
 /* ==========================================================================
-   4. PRODUCT GALLERY THUMBNAILS & SWIPING
+   3. PRODUCT GALLERY THUMBNAILS & SWIPING (Fallback if carousel markup used)
    ========================================================================== */
 function initProductGallery() {
   const slides = document.querySelectorAll('.carousel-slide-item');
@@ -299,7 +368,7 @@ function initProductGallery() {
 }
 
 /* ==========================================================================
-   5. PDP VARIANT SELECTION
+   4. PDP VARIANT SELECTION
    ========================================================================== */
 function initVariantSelection() {
   const variantSelect = document.getElementById('ProductVariantSelect');
@@ -313,40 +382,22 @@ function initVariantSelection() {
 
     const priceEl = document.getElementById('ProductPrice');
     const compareEl = document.getElementById('ProductComparePrice');
-    const submitBtn = document.getElementById('AddToCartBtn');
+    const addBtn = document.getElementById('AddToCartBtn');
     const buyNowBtns = document.querySelectorAll('[data-action^="buy-now"]');
+    const addCartBtns = document.querySelectorAll('[data-action="add-to-cart"]');
     const hiddenId = document.getElementById('SelectedVariantId');
-    const codPriceEl = document.getElementById('CodPriceText');
-    const onlinePriceEl = document.getElementById('OnlinePriceText');
-    const stickyCodPriceEl = document.getElementById('StickyCodPrice');
-    const stickyOnlinePriceEl = document.getElementById('StickyOnlinePrice');
 
     if (priceEl && price) priceEl.innerText = price;
-    if (compareEl && comparePrice) compareEl.innerText = comparePrice;
+    if (compareEl && comparePrice) compareEl.innerText = 'MRP ' + comparePrice;
     if (hiddenId) hiddenId.value = selectedOption.value;
 
-    if (price) {
-      if (codPriceEl) codPriceEl.innerText = price;
-      if (stickyCodPriceEl) stickyCodPriceEl.innerText = price;
+    addCartBtns.forEach(btn => {
+      btn.disabled = !available;
+      btn.setAttribute('data-variant-id', selectedOption.value);
+    });
 
-      const numMatch = price.replace(/[^0-9.]/g, '');
-      if (numMatch) {
-        const numVal = parseFloat(numMatch);
-        const discVal = Math.round(numVal * 0.95);
-        const onlineFormatted = '₹' + discVal.toLocaleString('en-IN');
-        if (onlinePriceEl) onlinePriceEl.innerText = onlineFormatted;
-        if (stickyOnlinePriceEl) stickyOnlinePriceEl.innerText = onlineFormatted;
-      }
-    }
-
-    if (submitBtn) {
-      if (available) {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>Add to Bag &bull; Free Air Delivery</span>';
-      } else {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span>Sold Out</span>';
-      }
+    if (addBtn) {
+      addBtn.innerHTML = available ? '<span>ADD TO CART</span>' : '<span>SOLD OUT</span>';
     }
 
     buyNowBtns.forEach(btn => {

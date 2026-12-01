@@ -19,7 +19,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
         </div>
         <div>
-          <p style="margin:0; font-size:13px; font-weight:700; color:#2C1D0E; letter-spacing:0.01em;">Fast Air Express</p>
+          <p style="margin:0; font-size:13px; font-weight:700; color:#2C1D0E; letter-spacing:0.01em;">Fast Shipping</p>
           <p style="margin:0; font-size:11px; color:#735A42;">3-5 Days All-India Delivery</p>
         </div>
       </div>
@@ -68,11 +68,15 @@
           Artisanal Collections
         </h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:13px; display:flex; flex-direction:column; gap:0.65rem;">
-          <li><a href="#collection" style="color:#5C442D; text-decoration:none; transition:color 0.2s ease;">Our Top Collection</a></li>
-          <li><a href="/products/abu-haami-special-luxury-attar-combo-3-6-ml" style="color:#5C442D; text-decoration:none; transition:color 0.2s ease;">Artisanal 3-in-1 Combo (18 ml)</a></li>
-          <li><a href="/products/ameer-al-oud-attar-6-ml" style="color:#5C442D; text-decoration:none; transition:color 0.2s ease;">Ameer Al Oud Flacon (6 ml)</a></li>
-          <li><a href="/products/dream-oud-attar-6-ml" style="color:#5C442D; text-decoration:none; transition:color 0.2s ease;">Dream Oud Rare Edition (6 ml)</a></li>
-          <li><a href="/collections/all" style="color:#5C442D; text-decoration:none; transition:color 0.2s ease;">View All Royal Attars &rarr;</a></li>
+          <li><a href="{{ routes.root_url }}#collection" style="color:#5C442D; text-decoration:none; transition:color 0.2s ease;">Our Top Collection</a></li>
+          {% for footer_prod in collections.all.products limit: 3 %}
+            <li>
+              <a href="{{ footer_prod.url }}" style="color:#5C442D; text-decoration:none; transition:color 0.2s ease;">
+                {{ footer_prod.title | split: '–' | first | split: '-' | first | strip }}
+              </a>
+            </li>
+          {% endfor %}
+          <li><a href="{{ routes.all_products_collection_url }}" style="color:#5C442D; text-decoration:none; transition:color 0.2s ease;">View All Royal Attars &rarr;</a></li>
         </ul>
       </div>
 
@@ -83,9 +87,9 @@
         </h4>
         <ul style="list-style:none; padding:0; margin:0; font-size:13px; display:flex; flex-direction:column; gap:0.65rem;">
           <li><a href="https://wa.me/918169123842?text=Hello%20Abu%20Haami%2C%20I%20have%20an%20inquiry%20regarding%20my%20order" target="_blank" rel="noopener" style="color:#5C442D; text-decoration:none; display:inline-flex; align-items:center; gap:0.35rem;"><span>💬</span> WhatsApp Support</a></li>
-          <li><a href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}" style="color:#5C442D; text-decoration:none; transition:color 0.2s ease;">Shipping & Express Air Delivery</a></li>
-          <li><a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}" style="color:#5C442D; text-decoration:none; transition:color 0.2s ease;">Returns & Replacement Guarantee</a></li>
-          <li><a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}" style="color:#5C442D; text-decoration:none; transition:color 0.2s ease;">Privacy & Data Security</a></li>
+          <li><a href="{{ shop.shipping_policy.url | default: '/policies/shipping-policy' }}" style="color:#5C442D; text-decoration:none; transition:color 0.2s ease;">Shipping &amp; Fast Delivery</a></li>
+          <li><a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}" style="color:#5C442D; text-decoration:none; transition:color 0.2s ease;">Returns &amp; Replacement Guarantee</a></li>
+          <li><a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}" style="color:#5C442D; text-decoration:none; transition:color 0.2s ease;">Privacy &amp; Data Security</a></li>
           <li><a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}" style="color:#5C442D; text-decoration:none; transition:color 0.2s ease;">Terms of Service</a></li>
         </ul>
       </div>
@@ -119,6 +123,8 @@
           </div>
           {% if form.posted_successfully? %}
             <p style="color:#065F46; font-size:11px; margin-top:0.5rem; font-weight:600;">Welcome to Abu Haami Royal Privilege Club.</p>
+          {% elsif form.errors %}
+            <p style="color:#991B1B; font-size:11px; margin-top:0.5rem; font-weight:600;">{{ form.errors | default_errors | strip_html }}</p>
           {% endif %}
         {% endform %}
 

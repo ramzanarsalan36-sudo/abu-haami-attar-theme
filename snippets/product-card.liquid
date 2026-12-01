@@ -31,7 +31,15 @@
     </div>
 
     <!-- Category / Volume -->
-    <p class="product-card-category">Pure Artisanal Attar &bull; 6 ml</p>
+    {%- assign card_title_lower = product.title | append: ' ' | append: product.handle | downcase -%}
+    {%- if card_title_lower contains 'combo' or card_title_lower contains '3x6' or card_title_lower contains '3-6' or card_title_lower contains '3 × 6' or card_title_lower contains '3 x 6' or card_title_lower contains '18ml' or card_title_lower contains '18 ml' -%}
+      {%- assign card_volume_label = '6ml x3' -%}
+    {%- elsif card_title_lower contains '12ml' or card_title_lower contains '12 ml' -%}
+      {%- assign card_volume_label = '12 ml' -%}
+    {%- else -%}
+      {%- assign card_volume_label = '6 ml' -%}
+    {%- endif -%}
+    <p class="product-card-category">Pure Artisanal Attar &bull; {{ card_volume_label }}</p>
 
     <!-- Product Title -->
     <h3 class="product-card-title">

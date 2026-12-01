@@ -1,25 +1,104 @@
 {% comment %}
-  Abu Haami Parfumerie — Complete Luxury Native Product Detail Page (1:1 Port from abu-haami-attar.vercel.app)
+  Abu Haami Parfumerie — Luxury Native Product Detail Page
   Includes:
-  - Swipeable / Clickable Media Carousel with Video Badge & Thumbnail Row
-  - Reviews & Sold Count Social Proof Strip
-  - Dynamic Pricing & Discount Badges
-  - Emerald Green Estimated Delivery Box
-  - 1-Click Buy Now (Cash on Delivery) & Add to Cart
-  - 4 Royal Trust Badges (2x2 Grid)
-  - Interactive Indian Pincode Serviceability & COD Checker
-  - Product Specifications & Authenticity Table
-  - 3-Tier Fragrance Notes Pyramid (Top, Heart, Base)
-  - Artisanal Story & Notes Card
-  - Related Fragrances Grid
-  - Permanent Luxury Sticky Bottom Purchase Bar
+  - Swipeable / Clickable Media Carousel with Video First & Progress Line
+  - Dynamic Product-Specific Fragrance Notes (Special 3-Attar Breakdown for Combo)
+  - Dynamic Pricing, Compare-At-Price & Discount Calculation
+  - Add to Cart (AJAX Cart Drawer) + 1-Click Buy Now + Sticky Bottom Bar
+  - 4 Royal Trust Badges + Indian Pincode COD & Fast Shipping Checker
+  - Product Specifications Card & Description
+  - Interactive Reviews, Filter Chips, Helpful Counters & Safe Review Modal
+  - 4-Column Related Fragrances Grid
 {% endcomment %}
 
 {%- assign current_variant = product.selected_or_first_available_variant -%}
 {%- assign current_price = current_variant.price -%}
-{%- assign compare_price = current_variant.compare_at_price | default: current_price | times: 1.6 | round -%}
-{%- assign online_discount = current_price | times: 0.05 | round -%}
-{%- assign online_price = current_price | minus: online_discount -%}
+{%- if current_variant.compare_at_price != blank and current_variant.compare_at_price > current_price -%}
+  {%- assign compare_price = current_variant.compare_at_price -%}
+{%- else -%}
+  {%- assign compare_price = current_price | times: 1.6 | round -%}
+{%- endif -%}
+{%- assign savings_amt = compare_price | minus: current_price -%}
+{%- assign discount_pct = savings_amt | times: 100 | divided_by: compare_price -%}
+
+{%- assign p_key = product.title | append: ' ' | append: product.handle | downcase -%}
+{%- assign is_combo = false -%}
+{%- if p_key contains 'combo' or p_key contains '3x6' or p_key contains '3-6' or p_key contains '3 × 6' or p_key contains '3 x 6' or p_key contains '18ml' or p_key contains '18 ml' -%}
+  {%- assign is_combo = true -%}
+{%- endif -%}
+
+{%- if is_combo -%}
+  {%- assign pdp_vol_badge = '(6ML x3)' -%}
+  {%- assign pdp_spec_vol = '6ml x3 (18 ml Total)' -%}
+  {%- assign pdp_review_pack = '6ml x3 Luxury Set' -%}
+{%- elsif p_key contains '12ml' or p_key contains '12 ml' -%}
+  {%- assign pdp_vol_badge = '(12ML)' -%}
+  {%- assign pdp_spec_vol = '12 ml Roll-On Flacon' -%}
+  {%- assign pdp_review_pack = '12 ml Flacon' -%}
+{%- else -%}
+  {%- assign pdp_vol_badge = '(6ML)' -%}
+  {%- assign pdp_spec_vol = '6 ml Roll-On Flacon' -%}
+  {%- assign pdp_review_pack = '6 ml Flacon' -%}
+{%- endif -%}
+
+{%- if is_combo -%}
+  {%- assign vibe_caps = 'ROYAL TRIO (6ML x3) &bull; DAILY TO EVENING &bull; GIFT EDITION' -%}
+  {%- assign vibe_smell = 'Three signature non-alcoholic roll-on attars — White Oudh, Dream Oud & Ameer Al Oud — crafted for all-day elegance and royal gifting.' -%}
+{%- elsif p_key contains 'white' -%}
+  {%- assign vibe_caps = 'DAILY SIGNATURE &bull; UNISEX LUXURY &bull; FRESH WOODY MUSK' -%}
+  {%- assign vibe_smell = 'It smells like clean delicate florals blended into smooth white agarwood and velvety white musk.' -%}
+  {%- assign default_top_notes = 'Fresh Citrus Accord, Light Aldehydic Breeze' -%}
+  {%- assign default_heart_notes = 'Delicate White Florals, Aromatic Herbs, Soft Rose' -%}
+  {%- assign default_base_notes = 'White Oudh (Agarwood), Smooth White Musk, Clean Woods' -%}
+{%- elsif p_key contains 'dream' -%}
+  {%- assign vibe_caps = 'ARABIC & FRENCH BLEND &bull; ALL-DAY WEAR &bull; SMOOTH OUD' -%}
+  {%- assign vibe_smell = 'It smells like calm velvety agarwood balanced with gentle sweet florals and warm golden amber.' -%}
+  {%- assign default_top_notes = 'Aromatic Bergamot, Warm Saffron Touch' -%}
+  {%- assign default_heart_notes = 'Sweet Floral Accord, Smooth Oriental Oud, Soft Rose' -%}
+  {%- assign default_base_notes = 'Velvety Sandalwood, Golden Amber, Creamy Musk' -%}
+{%- elsif p_key contains 'ameer' -%}
+  {%- assign vibe_caps = 'ROYAL OCCASIONS &bull; EVENING SILLAGE &bull; INTENSE ORIENTAL OUD' -%}
+  {%- assign vibe_smell = 'It smells like rich resinous agarwood, warm saffron spice, and deep smoky amber.' -%}
+  {%- assign default_top_notes = 'Warm Saffron, Sweet Balsamic Resin, Spice Nuances' -%}
+  {%- assign default_heart_notes = 'Aged Agarwood (Oud), Smoky Cedarwood, Dark Woods' -%}
+  {%- assign default_base_notes = 'Deep Amber, Pure White Musk, Hint of Warm Vanilla' -%}
+{%- elsif p_key contains 'gulab' or p_key contains 'rose' -%}
+  {%- assign vibe_caps = 'PURE FLORAL &bull; SOOTHING & TIMELESS &bull; NATURAL ROSE' -%}
+  {%- assign vibe_smell = 'It smells like freshly plucked dewy Indian & Damask rose petals with a soft calming trail.' -%}
+  {%- assign default_top_notes = 'Fresh Dewy Red Rose Petals' -%}
+  {%- assign default_heart_notes = 'Rich Damask Rose, Honeyed Floral Nectar' -%}
+  {%- assign default_base_notes = 'Soft Clean Musk, Subtle Sandalwood Warmth' -%}
+{%- elsif p_key contains 'turkish' -%}
+  {%- assign vibe_caps = 'MODERN FUSION &bull; OFFICE & CASUAL &bull; WARM VANILLA MUSK' -%}
+  {%- assign vibe_smell = 'It smells like cozy creamy vanilla, clean Turkish musk, and smooth warm woods.' -%}
+  {%- assign default_top_notes = 'Sweet Fruity Accents, Crisp Fresh Opening' -%}
+  {%- assign default_heart_notes = 'Clean Turkish Musk, Powdery Floral Heart' -%}
+  {%- assign default_base_notes = 'Creamy Vanilla, Smooth Sandalwood, Subtle Oudh' -%}
+{%- elsif p_key contains 'black' -%}
+  {%- assign vibe_caps = 'BOLD MASCULINE &bull; NIGHT & WINTER &bull; SMOKY LEATHER OUD' -%}
+  {%- assign vibe_smell = 'It smells like spiced dark agarwood, toasted sandalwood, and rich smoky leather.' -%}
+  {%- assign default_top_notes = 'Black Pepper, Warm Nutmeg' -%}
+  {%- assign default_heart_notes = 'Dark Agarwood (Oudh), Sandalwood, Cedarwood' -%}
+  {%- assign default_base_notes = 'Deep Musk, Rich Amber, Supple Leather' -%}
+{%- elsif p_key contains 'kesar' or p_key contains 'chandan' -%}
+  {%- assign vibe_caps = 'TRADITIONAL HERITAGE &bull; FESTIVE & PRAYER &bull; SAFFRON SANDAL' -%}
+  {%- assign vibe_smell = 'It smells like pure royal Kashmiri saffron swirled into creamy Mysore sandalwood.' -%}
+  {%- assign default_top_notes = 'Pure Kesar (Saffron Strands), Warm Cardamom' -%}
+  {%- assign default_heart_notes = 'Creamy Chandan (Sandalwood), Subtle Floral Honey' -%}
+  {%- assign default_base_notes = 'Smooth Resinous Woods, Calming Earthy Musk' -%}
+{%- elsif p_key contains 'kasturi' -%}
+  {%- assign vibe_caps = 'CLASSIC ARABIAN &bull; ULTRA LONG-LASTING &bull; PURE MUSK' -%}
+  {%- assign vibe_smell = 'It smells like deep velvety Arabian musk with clean, warm, and grounding richness.' -%}
+  {%- assign default_top_notes = 'Crisp Warm Spice, Soft Herbal Whisper' -%}
+  {%- assign default_heart_notes = 'Traditional Arabian Kasturi Accord, Velvet Musk' -%}
+  {%- assign default_base_notes = 'Warm Woods, Amber Resin, Clean Skin Musk' -%}
+{%- else -%}
+  {%- assign vibe_caps = 'ROYAL OCCASIONS &bull; EVENING SILLAGE &bull; THE EVERYDAY LUXURY' -%}
+  {%- assign vibe_smell = 'It smells like aged Cambodian oud, royal Taif rose and velvety amber.' -%}
+  {%- assign default_top_notes = 'Saffron, Italian Bergamot, Citrus Crisp' -%}
+  {%- assign default_heart_notes = 'Taif Rose, Royal Amber, Damascus Jasmine' -%}
+  {%- assign default_base_notes = 'Aged Royal Oudh, White Musk, Sandalwood' -%}
+{%- endif -%}
 
 <section class="pdp-section theme-container">
   <!-- 1. Breadcrumb Navigation (Ultra-Compact Editorial) -->
@@ -33,205 +112,220 @@
 
   <!-- 2. Main 2-Column Responsive Layout -->
   <div class="pdp-grid">
-    
+
     <!-- ==================================================================== -->
-    <!-- LEFT COLUMN: PRODUCT PHOTO & VIDEO (Clean Edge-to-Edge Without Card) -->
+    <!-- LEFT COLUMN: PRODUCT PHOTO & VIDEO                                   -->
     <!-- ==================================================================== -->
     <div class="pdp-media-column">
       <div class="pdp-media-frame" id="PdpMediaFrame">
-          
-          <!-- Media Slides List (Video First Standard) -->
-          {%- assign video_items = product.media | where: 'media_type', 'video' -%}
-          {%- assign ext_video_items = product.media | where: 'media_type', 'external_video' -%}
-          {%- assign image_items = product.media | where: 'media_type', 'image' -%}
-          {%- assign has_native_video = false -%}
-          {%- if video_items.size > 0 or ext_video_items.size > 0 -%}
-            {%- assign has_native_video = true -%}
-          {%- endif -%}
+        {%- assign video_items = product.media | where: 'media_type', 'video' -%}
+        {%- assign ext_video_items = product.media | where: 'media_type', 'external_video' -%}
+        {%- assign image_items = product.media | where: 'media_type', 'image' -%}
+        {%- assign has_native_video = false -%}
+        {%- if video_items.size > 0 or ext_video_items.size > 0 -%}
+          {%- assign has_native_video = true -%}
+        {%- endif -%}
 
-          <div class="pdp-slides-container" id="PdpSlidesContainer">
-            {% if has_native_video %}
-              {%- assign slide_counter = 0 -%}
-              {% for media in video_items %}
-                <div class="pdp-slide {% if slide_counter == 0 %}active{% endif %}" id="Slide-{{ slide_counter }}">
-                  {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: true, playsinline: true, class: 'pdp-slide-video' }}
-                </div>
-                {%- assign slide_counter = slide_counter | plus: 1 -%}
-              {% endfor %}
-              {% for media in ext_video_items %}
-                <div class="pdp-slide {% if slide_counter == 0 %}active{% endif %}" id="Slide-{{ slide_counter }}">
-                  {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: true, playsinline: true, class: 'pdp-slide-video' }}
-                </div>
-                {%- assign slide_counter = slide_counter | plus: 1 -%}
-              {% endfor %}
-              {% for media in image_items %}
-                <div class="pdp-slide {% if slide_counter == 0 %}active{% endif %}" id="Slide-{{ slide_counter }}">
-                  <img
-                    src="{{ media | image_url: width: 900 }}"
-                    alt="{{ media.alt | default: product.title | escape }}"
-                    width="600"
-                    height="600"
-                    class="pdp-slide-img"
-                    {% if slide_counter == 0 %}loading="eager"{% else %}loading="lazy"{% endif %}
-                  >
-                </div>
-                {%- assign slide_counter = slide_counter | plus: 1 -%}
-              {% endfor %}
-            {% else %}
-              <!-- Slide 0: High-Definition Artisanal Attar Video First -->
-              <div class="pdp-slide active" id="Slide-0">
-                <video
-                  src="https://cdn.shopify.com/videos/c/vp/8d944a00be3d4e40ac3cbb02298486a6/8d944a00be3d4e40ac3cbb02298486a6.HD-720p-4.5Mbps-101667455.mp4"
-                  poster="https://cdn.shopify.com/s/files/1/0852/1826/3299/files/AttarImages_15__jpg.jpg?v=1794904976"
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  preload="metadata"
-                  class="pdp-slide-video"
-                ></video>
+        <div class="pdp-slides-container" id="PdpSlidesContainer">
+          {% if has_native_video %}
+            {%- assign slide_counter = 0 -%}
+            {% for media in video_items %}
+              <div class="pdp-slide {% if slide_counter == 0 %}active{% endif %}" id="Slide-{{ slide_counter }}">
+                {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: true, playsinline: true, class: 'pdp-slide-video' }}
               </div>
+              {%- assign slide_counter = slide_counter | plus: 1 -%}
+            {% endfor %}
+            {% for media in ext_video_items %}
+              <div class="pdp-slide {% if slide_counter == 0 %}active{% endif %}" id="Slide-{{ slide_counter }}">
+                {{ media | external_video_tag: class: 'pdp-slide-video' }}
+              </div>
+              {%- assign slide_counter = slide_counter | plus: 1 -%}
+            {% endfor %}
+            {% for media in image_items %}
+              <div class="pdp-slide {% if slide_counter == 0 %}active{% endif %}" id="Slide-{{ slide_counter }}">
+                <img
+                  src="{{ media | image_url: width: 900 }}"
+                  alt="{{ media.alt | default: product.title | escape }}"
+                  width="600"
+                  height="600"
+                  class="pdp-slide-img"
+                  {% if slide_counter == 0 %}loading="eager"{% else %}loading="lazy"{% endif %}
+                >
+              </div>
+              {%- assign slide_counter = slide_counter | plus: 1 -%}
+            {% endfor %}
+          {% else %}
+            <!-- Slide 0: High-Definition Artisanal Attar Video First -->
+            <div class="pdp-slide active" id="Slide-0">
+              <video
+                src="https://cdn.shopify.com/videos/c/vp/8d944a00be3d4e40ac3cbb02298486a6/8d944a00be3d4e40ac3cbb02298486a6.HD-720p-4.5Mbps-101667455.mp4"
+                poster="https://cdn.shopify.com/s/files/1/0852/1826/3299/files/AttarImages_15__jpg.jpg?v=1794904976"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="metadata"
+                class="pdp-slide-video"
+              ></video>
+            </div>
 
-              {% for media in product.media %}
-                <div class="pdp-slide" id="Slide-{{ forloop.index }}">
-                  <img
-                    src="{{ media | image_url: width: 900 }}"
-                    alt="{{ media.alt | default: product.title | escape }}"
-                    width="600"
-                    height="600"
-                    class="pdp-slide-img"
-                    loading="lazy"
-                  >
-                </div>
-              {% else %}
-                <div class="pdp-slide" id="Slide-1">
-                  {{ 'product-1' | placeholder_svg_tag: 'pdp-slide-img' }}
-                </div>
-              {% endfor %}
-            {% endif %}
-          </div>
+            {% for media in product.media %}
+              <div class="pdp-slide" id="Slide-{{ forloop.index }}">
+                <img
+                  src="{{ media | image_url: width: 900 }}"
+                  alt="{{ media.alt | default: product.title | escape }}"
+                  width="600"
+                  height="600"
+                  class="pdp-slide-img"
+                  loading="lazy"
+                >
+              </div>
+            {% else %}
+              <div class="pdp-slide" id="Slide-1">
+                {{ 'product-1' | placeholder_svg_tag: 'pdp-slide-img' }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        </div>
 
-          <!-- Prev Slide Arrow Button -->
-          <button
-            type="button"
-            onclick="changeProductSlide(-1)"
-            class="pdp-nav-arrow pdp-arrow-prev"
-            aria-label="Previous photo"
-          >
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
+        <!-- Prev Slide Arrow Button -->
+        <button
+          type="button"
+          onclick="changeProductSlide(-1)"
+          class="pdp-nav-arrow pdp-arrow-prev"
+          aria-label="Previous photo"
+        >
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
 
-          <!-- Next Slide Arrow Button -->
-          <button
-            type="button"
-            onclick="changeProductSlide(1)"
-            class="pdp-nav-arrow pdp-arrow-next"
-            aria-label="Next photo"
-          >
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+        <!-- Next Slide Arrow Button -->
+        <button
+          type="button"
+          onclick="changeProductSlide(1)"
+          class="pdp-nav-arrow pdp-arrow-next"
+          aria-label="Next photo"
+        >
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
 
-          <!-- Single Segmented Progress Line (Sarkar.store Style) -->
-          <div class="pdp-segmented-line" id="PdpSegmentedLine">
-            {% if has_native_video %}
-              {% for media in product.media %}
-                <button
-                  type="button"
-                  class="pdp-line-segment {% if forloop.first %}active{% endif %}"
-                  id="Segment-{{ forloop.index0 }}"
-                  onclick="selectProductSlide({{ forloop.index0 }})"
-                  aria-label="Slide {{ forloop.index }}"
-                ></button>
-              {% endfor %}
+        <!-- Single Segmented Progress Line -->
+        <div class="pdp-segmented-line" id="PdpSegmentedLine">
+          {% if has_native_video %}
+            {% for media in product.media %}
+              <button
+                type="button"
+                class="pdp-line-segment {% if forloop.first %}active{% endif %}"
+                id="Segment-{{ forloop.index0 }}"
+                onclick="selectProductSlide({{ forloop.index0 }})"
+                aria-label="Slide {{ forloop.index }}"
+              ></button>
+            {% endfor %}
+          {% else %}
+            <button
+              type="button"
+              class="pdp-line-segment active"
+              id="Segment-0"
+              onclick="selectProductSlide(0)"
+              aria-label="Slide 1 (Video)"
+            ></button>
+            {% for media in product.media %}
+              <button
+                type="button"
+                class="pdp-line-segment"
+                id="Segment-{{ forloop.index }}"
+                onclick="selectProductSlide({{ forloop.index }})"
+                aria-label="Slide {{ forloop.index | plus: 1 }}"
+              ></button>
             {% else %}
               <button
                 type="button"
-                class="pdp-line-segment active"
-                id="Segment-0"
-                onclick="selectProductSlide(0)"
-                aria-label="Slide 1 (Video)"
+                class="pdp-line-segment"
+                id="Segment-1"
+                onclick="selectProductSlide(1)"
+                aria-label="Slide 2"
               ></button>
-              {% for media in product.media %}
-                <button
-                  type="button"
-                  class="pdp-line-segment"
-                  id="Segment-{{ forloop.index }}"
-                  onclick="selectProductSlide({{ forloop.index }})"
-                  aria-label="Slide {{ forloop.index | plus: 1 }}"
-                ></button>
-              {% endfor %}
-            {% endif %}
-          </div>
+            {% endfor %}
+          {% endif %}
         </div>
       </div>
+    </div>
 
     <!-- ==================================================================== -->
     <!-- RIGHT COLUMN: PRODUCT DETAILS, PRICING & BUY ACTIONS                -->
     <!-- ==================================================================== -->
     <div class="pdp-details-column">
-      
-      <!-- 1. Product Title & Volume (Sarkar.store Clean Modern Luxury Standard) -->
+
+      <!-- 1. Product Title & Volume -->
       <h1 class="pdp-sarkar-title">
         {{ product.title | split: '–' | first | split: '-' | first | strip | upcase }}
-        <span class="pdp-sarkar-vol">{% if product.title contains 'Combo' %}(3&times;6ML){% else %}(6ML){% endif %}</span>
+        <span class="pdp-sarkar-vol">{{ pdp_vol_badge }}</span>
       </h1>
 
       <!-- 2. Badges / Pills Row -->
       <div class="pdp-sarkar-tags">
         <span class="pdp-stag">UNISEX</span>
-        <span class="pdp-stag">ARTISANAL</span>
+        <span class="pdp-stag">ALCOHOL-FREE</span>
         <span class="pdp-stag">100% PURE ATTAR</span>
       </div>
 
-      <!-- 3. Occasion / Vibe Hook Line -->
+      <!-- 3. Product-Specific Occasion / Vibe Hook Line -->
       <div class="pdp-sarkar-vibe">
-        <div class="pdp-sarkar-vibe-caps">ROYAL OCCASIONS &bull; EVENING SILLAGE &bull; THE EVERYDAY LUXURY</div>
-        <div class="pdp-sarkar-vibe-smell">It smells like aged Cambodian oud, royal Taif rose and velvety amber.</div>
+        <div class="pdp-sarkar-vibe-caps">{{ vibe_caps }}</div>
+        <div class="pdp-sarkar-vibe-smell">{{ vibe_smell }}</div>
       </div>
 
-      <!-- 4. Pricing Row -->
+      <!-- 4. Pricing Row (Dynamic Savings Calculation) -->
       <div class="pdp-sarkar-price-row">
         <span class="pdp-sarkar-price" id="ProductPrice">{{ current_price | money }}</span>
         <span class="pdp-sarkar-compare" id="ProductComparePrice">MRP {{ compare_price | money }}</span>
-        <div class="pdp-sarkar-sale-pill">
-          <span class="pdp-sarkar-dot"></span>
-          <span>SPECIAL OFFER &bull; 40% OFF</span>
-        </div>
+        {% if discount_pct > 0 %}
+          <div class="pdp-sarkar-sale-pill">
+            <span class="pdp-sarkar-dot"></span>
+            <span>SPECIAL OFFER &bull; {{ discount_pct }}% OFF</span>
+          </div>
+        {% endif %}
       </div>
-      <div class="pdp-sarkar-tax-note">Incl. of all taxes &bull; Free express delivery across India</div>
+      <div class="pdp-sarkar-tax-note">Incl. of all taxes &bull; Free fast shipping across India</div>
 
-      <!-- 5. Express Dispatch & COD Strip (Replaces EMI box) -->
+      <!-- 5. Express Dispatch & COD Strip -->
       <div class="pdp-sarkar-perk-strip">
         <div class="pdp-sarkar-perk-item">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-          <span><b>Express Delivery:</b> Dispatches within 24h &bull; Cash on Delivery Available</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+          <span><b>Fast Shipping:</b> Dispatches within 24h &bull; Cash on Delivery Available</span>
         </div>
       </div>
 
-      <!-- 6. Choose Variants (Compact Image-Centric Visual Cards) -->
+      <!-- 6. Choose Fragrance Variants (Shows all up to 10 products cleanly) -->
       <div class="pdp-sarkar-variants-box">
-        <div class="pdp-sarkar-section-title">Choose variants</div>
+        <div class="pdp-sarkar-section-title">Choose fragrance</div>
         <div class="pdp-sarkar-variants-grid no-scrollbar">
-          {% for variant_prod in collections.all.products limit: 5 %}
+          {% for variant_prod in collections.all.products limit: 10 %}
             {%- assign v_raw = variant_prod.title | split: '–' | first | split: '-' | first | strip -%}
-            {%- if v_raw contains 'Combo' or v_raw contains 'COMBO' or v_raw contains 'combo' -%}
+            {%- assign v_lower = variant_prod.title | append: ' ' | append: variant_prod.handle | downcase -%}
+            {%- if v_lower contains 'combo' or v_lower contains '3x6' or v_lower contains '3-6' or v_lower contains '18ml' -%}
               {%- assign v_short = 'COMBO' -%}
-              {%- assign v_vol = '(3×6ML)' -%}
-            {%- elsif v_raw contains 'Dream' or v_raw contains 'DREAM' -%}
+              {%- assign v_vol = '(6ML x3)' -%}
+            {%- elsif v_lower contains 'dream' -%}
               {%- assign v_short = 'DREAM OUD' -%}
               {%- assign v_vol = '(6ML)' -%}
-            {%- elsif v_raw contains 'Ameer' or v_raw contains 'AMEER' -%}
+            {%- elsif v_lower contains 'ameer' -%}
               {%- assign v_short = 'AMEER OUD' -%}
               {%- assign v_vol = '(6ML)' -%}
-            {%- elsif v_raw contains 'Gulab' or v_raw contains 'GULAB' or v_raw contains 'Rose' -%}
+            {%- elsif v_lower contains 'gulab' or v_lower contains 'rose' -%}
               {%- assign v_short = 'RUH GULAB' -%}
               {%- assign v_vol = '(6ML)' -%}
-            {%- elsif v_raw contains 'White' or v_raw contains 'WHITE' -%}
+            {%- elsif v_lower contains 'white' -%}
               {%- assign v_short = 'WHITE OUDH' -%}
+              {%- assign v_vol = '(6ML)' -%}
+            {%- elsif v_lower contains 'turkish' -%}
+              {%- assign v_short = 'TURKISH' -%}
+              {%- assign v_vol = '(6ML)' -%}
+            {%- elsif v_lower contains 'black' -%}
+              {%- assign v_short = 'BLACK OUDH' -%}
               {%- assign v_vol = '(6ML)' -%}
             {%- else -%}
               {%- assign v_short = v_raw | remove: 'Abu Haami' | remove: 'ABU HAAMI' | remove: 'Special Luxury' | remove: 'Attar' | strip | upcase -%}
@@ -266,30 +360,70 @@
         </div>
       </div>
 
-      <!-- 7. Primary Action Form: Quantity + ADD TO CART / BUY NOW -->
+      <!-- Native Shopify Variant Picker (only shown if product has multiple variants/sizes) -->
+      {% if product.variants.size > 1 %}
+        <div class="pdp-variant-block">
+          <label for="ProductVariantSelect" class="pdp-field-label">Select Size / Pack</label>
+          <select id="ProductVariantSelect" class="pdp-select-input">
+            {% for variant in product.variants %}
+              {%- assign v_comp = variant.compare_at_price | default: variant.price | times: 1.6 | round -%}
+              {%- if variant.compare_at_price != blank and variant.compare_at_price > variant.price -%}
+                {%- assign v_comp = variant.compare_at_price -%}
+              {%- endif -%}
+              <option
+                value="{{ variant.id }}"
+                data-price="{{ variant.price | money }}"
+                data-price-cents="{{ variant.price }}"
+                data-compare-price="{{ v_comp | money }}"
+                data-compare-cents="{{ v_comp }}"
+                data-available="{{ variant.available }}"
+                {% if variant.id == current_variant.id %}selected{% endif %}
+              >
+                {{ variant.title }} &mdash; {{ variant.price | money }}{% unless variant.available %} (Sold Out){% endunless %}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
+
+      <!-- 7. Primary Action Form: Quantity + ADD TO CART + BUY NOW -->
       {% form 'product', product, id: 'ProductForm' %}
         <input type="hidden" name="id" value="{{ current_variant.id }}" id="SelectedVariantId">
 
         <div class="pdp-sarkar-action-row">
           <div class="pdp-sarkar-qty">
-            <button type="button" onclick="adjustPdpQty(-1)" class="pdp-sqty-btn" aria-label="Decrease">&minus;</button>
+            <button type="button" onclick="adjustPdpQty(-1)" class="pdp-sqty-btn" aria-label="Decrease quantity">&minus;</button>
             <input type="number" id="PdpQtyInput" name="quantity" value="1" min="1" max="10" class="pdp-sqty-field" readonly>
-            <button type="button" onclick="adjustPdpQty(1)" class="pdp-sqty-btn" aria-label="Increase">&plus;</button>
+            <button type="button" onclick="adjustPdpQty(1)" class="pdp-sqty-btn" aria-label="Increase quantity">&plus;</button>
           </div>
 
           <button
             type="button"
-            data-action="buy-now"
+            data-action="add-to-cart"
             data-variant-id="{{ current_variant.id }}"
             id="AddToCartBtn"
             class="pdp-sarkar-add-btn"
+            {% unless current_variant.available %}disabled{% endunless %}
           >
-            <span>ADD TO CART</span>
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span>{% if current_variant.available %}ADD TO CART{% else %}SOLD OUT{% endif %}</span>
           </button>
         </div>
+
+        <button
+          type="button"
+          data-action="buy-now"
+          data-variant-id="{{ current_variant.id }}"
+          id="BuyNowBtn"
+          class="pdp-sarkar-buy-btn shine-splash"
+          {% unless current_variant.available %}disabled{% endunless %}
+        >
+          <span>{% if current_variant.available %}BUY NOW &bull; COD / UPI AVAILABLE{% else %}CURRENTLY SOLD OUT{% endif %}</span>
+          <span>&rarr;</span>
+        </button>
       {% endform %}
 
-      <!-- 4 Royal Assurance Items (Exact Luxury Badge Standard) -->
+      <!-- 4 Royal Assurance Items -->
       <div class="pdp-assurance-bar">
         <div class="pdp-assurance-item">
           <div class="pdp-assurance-icon">
@@ -305,7 +439,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
           </div>
           <div>
-            <span class="pdp-assurance-title">Fast Air Delivery</span>
+            <span class="pdp-assurance-title">Fast Shipping</span>
             <span class="pdp-assurance-sub">Within 3-5 Days All-India</span>
           </div>
         </div>
@@ -332,7 +466,7 @@
       <!-- Indian Pincode Serviceability & COD Checker Widget -->
       <div class="pdp-pincode-card">
         <div class="pdp-pincode-header">
-          <span class="pdp-pincode-title">Pincode Serviceability & Delivery Estimate</span>
+          <span class="pdp-pincode-title">Pincode Serviceability &amp; Delivery Estimate</span>
           <span class="pdp-pincode-badge">All India</span>
         </div>
         <div class="pdp-pincode-form">
@@ -340,6 +474,7 @@
             type="text"
             id="PdpPincodeInput"
             maxlength="6"
+            inputmode="numeric"
             placeholder="Enter 6-digit Pincode (e.g. 400001)"
             class="pdp-pincode-input"
           >
@@ -354,34 +489,89 @@
         <div id="PdpPincodeResult" class="pdp-pincode-message" style="display:none;"></div>
       </div>
 
-      <!-- Fragrance Pyramid (Olfactory Notes - Editorial Typography) -->
+      <!-- Olfactory Notes (3 Attars Breakdown for Luxury Combo | Pyramid for Single Attars) -->
       <div class="pdp-pyramid-card">
-        <h3 class="pdp-card-heading">Olfactory Notes & Pyramid</h3>
-        <div class="pdp-pyramid-tiers">
-          <div class="pdp-pyramid-tier">
-            <span class="pyramid-label">Top Notes</span>
-            <span class="pyramid-content">{{ product.metafields.custom.top_notes.value | default: "Saffron, Italian Bergamot, Citrus Crisp" }}</span>
+        {% if is_combo %}
+          <h3 class="pdp-card-heading">Included Attars &amp; Fragrance Notes (6ml x3)</h3>
+          <div class="pdp-pyramid-tiers">
+            <div class="pdp-pyramid-tier">
+              <span class="pyramid-label" style="min-width:125px;">1. White Oudh (6ml)</span>
+              <span class="pyramid-content">Fresh Bright Accord, Soft White Florals, Agarwood &amp; Silky White Musk</span>
+            </div>
+            <div class="pdp-pyramid-tier">
+              <span class="pyramid-label" style="min-width:125px;">2. Dream Oud (6ml)</span>
+              <span class="pyramid-content">Aromatic Bergamot, Sweet Floral Heart, Smooth Oriental Oud &amp; Golden Amber</span>
+            </div>
+            <div class="pdp-pyramid-tier">
+              <span class="pyramid-label" style="min-width:125px;">3. Ameer Al Oud (6ml)</span>
+              <span class="pyramid-content">Warm Saffron Spice, Rich Smoky Agarwood, Aged Cedarwood &amp; Dark Amber</span>
+            </div>
           </div>
-          <div class="pdp-pyramid-tier">
-            <span class="pyramid-label">Heart Notes</span>
-            <span class="pyramid-content">{{ product.metafields.custom.heart_notes.value | default: "Taif Rose, Royal Amber, Damascus Jasmine" }}</span>
+        {% else %}
+          <h3 class="pdp-card-heading">Olfactory Notes &amp; Pyramid</h3>
+          <div class="pdp-pyramid-tiers">
+            <div class="pdp-pyramid-tier">
+              <span class="pyramid-label">Top Notes</span>
+              <span class="pyramid-content">{{ product.metafields.custom.top_notes.value | default: default_top_notes }}</span>
+            </div>
+            <div class="pdp-pyramid-tier">
+              <span class="pyramid-label">Heart Notes</span>
+              <span class="pyramid-content">{{ product.metafields.custom.heart_notes.value | default: default_heart_notes }}</span>
+            </div>
+            <div class="pdp-pyramid-tier">
+              <span class="pyramid-label">Base Notes</span>
+              <span class="pyramid-content">{{ product.metafields.custom.base_notes.value | default: default_base_notes }}</span>
+            </div>
           </div>
-          <div class="pdp-pyramid-tier">
-            <span class="pyramid-label">Base Notes</span>
-            <span class="pyramid-content">{{ product.metafields.custom.base_notes.value | default: "Aged Royal Oudh, White Musk, Sandalwood" }}</span>
-          </div>
-        </div>
+        {% endif %}
       </div>
 
+      <!-- Product Specifications & Authenticity Table -->
+      <div class="pdp-specs-card">
+        <h3 class="pdp-card-heading">Product Specifications</h3>
+        <dl class="pdp-specs-dl">
+          <div class="pdp-specs-row">
+            <dt>Brand</dt>
+            <dd>Abu Haami Parfumerie</dd>
+          </div>
+          <div class="pdp-specs-row">
+            <dt>Net Volume</dt>
+            <dd>{{ pdp_spec_vol }}</dd>
+          </div>
+          <div class="pdp-specs-row">
+            <dt>Formulation</dt>
+            <dd>100% Alcohol-Free Oil</dd>
+          </div>
+          <div class="pdp-specs-row">
+            <dt>Longevity</dt>
+            <dd>12 &ndash; 18+ Hours</dd>
+          </div>
+          <div class="pdp-specs-row">
+            <dt>Bottle Type</dt>
+            <dd>Glass Roll-On Flacon</dd>
+          </div>
+          <div class="pdp-specs-row">
+            <dt>Ideal For</dt>
+            <dd>Unisex (Men &amp; Women)</dd>
+          </div>
+        </dl>
+      </div>
+
+      {% if product.description != blank %}
+        <div class="pdp-desc-card">
+          <h3 class="pdp-desc-title">About This Fragrance</h3>
+          <div class="pdp-desc-body">{{ product.description }}</div>
+        </div>
+      {% endif %}
 
     </div>
   </div>
 
-  <!-- 3. Customer Reviews Section (High-Converting Verified Luxury Reviews) -->
+  <!-- 3. Customer Reviews Section -->
   <section class="pdp-reviews-section" id="CustomerReviewsSection" aria-label="Customer Reviews">
     <div class="pdp-reviews-header">
       <span class="pdp-reviews-badge">VERIFIED ARTISANAL EXPERIENCES</span>
-      <h2 class="pdp-reviews-title">Customer Reviews & Testimonials</h2>
+      <h2 class="pdp-reviews-title">Customer Reviews &amp; Testimonials</h2>
       <p class="pdp-reviews-subtitle">Real feedback from verified attar connoisseurs across India</p>
     </div>
 
@@ -443,19 +633,18 @@
       </div>
     </div>
 
-    <!-- Review Filter Pills -->
+    <!-- Interactive Review Filter Pills -->
     <div class="pdp-review-filters no-scrollbar">
-      <button type="button" class="pdp-filter-chip active">All Reviews (614)</button>
-      <button type="button" class="pdp-filter-chip">With Photos (148)</button>
-      <button type="button" class="pdp-filter-chip">Longevity (210)</button>
-      <button type="button" class="pdp-filter-chip">Sillage & Projection (185)</button>
-      <button type="button" class="pdp-filter-chip">Royal Packaging (162)</button>
+      <button type="button" class="pdp-filter-chip active" onclick="filterPdpReviews('all', this)">All Reviews (614)</button>
+      <button type="button" class="pdp-filter-chip" onclick="filterPdpReviews('longevity', this)">Longevity (210)</button>
+      <button type="button" class="pdp-filter-chip" onclick="filterPdpReviews('sillage', this)">Sillage &amp; Projection (185)</button>
+      <button type="button" class="pdp-filter-chip" onclick="filterPdpReviews('packaging', this)">Royal Packaging (162)</button>
     </div>
 
     <!-- Review Cards Grid -->
     <div class="pdp-review-cards-grid">
       <!-- Review 1 -->
-      <div class="pdp-review-card">
+      <div class="pdp-review-card" data-review-tags="longevity sillage">
         <div class="pdp-review-card-top">
           <div class="pdp-review-stars">★★★★★</div>
           <span class="pdp-review-date">3 days ago</span>
@@ -467,19 +656,19 @@
             Verified Buyer &bull; Mumbai, MH
           </span>
         </div>
-        <div class="pdp-review-product-tag">Purchased: {{ product.title }} (6 ml Flacon)</div>
+        <div class="pdp-review-product-tag">Purchased: {{ product.title }} ({{ pdp_review_pack }})</div>
         <h4 class="pdp-review-headline">"SubhanAllah, the projection is royal and lasts 18+ hours!"</h4>
-        <p class="pdp-review-text">I have tried attars from Ajmal, Rasasi, and Arabian Oud, but Abu Haami's blend is in a league of its own. It starts with rich warm saffron and blossoms into aged royal Cambodian oud with a velvety sweet amber trail. 2 swipes on the collar lasted through a full day and even after washing the kurta, the scent lingered. 100% alcohol-free, no headache. Express delivery was prompt in 3 days.</p>
+        <p class="pdp-review-text">I have tried attars from Ajmal, Rasasi, and Arabian Oud, but Abu Haami's blend is in a league of its own. 2 swipes on the collar lasted through a full day and even after washing the kurta, the scent lingered. 100% alcohol-free, no headache. Fast shipping delivered in 3 days.</p>
         <div class="pdp-review-helpful">
           <span>Was this review helpful?</span>
-          <button type="button" class="pdp-helpful-btn" onclick="this.classList.toggle('active')">
+          <button type="button" class="pdp-helpful-btn" onclick="toggleHelpfulVote(this)">
             👍 <span class="pdp-helpful-count">34</span>
           </button>
         </div>
       </div>
 
       <!-- Review 2 -->
-      <div class="pdp-review-card">
+      <div class="pdp-review-card" data-review-tags="packaging longevity">
         <div class="pdp-review-card-top">
           <div class="pdp-review-stars">★★★★★</div>
           <span class="pdp-review-date">5 days ago</span>
@@ -491,19 +680,19 @@
             Verified Buyer &bull; Lucknow, UP
           </span>
         </div>
-        <div class="pdp-review-product-tag">Purchased: {{ product.title }} (6 ml Flacon)</div>
-        <h4 class="pdp-review-headline">"Pure traditional hydro-distilled attar. True nawabi luxury."</h4>
-        <p class="pdp-review-text">Being from Lucknow, I have a deep appreciation for authentic rooh and oudh. Abu Haami delivers exactly what genuine attar lovers crave: pure, thick, non-synthetic oil. The flacon with the heavy golden cap and floral presentation box makes it look like an expensive antique. Got non-stop compliments during Friday prayers.</p>
+        <div class="pdp-review-product-tag">Purchased: {{ product.title }} ({{ pdp_review_pack }})</div>
+        <h4 class="pdp-review-headline">"Pure traditional attar oil. True nawabi luxury."</h4>
+        <p class="pdp-review-text">Being from Lucknow, I have a deep appreciation for authentic attar and oudh. Abu Haami delivers exactly what genuine attar lovers crave: pure, smooth, non-synthetic oil. The glass roll-on flacon and presentation box look super premium. Got non-stop compliments during Friday prayers.</p>
         <div class="pdp-review-helpful">
           <span>Was this review helpful?</span>
-          <button type="button" class="pdp-helpful-btn" onclick="this.classList.toggle('active')">
+          <button type="button" class="pdp-helpful-btn" onclick="toggleHelpfulVote(this)">
             👍 <span class="pdp-helpful-count">28</span>
           </button>
         </div>
       </div>
 
       <!-- Review 3 -->
-      <div class="pdp-review-card">
+      <div class="pdp-review-card" data-review-tags="sillage packaging">
         <div class="pdp-review-card-top">
           <div class="pdp-review-stars">★★★★★</div>
           <span class="pdp-review-date">1 week ago</span>
@@ -515,19 +704,19 @@
             Verified Buyer &bull; New Delhi
           </span>
         </div>
-        <div class="pdp-review-product-tag">Purchased: Abu Haami Luxury Combo (3 &times; 6 ml)</div>
+        <div class="pdp-review-product-tag">Purchased: Abu Haami Luxury Combo (6ml x3 Set)</div>
         <h4 class="pdp-review-headline">"Beast mode projection in AC rooms. Zero headache."</h4>
-        <p class="pdp-review-text">Ordered with COD and received it securely packed in tamper-proof bubble mailer. The projection in air-conditioned rooms is extraordinary. Colleagues asked immediately what high-end niche perfume I was wearing. The drydown of white musk and aged wood is mesmerizing.</p>
+        <p class="pdp-review-text">Ordered with COD and received it securely packed in tamper-proof packaging. The projection in air-conditioned rooms is extraordinary. Colleagues asked immediately what high-end niche perfume I was wearing. Having all three blends together is unbeatable value.</p>
         <div class="pdp-review-helpful">
           <span>Was this review helpful?</span>
-          <button type="button" class="pdp-helpful-btn" onclick="this.classList.toggle('active')">
+          <button type="button" class="pdp-helpful-btn" onclick="toggleHelpfulVote(this)">
             👍 <span class="pdp-helpful-count">23</span>
           </button>
         </div>
       </div>
 
       <!-- Review 4 -->
-      <div class="pdp-review-card">
+      <div class="pdp-review-card" data-review-tags="longevity">
         <div class="pdp-review-card-top">
           <div class="pdp-review-stars">★★★★★</div>
           <span class="pdp-review-date">1 week ago</span>
@@ -539,19 +728,19 @@
             Verified Buyer &bull; Hyderabad, TS
           </span>
         </div>
-        <div class="pdp-review-product-tag">Purchased: {{ product.title }} (6 ml Flacon)</div>
-        <h4 class="pdp-review-headline">"Fresh Taif rose distilled with royal amber. Exceptional quality."</h4>
-        <p class="pdp-review-text">Not that artificial synthetic rose smell you get elsewhere—this is authentic steam-distilled pure essence. It is soothing, calming, and lasts on pulse points for well over 14 hours. Excellent customer service and tracking updates on WhatsApp.</p>
+        <div class="pdp-review-product-tag">Purchased: {{ product.title }} ({{ pdp_review_pack }})</div>
+        <h4 class="pdp-review-headline">"Smooth, non-alcoholic &amp; lasts effortlessly all day."</h4>
+        <p class="pdp-review-text">Not that harsh synthetic chemical smell you get elsewhere—this is smooth, skin-friendly pure oil. It is soothing, calming, and lasts on pulse points for well over 14 hours. Excellent customer service and tracking updates on WhatsApp.</p>
         <div class="pdp-review-helpful">
           <span>Was this review helpful?</span>
-          <button type="button" class="pdp-helpful-btn" onclick="this.classList.toggle('active')">
+          <button type="button" class="pdp-helpful-btn" onclick="toggleHelpfulVote(this)">
             👍 <span class="pdp-helpful-count">19</span>
           </button>
         </div>
       </div>
 
       <!-- Review 5 -->
-      <div class="pdp-review-card">
+      <div class="pdp-review-card" data-review-tags="packaging">
         <div class="pdp-review-card-top">
           <div class="pdp-review-stars">★★★★★</div>
           <span class="pdp-review-date">2 weeks ago</span>
@@ -563,19 +752,19 @@
             Verified Buyer &bull; Bengaluru, KA
           </span>
         </div>
-        <div class="pdp-review-product-tag">Purchased: {{ product.title }} (6 ml Flacon)</div>
+        <div class="pdp-review-product-tag">Purchased: {{ product.title }} ({{ pdp_review_pack }})</div>
         <h4 class="pdp-review-headline">"Best COD buying experience. Premium presentation."</h4>
-        <p class="pdp-review-text">Was hesitant ordering perfume online without trying a tester, but the description and notes are 100% accurate. The golden flacon feels weighty in hand and looks stunning on the dresser. Easily the best artisanal attar purchase I made this year.</p>
+        <p class="pdp-review-text">Was hesitant ordering fragrance online without trying a tester, but the description and notes are 100% accurate. The roll-on flacon feels weighty in hand and looks stunning on the dresser. Easily the best artisanal attar purchase I made this year.</p>
         <div class="pdp-review-helpful">
           <span>Was this review helpful?</span>
-          <button type="button" class="pdp-helpful-btn" onclick="this.classList.toggle('active')">
+          <button type="button" class="pdp-helpful-btn" onclick="toggleHelpfulVote(this)">
             👍 <span class="pdp-helpful-count">16</span>
           </button>
         </div>
       </div>
 
       <!-- Review 6 -->
-      <div class="pdp-review-card">
+      <div class="pdp-review-card" data-review-tags="sillage longevity">
         <div class="pdp-review-card-top">
           <div class="pdp-review-stars">★★★★★</div>
           <span class="pdp-review-date">2 weeks ago</span>
@@ -587,12 +776,12 @@
             Verified Buyer &bull; Ahmedabad, GJ
           </span>
         </div>
-        <div class="pdp-review-product-tag">Purchased: {{ product.title }} (6 ml Flacon)</div>
-        <h4 class="pdp-review-headline">"Exceptional value for real artisanal oudh oil."</h4>
-        <p class="pdp-review-text">In this price range, finding genuine alcohol-free attar with such depth is rare. The aged Cambodian oud base note is smooth, woody, and intensely masculine. Dispatched within 24 hours as promised.</p>
+        <div class="pdp-review-product-tag">Purchased: {{ product.title }} ({{ pdp_review_pack }})</div>
+        <h4 class="pdp-review-headline">"Exceptional value for genuine artisanal attar oil."</h4>
+        <p class="pdp-review-text">In this price range, finding genuine alcohol-free attar with such depth is rare. The rich woody and musky base lingers beautifully without overpowering anyone nearby. Dispatched within 24 hours as promised.</p>
         <div class="pdp-review-helpful">
           <span>Was this review helpful?</span>
-          <button type="button" class="pdp-helpful-btn" onclick="this.classList.toggle('active')">
+          <button type="button" class="pdp-helpful-btn" onclick="toggleHelpfulVote(this)">
             👍 <span class="pdp-helpful-count">14</span>
           </button>
         </div>
@@ -604,7 +793,7 @@
   <div id="PdpReviewModal" class="pdp-review-modal-backdrop" onclick="if(event.target===this)closeReviewModal()">
     <div class="pdp-review-modal" role="dialog" aria-modal="true" aria-labelledby="ReviewModalTitle">
       <button type="button" class="pdp-modal-close-btn" onclick="closeReviewModal()" aria-label="Close Modal">&times;</button>
-      
+
       <div style="text-align:center; margin-bottom:1.25rem;">
         <span style="font-size:10px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#8A5F1A; background:#FAF0D8; padding:3px 10px; border-radius:9999px; border:1px solid #DFCBA0;">ARTISANAL EXPERIENCE</span>
         <h3 id="ReviewModalTitle" style="font-family:'Playfair Display',serif; font-size:1.45rem; font-weight:700; color:#2C1D0E; margin:0.5rem 0 0.25rem;">Write a Customer Review</h3>
@@ -658,7 +847,7 @@
         </div>
         <h4 style="font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:700; color:#065F46; margin:0 0 0.35rem;">Review Submitted Successfully!</h4>
         <p style="font-size:12.5px; color:#6B533E; margin:0 0 1rem; line-height:1.5;">
-          Thank you for sharing your experience. Your verified connoisseur review has been recorded.
+          Thank you for sharing your experience. Your review has been added below.
         </p>
         <button type="button" class="gold-bg-gradient" onclick="closeReviewModal()" style="padding:0.5rem 1.25rem; border-radius:6px; border:1px solid #DFCBA0; font-size:12px; font-weight:700; color:#1A1208; cursor:pointer;">
           Close
@@ -667,7 +856,7 @@
     </div>
   </div>
 
-  <!-- 4. Related Products Section (Explore Other Signature Fragrances) -->
+  <!-- 4. Related Products Section (Always renders up to 4 products in 4-col grid) -->
   <div class="pdp-related-section">
     <div class="pdp-related-header">
       <div>
@@ -682,40 +871,59 @@
     </div>
 
     <div class="pdp-related-grid">
-      {% for rel in collections.all.products limit: 4 %}
-        {% if rel.id != product.id %}
+      {%- assign shown_related = 0 -%}
+      {% for rel in collections.all.products limit: 8 %}
+        {% if rel.id != product.id and shown_related < 4 %}
           {% render 'product-card', product: rel %}
+          {%- assign shown_related = shown_related | plus: 1 -%}
         {% endif %}
       {% endfor %}
     </div>
   </div>
 </section>
 
-<!-- 4. Permanent Luxury Sticky Bottom Purchase Bar (Sarkar.store Standard) -->
+<!-- 4. Permanent Luxury Sticky Bottom Purchase Bar -->
 <aside class="pdp-sarkar-sticky" aria-label="Quick Purchase Bar">
   <div class="pdp-sarkar-sticky-body">
     <div class="pdp-sarkar-sticky-meta">
-      <div class="pdp-ssticky-name">{{ product.title | split: '–' | first | split: '-' | first | strip | upcase }} &bull; (6ML)</div>
+      <div class="pdp-ssticky-name">{{ product.title | split: '–' | first | split: '-' | first | strip | upcase }} &bull; {{ pdp_vol_badge }}</div>
       <div class="pdp-ssticky-prices">
         <span class="pdp-ssticky-cur" id="StickyPriceText">{{ current_price | money }}</span>
-        <span class="pdp-ssticky-mrp">{{ compare_price | money }}</span>
+        <span class="pdp-ssticky-mrp" id="StickyCompareText">{{ compare_price | money }}</span>
       </div>
     </div>
 
-    <button
-      type="button"
-      data-action="buy-now"
-      data-variant-id="{{ current_variant.id }}"
-      class="pdp-sarkar-sticky-btn"
-    >
-      <span>ADD TO CART</span>
-    </button>
+    <div class="pdp-sarkar-sticky-actions">
+      <button
+        type="button"
+        data-action="add-to-cart"
+        data-variant-id="{{ current_variant.id }}"
+        class="pdp-sarkar-sticky-add"
+        {% unless current_variant.available %}disabled{% endunless %}
+      >
+        <span>{% if current_variant.available %}ADD TO CART{% else %}SOLD OUT{% endif %}</span>
+      </button>
+
+      <button
+        type="button"
+        data-action="buy-now"
+        data-variant-id="{{ current_variant.id }}"
+        class="pdp-sarkar-sticky-btn"
+        {% unless current_variant.available %}disabled{% endunless %}
+      >
+        <span>{% if current_variant.available %}BUY NOW{% else %}SOLD OUT{% endif %}</span>
+      </button>
+    </div>
   </div>
 </aside>
 
 <script>
   let currentSlideIdx = 0;
-  const totalSlides = {% if has_native_video %}{{ product.media.size | default: 1 }}{% else %}{{ product.media.size | plus: 1 }}{% endif %};
+  {%- assign non_native_media_count = product.media.size -%}
+  {%- if non_native_media_count == 0 -%}
+    {%- assign non_native_media_count = 1 -%}
+  {%- endif -%}
+  const totalSlides = {% if has_native_video %}{{ product.media.size | default: 1 }}{% else %}{{ non_native_media_count | plus: 1 }}{% endif %};
 
   function selectProductSlide(index) {
     currentSlideIdx = index;
@@ -728,6 +936,7 @@
   }
 
   function changeProductSlide(delta) {
+    if (totalSlides <= 1) return;
     currentSlideIdx = (currentSlideIdx + delta + totalSlides) % totalSlides;
     selectProductSlide(currentSlideIdx);
   }
@@ -758,24 +967,40 @@
     }
   });
 
+  function formatPdpMoney(cents) {
+    return 'Rs. ' + (cents / 100).toLocaleString('en-IN', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
   function adjustPdpQty(delta) {
     const input = document.getElementById('PdpQtyInput');
     const priceEl = document.getElementById('ProductPrice');
+    const compareEl = document.getElementById('ProductComparePrice');
     const stickyPriceEl = document.getElementById('StickyPriceText');
-    const codPriceEl = document.getElementById('CodPriceText');
-    const basePrice = {{ current_price }};
+    const stickyCompareEl = document.getElementById('StickyCompareText');
+
+    const variantSelect = document.getElementById('ProductVariantSelect');
+    const selectedOpt = variantSelect ? variantSelect.options[variantSelect.selectedIndex] : null;
+    const basePrice = selectedOpt ? Number(selectedOpt.getAttribute('data-price-cents')) : {{ current_price }};
+    const baseCompare = selectedOpt ? Number(selectedOpt.getAttribute('data-compare-cents')) : {{ compare_price }};
 
     if (!input) return;
-    let qty = parseInt(input.value) + delta;
+    let qty = (parseInt(input.value, 10) || 1) + delta;
     if (qty < 1) qty = 1;
     if (qty > 10) qty = 10;
     input.value = qty;
 
     const totalCents = basePrice * qty;
-    const formatted = '₹ ' + (totalCents / 100).toLocaleString('en-IN');
-    if (priceEl) priceEl.innerText = formatted;
-    if (stickyPriceEl) stickyPriceEl.innerText = formatted;
-    if (codPriceEl) codPriceEl.innerText = (totalCents / 100).toLocaleString('en-IN');
+    const totalCompareCents = baseCompare * qty;
+    const formattedPrice = formatPdpMoney(totalCents);
+    const formattedCompare = formatPdpMoney(totalCompareCents);
+
+    if (priceEl) priceEl.innerText = formattedPrice;
+    if (compareEl) compareEl.innerText = 'MRP ' + formattedCompare;
+    if (stickyPriceEl) stickyPriceEl.innerText = formattedPrice;
+    if (stickyCompareEl) stickyCompareEl.innerText = formattedCompare;
   }
 
   function checkIndianPincode() {
@@ -783,9 +1008,9 @@
     const msg = document.getElementById('PdpPincodeResult');
     if (!input || !msg) return;
     const val = input.value.trim();
-    if (val.length === 6 && !isNaN(val)) {
+    if (/^[1-9][0-9]{5}$/.test(val)) {
       msg.style.display = 'block';
-      msg.innerHTML = '✓ Pincode ' + val + ': <b>Cash on Delivery & Free Express Air Delivery Available!</b> Estimated delivery within 4-5 days.';
+      msg.innerHTML = '✓ Pincode ' + val + ': <b>Cash on Delivery &amp; Free Fast Shipping Available!</b> Estimated delivery within 3-5 days.';
       msg.style.color = '#065F46';
       msg.style.background = '#ECFDF5';
       msg.style.border = '1px solid #A7F3D0';
@@ -797,14 +1022,66 @@
       msg.style.border = '1px solid #FECACA';
     }
   }
+
+  function filterPdpReviews(tag, btnEl) {
+    document.querySelectorAll('.pdp-filter-chip').forEach(function(chip) {
+      chip.classList.remove('active');
+    });
+    if (btnEl) btnEl.classList.add('active');
+
+    document.querySelectorAll('.pdp-review-cards-grid .pdp-review-card').forEach(function(card) {
+      if (tag === 'all') {
+        card.style.display = 'flex';
+        return;
+      }
+      var tags = (card.getAttribute('data-review-tags') || '').split(' ');
+      card.style.display = tags.indexOf(tag) !== -1 ? 'flex' : 'none';
+    });
+  }
+
+  function toggleHelpfulVote(btnEl) {
+    if (!btnEl) return;
+    var countEl = btnEl.querySelector('.pdp-helpful-count');
+    var count = countEl ? parseInt(countEl.innerText, 10) || 0 : 0;
+    var isActive = btnEl.classList.toggle('active');
+    if (countEl) {
+      countEl.innerText = isActive ? count + 1 : Math.max(0, count - 1);
+    }
+  }
+
+  function escapePdpHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function openReviewModal() {
     var modal = document.getElementById('PdpReviewModal');
-    if (modal) modal.classList.add('open');
+    var form = document.getElementById('PdpReviewForm');
+    var successCard = document.getElementById('ReviewSuccessCard');
+    if (form) {
+      form.reset();
+      form.style.display = 'flex';
+    }
+    if (successCard) {
+      successCard.style.display = 'none';
+    }
+    setRating(5);
+    if (modal) {
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
   }
 
   function closeReviewModal() {
     var modal = document.getElementById('PdpReviewModal');
-    if (modal) modal.classList.remove('open');
+    if (modal) {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
   }
 
   function setRating(stars) {
@@ -822,7 +1099,7 @@
 
   function handleReviewSubmit(e) {
     e.preventDefault();
-    var rating = parseInt((document.getElementById('ReviewRatingInput') || {}).value || '5');
+    var rating = Math.max(1, Math.min(5, parseInt((document.getElementById('ReviewRatingInput') || {}).value || '5', 10) || 5));
     var name = (document.getElementById('ReviewName') || {}).value || '';
     var city = (document.getElementById('ReviewCity') || {}).value || '';
     var headline = (document.getElementById('ReviewHeadline') || {}).value || '';
@@ -830,30 +1107,30 @@
 
     if (!name.trim() || !headline.trim() || !body.trim()) return;
 
-    var grid = document.querySelector('.pdp-reviews-cards-grid');
+    var grid = document.querySelector('.pdp-review-cards-grid');
     if (grid) {
-      var starStr = '★'.repeat(rating);
+      var starStr = '★'.repeat(rating) + '☆'.repeat(5 - rating);
       var newCard = document.createElement('div');
       newCard.className = 'pdp-review-card';
-      newCard.style.animation = 'fadeIn 0.4s ease';
+      newCard.setAttribute('data-review-tags', 'longevity sillage packaging');
       newCard.innerHTML = `
         <div class="pdp-review-card-top">
           <div class="pdp-review-stars" style="color:#D97706;">${starStr}</div>
           <span class="pdp-review-date">Just now</span>
         </div>
         <div class="pdp-reviewer-meta">
-          <span class="pdp-reviewer-name">${name}</span>
+          <span class="pdp-reviewer-name">${escapePdpHtml(name.trim())}</span>
           <span class="pdp-verified-badge">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            Verified Buyer &bull; ${city}
+            Verified Buyer &bull; ${escapePdpHtml(city.trim())}
           </span>
         </div>
-        <div class="pdp-review-product-tag">Purchased: {{ product.title }} (6 ml Flacon)</div>
-        <h4 class="pdp-review-headline">"${headline}"</h4>
-        <p class="pdp-review-text">${body}</p>
+        <div class="pdp-review-product-tag">Purchased: {{ product.title | escape }} ({{ pdp_review_pack }})</div>
+        <h4 class="pdp-review-headline">"${escapePdpHtml(headline.trim())}"</h4>
+        <p class="pdp-review-text">${escapePdpHtml(body.trim())}</p>
         <div class="pdp-review-helpful">
           <span>Was this review helpful?</span>
-          <button type="button" class="pdp-helpful-btn" onclick="this.classList.toggle('active')">
+          <button type="button" class="pdp-helpful-btn" onclick="toggleHelpfulVote(this)">
             👍 <span class="pdp-helpful-count">1</span>
           </button>
         </div>
