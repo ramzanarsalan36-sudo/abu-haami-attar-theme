@@ -1,15 +1,24 @@
 {% comment %}
-  Abu Haami Product Card Snippet — Official Luxury Fragrance D2C Standard
+  Abu Haami Product Card Snippet — Editorial Parfumerie Standard
   Accepts:
   - product: {Object} Product Liquid object
 {% endcomment %}
 
-<a href="{{ product.url }}" class="product-card group" title="{{ product.title }}">
-  <!-- 1. Full-Fit Product Image Frame (Clean without overlay label) -->
+{%- assign card_title_lower = product.title | append: ' ' | append: product.handle | downcase -%}
+{%- if card_title_lower contains 'combo' or card_title_lower contains '3x6' or card_title_lower contains '3-6' or card_title_lower contains '3 × 6' or card_title_lower contains '3 x 6' or card_title_lower contains '18ml' or card_title_lower contains '18 ml' -%}
+  {%- assign card_volume_label = '6ml x3' -%}
+{%- elsif card_title_lower contains '12ml' or card_title_lower contains '12 ml' -%}
+  {%- assign card_volume_label = '12 ml' -%}
+{%- else -%}
+  {%- assign card_volume_label = '6 ml' -%}
+{%- endif -%}
+
+<a href="{{ product.url }}" class="product-card group" title="{{ product.title | escape }}">
+  <!-- 1. Square Product Image Frame -->
   <div class="product-card-image-wrap">
     {% if product.featured_media != blank %}
       <img
-        src="{{ product.featured_media | image_url: width: 600 }}"
+        src="{{ product.featured_media | image_url: width: 720 }}"
         alt="{{ product.featured_media.alt | default: product.title | escape }}"
         loading="lazy"
         width="600"
@@ -21,46 +30,42 @@
     {% endif %}
   </div>
 
-  <!-- 2. Product Information -->
+  <!-- 2. Editorial Product Information -->
   <div class="product-card-body">
-    <!-- Star Rating Strip -->
-    <div class="product-card-rating">
-      <span class="stars">★★★★★</span>
-      <span class="rating-num">4.9</span>
-      <span class="rating-count">(614)</span>
-    </div>
-
-    <!-- Category / Volume -->
-    {%- assign card_title_lower = product.title | append: ' ' | append: product.handle | downcase -%}
-    {%- if card_title_lower contains 'combo' or card_title_lower contains '3x6' or card_title_lower contains '3-6' or card_title_lower contains '3 × 6' or card_title_lower contains '3 x 6' or card_title_lower contains '18ml' or card_title_lower contains '18 ml' -%}
-      {%- assign card_volume_label = '6ml x3' -%}
-    {%- elsif card_title_lower contains '12ml' or card_title_lower contains '12 ml' -%}
-      {%- assign card_volume_label = '12 ml' -%}
-    {%- else -%}
-      {%- assign card_volume_label = '6 ml' -%}
-    {%- endif -%}
-    <p class="product-card-category">Pure Artisanal Attar &bull; {{ card_volume_label }}</p>
-
-    <!-- Product Title -->
-    <h3 class="product-card-title">
-      {{ product.title }}
-    </h3>
-
-    <!-- Price Row with Compare Price -->
-    <div class="product-card-price-row">
-      <span class="price-current">{{ product.price | money }}</span>
-      {% if product.compare_at_price > product.price %}
-        <span class="price-compare">
-          {{ product.compare_at_price | money }}
+    <div class="product-card-top">
+      <!-- Rating & Volume Meta Row -->
+      <div class="product-card-meta">
+        <span class="product-card-category">Pure Attar &middot; {{ card_volume_label }}</span>
+        <span class="product-card-rating" aria-label="Rated 4.9 out of 5">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="rating-num">4.9</span>
+          <span class="rating-count">(614)</span>
         </span>
-      {% endif %}
+      </div>
+
+      <!-- Crisp Editorial Serif Title -->
+      <h3 class="product-card-title">
+        {{ product.title }}
+      </h3>
     </div>
 
-    <!-- 1-Click Buy Now Button (Sleek, Proportional, Single-Line) -->
-    <div class="product-card-action">
-      <div class="product-card-btn gold-bg-gradient shine-splash shadow-gold-glow">
-        <span>BUY NOW</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    <div class="product-card-bottom">
+      <!-- Price Row -->
+      <div class="product-card-price-row">
+        <span class="price-current">{{ product.price | money }}</span>
+        {% if product.compare_at_price > product.price %}
+          <span class="price-compare">
+            {{ product.compare_at_price | money }}
+          </span>
+        {% endif %}
+      </div>
+
+      <!-- Clean Architectural CTA Button -->
+      <div class="product-card-action">
+        <span class="product-card-btn">
+          <span>Shop Now</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
       </div>
     </div>
   </div>

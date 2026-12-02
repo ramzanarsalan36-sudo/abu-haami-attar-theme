@@ -1,107 +1,89 @@
 <section class="hero-video-section">
-  <!-- 1. Full-Bleed Edge-to-Edge Video (Clicks to Combo Product Page) -->
-  <a
-    href="{{ section.settings.link | default: section.settings.product.url | default: '/products/abu-haami-special-luxury-attar-combo-3-6-ml' }}"
-    class="hero-video-wrapper"
-    style="display:block; text-decoration:none;"
-    title="Explore Abu Haami Special Luxury Combo"
-  >
-    {% if section.settings.video_url != blank %}
-      <video
-        src="{{ section.settings.video_url }}"
-        {% if section.settings.poster != blank %}
-          poster="{{ section.settings.poster | image_url: width: 1200 }}"
-        {% else %}
+  <!-- 1. Full-Bleed Editorial Hero Video -->
+  <div class="hero-video-stage">
+    <a
+      href="{{ section.settings.link | default: section.settings.product.url | default: '/products/abu-haami-special-luxury-attar-combo-3-6-ml' }}"
+      class="hero-video-wrapper"
+      aria-label="Explore Abu Haami Royal Artisanal Attars"
+    >
+      {% if section.settings.video_url != blank %}
+        <video
+          src="{{ section.settings.video_url }}"
+          {% if section.settings.poster != blank %}
+            poster="{{ section.settings.poster | image_url: width: 1200 }}"
+          {% else %}
+            poster="https://cdn.shopify.com/s/files/1/0852/1826/3299/files/AttarImages_15__jpg.jpg?v=1794904976"
+          {% endif %}
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          class="hero-video"
+        ></video>
+      {% else %}
+        <video
+          src="https://cdn.shopify.com/videos/c/vp/8d944a00be3d4e40ac3cbb02298486a6/8d944a00be3d4e40ac3cbb02298486a6.HD-720p-4.5Mbps-101667455.mp4"
           poster="https://cdn.shopify.com/s/files/1/0852/1826/3299/files/AttarImages_15__jpg.jpg?v=1794904976"
-        {% endif %}
-        autoplay
-        loop
-        muted
-        playsinline
-        preload="metadata"
-        class="hero-video"
-      ></video>
-    {% else %}
-      <video
-        src="https://cdn.shopify.com/videos/c/vp/8d944a00be3d4e40ac3cbb02298486a6/8d944a00be3d4e40ac3cbb02298486a6.HD-720p-4.5Mbps-101667455.mp4"
-        poster="https://cdn.shopify.com/s/files/1/0852/1826/3299/files/AttarImages_15__jpg.jpg?v=1794904976"
-        autoplay
-        loop
-        muted
-        playsinline
-        preload="metadata"
-        class="hero-video"
-      ></video>
-    {% endif %}
-  </a>
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          class="hero-video"
+        ></video>
+      {% endif %}
 
-  <!-- 2. Refined 24K Gold Marquee Ticker Strip (Directly touching video with zero gap) -->
+      <div class="hero-scrim" aria-hidden="true"></div>
+    </a>
+
+    {% if section.settings.show_overlay %}
+      <div class="hero-editorial-overlay">
+        <div class="theme-container">
+          <div class="hero-editorial-content">
+            <span class="hero-editorial-kicker">{{ section.settings.overlay_kicker | default: 'Pure Non-Alcoholic Parfumerie' }}</span>
+            <h1 class="hero-editorial-title">{{ section.settings.overlay_heading | default: 'Artisanal Royal Attars' }}</h1>
+            <a
+              href="{{ section.settings.link | default: '#collection' }}"
+              class="hero-editorial-cta"
+            >
+              <span>{{ section.settings.cta_label | default: 'Explore Collection' }}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- 2. Calm Architectural Espresso Ticker Ribbon -->
   {% if section.settings.show_ticker %}
-    <style>
-      .hero-attached-ticker {
-        background: linear-gradient(to right, #F3CD68, #FFF0B8, #E5B542) !important;
-        color: #221307 !important;
-        padding: 0.45rem 0 !important;
-        overflow: hidden !important;
-        white-space: nowrap !important;
-        display: flex !important;
-        align-items: center !important;
-        border-top: none !important;
-        border-bottom: 1px solid rgba(207, 160, 50, 0.7) !important;
-      }
-      .hero-attached-ticker .animate-marquee-scroll {
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        width: max-content !important;
-        animation: marqueeScroll 28s linear infinite !important;
-        will-change: transform;
-      }
-      .hero-attached-ticker .announcement-item {
-        display: inline-flex !important;
-        align-items: center !important;
-        flex-shrink: 0 !important;
-        white-space: nowrap !important;
-        gap: 0.5rem !important;
-        padding: 0 1.5rem !important;
-        font-size: 11px !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.06em !important;
-        text-transform: uppercase !important;
-        line-height: 1.2 !important;
-      }
-      .hero-attached-ticker .announcement-item span {
-        white-space: nowrap !important;
-        display: inline-block !important;
-      }
-    </style>
-    <div class="announcement-bar hero-attached-ticker" role="region" aria-label="Key Benefits">
-      <div class="animate-marquee-scroll">
+    <div class="hero-espresso-ribbon" role="region" aria-label="Key Benefits">
+      <div class="animate-marquee-scroll hero-espresso-track">
         <!-- Loop 1 -->
         {% for block in section.blocks %}
-          <div class="announcement-item" {{ block.shopify_attributes }}>
-            <span style="color:#8F6614; font-size:12px; line-height:1;">✦</span>
+          <div class="hero-ribbon-item" {{ block.shopify_attributes }}>
+            <span class="hero-ribbon-dot" aria-hidden="true"></span>
             <span>{{ block.settings.text }}</span>
           </div>
         {% else %}
-          <div class="announcement-item"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>Free Insured Courier Across India on Orders ₹999+</span></div>
-          <div class="announcement-item"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>100% Pure Non-Alcoholic Artisanal Attar</span></div>
-          <div class="announcement-item"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>Long-Lasting 16+ Hours Royal Longevity</span></div>
-          <div class="announcement-item"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>Cash on Delivery Available</span></div>
-          <div class="announcement-item"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>Handcrafted by Master Perfumers</span></div>
+          <div class="hero-ribbon-item"><span class="hero-ribbon-dot" aria-hidden="true"></span><span>Free Insured Shipping on Orders ₹999+</span></div>
+          <div class="hero-ribbon-item"><span class="hero-ribbon-dot" aria-hidden="true"></span><span>100% Pure Non-Alcoholic Attar Oil</span></div>
+          <div class="hero-ribbon-item"><span class="hero-ribbon-dot" aria-hidden="true"></span><span>12–18+ Hours Longevity</span></div>
+          <div class="hero-ribbon-item"><span class="hero-ribbon-dot" aria-hidden="true"></span><span>Cash on Delivery Available</span></div>
         {% endfor %}
 
-        <!-- Loop 2 (for seamless infinite loop) -->
+        <!-- Loop 2 -->
         {% for block in section.blocks %}
-          <div class="announcement-item" aria-hidden="true">
-            <span style="color:#8F6614; font-size:12px; line-height:1;">✦</span>
+          <div class="hero-ribbon-item" aria-hidden="true">
+            <span class="hero-ribbon-dot"></span>
             <span>{{ block.settings.text }}</span>
           </div>
         {% else %}
-          <div class="announcement-item" aria-hidden="true"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>Free Insured Courier Across India on Orders ₹999+</span></div>
-          <div class="announcement-item" aria-hidden="true"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>100% Pure Non-Alcoholic Artisanal Attar</span></div>
-          <div class="announcement-item" aria-hidden="true"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>Long-Lasting 16+ Hours Royal Longevity</span></div>
-          <div class="announcement-item" aria-hidden="true"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>Cash on Delivery Available</span></div>
-          <div class="announcement-item" aria-hidden="true"><span style="color:#8F6614; font-size:12px; line-height:1;">✦</span><span>Handcrafted by Master Perfumers</span></div>
+          <div class="hero-ribbon-item" aria-hidden="true"><span class="hero-ribbon-dot"></span><span>Free Insured Shipping on Orders ₹999+</span></div>
+          <div class="hero-ribbon-item" aria-hidden="true"><span class="hero-ribbon-dot"></span><span>100% Pure Non-Alcoholic Attar Oil</span></div>
+          <div class="hero-ribbon-item" aria-hidden="true"><span class="hero-ribbon-dot"></span><span>12–18+ Hours Longevity</span></div>
+          <div class="hero-ribbon-item" aria-hidden="true"><span class="hero-ribbon-dot"></span><span>Cash on Delivery Available</span></div>
         {% endfor %}
       </div>
     </div>
@@ -138,6 +120,30 @@
     },
     {
       "type": "checkbox",
+      "id": "show_overlay",
+      "label": "Show Editorial Title & CTA Overlay",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "overlay_kicker",
+      "label": "Overlay Overline",
+      "default": "Pure Non-Alcoholic Parfumerie"
+    },
+    {
+      "type": "text",
+      "id": "overlay_heading",
+      "label": "Overlay Heading",
+      "default": "Artisanal Royal Attars"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button Label",
+      "default": "Explore Collection"
+    },
+    {
+      "type": "checkbox",
       "id": "show_ticker",
       "label": "Show Attached Bottom Ticker Strip",
       "default": true
@@ -152,46 +158,14 @@
           "type": "text",
           "id": "text",
           "label": "Benefit Message",
-          "default": "Free Insured Courier Across India on Orders ₹999+"
+          "default": "Free Insured Shipping Across India on Orders ₹999+"
         }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Hero Video Banner",
-      "blocks": [
-        {
-          "type": "ticker_item",
-          "settings": {
-            "text": "Free Insured Courier Across India on Orders ₹999+"
-          }
-        },
-        {
-          "type": "ticker_item",
-          "settings": {
-            "text": "100% Pure Non-Alcoholic Artisanal Attar"
-          }
-        },
-        {
-          "type": "ticker_item",
-          "settings": {
-            "text": "Long-Lasting 16+ Hours Royal Longevity"
-          }
-        },
-        {
-          "type": "ticker_item",
-          "settings": {
-            "text": "Cash on Delivery Available"
-          }
-        },
-        {
-          "type": "ticker_item",
-          "settings": {
-            "text": "Handcrafted by Master Perfumers"
-          }
-        }
-      ]
+      "name": "Hero Video Banner"
     }
   ]
 }

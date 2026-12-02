@@ -415,11 +415,11 @@
           data-action="buy-now"
           data-variant-id="{{ current_variant.id }}"
           id="BuyNowBtn"
-          class="pdp-sarkar-buy-btn shine-splash"
+          class="pdp-sarkar-buy-btn"
           {% unless current_variant.available %}disabled{% endunless %}
         >
           <span>{% if current_variant.available %}BUY NOW &bull; COD / UPI AVAILABLE{% else %}CURRENTLY SOLD OUT{% endif %}</span>
-          <span>&rarr;</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
       {% endform %}
 
