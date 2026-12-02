@@ -189,14 +189,28 @@ h1, h2, h3, h4, .font-serif {
   justify-content: space-between;
 }
 
-.site-logo img {
-  height: 42px;
-  width: auto;
-  object-fit: contain;
-  transition: transform 0.3s ease;
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }
-.site-logo:hover img {
-  transform: scale(1.05);
+.site-logo img,
+.site-logo svg {
+  height: 32px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+@media (min-width: 640px) {
+  .site-logo img,
+  .site-logo svg {
+    height: 36px;
+  }
+}
+.site-logo:hover img,
+.site-logo:hover svg {
+  transform: scale(1.02);
 }
 
 .header-nav {

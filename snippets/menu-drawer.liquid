@@ -1,8 +1,8 @@
 <div id="MenuDrawer" class="side-drawer" aria-hidden="true">
   <!-- Drawer Header -->
   <div class="drawer-header">
-    <a href="{{ routes.root_url }}" class="site-logo">
-      <img src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name }}" width="120" height="40">
+    <a href="{{ routes.root_url }}" class="site-logo" aria-label="{{ shop.name }}">
+      {% render 'brand-logo', variant: 'light-bg', height: 32 %}
     </a>
 
     <button type="button" data-action="close-menu" class="icon-button" aria-label="Close menu">

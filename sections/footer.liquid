@@ -44,7 +44,7 @@
       <!-- Column 1: House Identity -->
       <div class="luxury-footer-brand">
         <a href="{{ routes.root_url }}" class="luxury-footer-logo-link" aria-label="{{ shop.name }}">
-          <img src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name }}" width="136" height="44" style="object-fit:contain;">
+          {% render 'brand-logo', variant: 'dark-bg', height: 38 %}
         </a>
         <p class="luxury-footer-bio">
           Small-batch, alcohol-free concentrated attar oils handcrafted in India for enduring warmth on skin and fabric.
