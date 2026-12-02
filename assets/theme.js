@@ -283,6 +283,7 @@ async function fetchCartAndRender() {
     const shippingBarEl = document.getElementById('CartShippingBar');
     const shippingTextEl = document.getElementById('CartShippingText');
     const shippingFillEl = document.getElementById('CartShippingFill');
+    const upsellSectionEl = document.getElementById('CartUpsellSection');
 
     if (!itemsContainer) return;
 
@@ -291,6 +292,7 @@ async function fetchCartAndRender() {
       if (emptyStateEl) emptyStateEl.style.display = 'block';
       if (footerEl) footerEl.style.display = 'none';
       if (shippingBarEl) shippingBarEl.style.display = 'none';
+      if (upsellSectionEl) upsellSectionEl.style.display = 'none';
       return;
     }
 
@@ -325,36 +327,89 @@ async function fetchCartAndRender() {
           ? `<p style="margin:1px 0 0; font-size:0.7rem; color:#735A42;">${escapeHtml(item.variant_title)}</p>`
           : '';
       const imgHtml = itemImg
-        ? `<img src="${escapeHtml(itemImg)}" alt="${safeTitle}" style="width:100%; height:100%; object-fit:contain;" />`
-        : `<div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#8A5F1A; font-size:18px;">✦</div>`;
+        ? `<img src="${escapeHtml(itemImg)}" alt="${safeTitle}" style="width:100%; height:100%; object-fit:cover;" />`
+        : `<div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#8A5F1A; font-size:18px;">&#10022;</div>`;
 
       return `
-      <div class="cart-item-row" style="display:flex; gap:0.75rem; padding:0.75rem 0; border-bottom:1px solid #E8DDCA; align-items:center;">
-        <div style="width:56px; height:56px; border-radius:0.75rem; overflow:hidden; background:#FFF; border:1px solid #E8DDCA; flex-shrink:0;">
+      <div class="cart-item-row" style="display:flex; gap:0.85rem; padding:0.85rem 0; border-bottom:1px solid #EFE6D5; align-items:center;">
+        <div style="width:62px; height:62px; border-radius:4px; overflow:hidden; background:#FAF6EE; border:1px solid #E5D9C3; flex-shrink:0;">
           ${imgHtml}
         </div>
         <div style="flex:1; min-width:0;">
-          <h4 style="margin:0; font-size:0.8125rem; font-weight:700; color:#2C1D0E; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-            ${safeTitle}
-          </h4>
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
+            <h4 style="margin:0; font-family:'Playfair Display',Georgia,serif; font-size:0.9rem; font-weight:600; color:#1E140B; line-height:1.25;">
+              ${safeTitle}
+            </h4>
+            <span style="font-size:0.85rem; font-weight:800; color:#1E140B; white-space:nowrap; font-variant-numeric:tabular-nums;">
+              ${formatMoney(item.final_line_price)}
+            </span>
+          </div>
           ${safeVariant}
-          <p style="margin:2px 0 0; font-size:0.75rem; color:#7A5B1C; font-weight:700;">
-            ${formatMoney(item.final_price)} &times; ${item.quantity}
+          <p style="margin:2px 0 0; font-size:0.72rem; color:#8A5F1A; font-weight:600; font-variant-numeric:tabular-nums;">
+            ${formatMoney(item.final_price)} each
           </p>
-          <div style="display:flex; align-items:center; gap:0.5rem; margin-top:0.375rem;">
-            <button type="button" onclick="updateCartQuantity(${index + 1}, ${item.quantity - 1})" aria-label="Decrease quantity" style="border:1px solid #DFCBA0; background:#FFF; border-radius:4px; width:22px; height:22px; cursor:pointer; font-size:12px;">-</button>
-            <span style="font-size:12px; font-weight:700;">${item.quantity}</span>
-            <button type="button" onclick="updateCartQuantity(${index + 1}, ${item.quantity + 1})" aria-label="Increase quantity" style="border:1px solid #DFCBA0; background:#FFF; border-radius:4px; width:22px; height:22px; cursor:pointer; font-size:12px;">+</button>
-            <button type="button" onclick="updateCartQuantity(${index + 1}, 0)" style="margin-left:auto; background:none; border:none; color:#991B1B; font-size:11px; cursor:pointer; text-decoration:underline;">Remove</button>
+          <div style="display:flex; align-items:center; gap:0.5rem; margin-top:0.45rem;">
+            <div style="display:inline-flex; align-items:center; border:1px solid #DFCBA0; border-radius:3px; background:#FFF;">
+              <button type="button" onclick="updateCartQuantity(${index + 1}, ${item.quantity - 1})" aria-label="Decrease quantity" style="border:none; background:none; width:24px; height:24px; cursor:pointer; font-size:13px; font-weight:700; color:#1E140B;">-</button>
+              <span style="font-size:12px; font-weight:700; min-width:18px; text-align:center;">${item.quantity}</span>
+              <button type="button" onclick="updateCartQuantity(${index + 1}, ${item.quantity + 1})" aria-label="Increase quantity" style="border:none; background:none; width:24px; height:24px; cursor:pointer; font-size:13px; font-weight:700; color:#1E140B;">+</button>
+            </div>
+            <button type="button" onclick="updateCartQuantity(${index + 1}, 0)" style="margin-left:auto; background:none; border:none; color:#8B261D; font-size:11px; font-weight:600; cursor:pointer; text-decoration:underline;">Remove</button>
           </div>
         </div>
       </div>
     `;
     }).join('');
+
+    // Filter upsell cards so products already in cart stay hidden (show up to 3)
+    if (upsellSectionEl) {
+      const inCartProductIds = new Set(cart.items.map(i => String(i.product_id)));
+      let shownUpsells = 0;
+      upsellSectionEl.querySelectorAll('.cart-upsell-card').forEach(card => {
+        const pid = card.getAttribute('data-product-id');
+        if (!inCartProductIds.has(pid) && shownUpsells < 3) {
+          card.style.display = 'flex';
+          shownUpsells++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      upsellSectionEl.style.display = shownUpsells > 0 ? 'block' : 'none';
+    }
   } catch (err) {
     console.error('Cart render error:', err);
   }
 }
+
+// 1-Click Add Upsell Product directly inside Cart Drawer
+window.addUpsellToCart = async function(variantId, btnEl) {
+  if (!variantId) return;
+  const origText = btnEl ? btnEl.innerText : '+ Add';
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.innerText = 'Adding...';
+  }
+  try {
+    const res = await fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ id: Number(variantId), quantity: 1 })
+    });
+    if (res.ok) {
+      await fetchCartAndRender();
+    } else {
+      const err = await res.json().catch(() => ({}));
+      alert(err.description || 'Could not add product.');
+    }
+  } catch (err) {
+    console.error('Upsell add error:', err);
+  } finally {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerText = origText;
+    }
+  }
+};
 
 // Update quantity helper
 window.updateCartQuantity = async function(line, quantity) {

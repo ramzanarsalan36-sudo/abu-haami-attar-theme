@@ -31,7 +31,7 @@
     </div>
   </div>
 
-  <!-- 2. Live Free Shipping & Offer Milestone Bar -->
+  <!-- 2. Live Free Shipping Milestone Bar -->
   <div id="CartShippingBar" class="cart-shipping-bar" style="display:none;">
     <p id="CartShippingText" class="cart-shipping-text">Add items worth ₹999 for Free Insured Shipping</p>
     <div class="cart-shipping-track">
@@ -42,7 +42,7 @@
   <!-- Drawer Body -->
   <div class="drawer-body">
     <!-- Empty State -->
-    <div id="CartDrawerEmpty" style="display:none; text-align:center; padding:3.5rem 1rem;">
+    <div id="CartDrawerEmpty" style="display:none; text-align:center; padding:3rem 1rem;">
       <div style="width:44px; height:44px; margin:0 auto 1rem; color:#8A5F1A; display:flex; align-items:center; justify-content:center; border:1px solid #DFCBA0; border-radius:4px;">
         <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
       </div>
@@ -55,12 +55,49 @@
 
     <!-- Active Cart Items List -->
     <div id="CartDrawerItems"></div>
+
+    <!-- Smart 1-Click Pair & Complete Collection Upsells (Auto-filters items already in bag) -->
+    {% if collections.all.products.size > 0 %}
+      <div id="CartUpsellSection" class="cart-upsell-section" style="display:none;">
+        <div class="cart-upsell-header">
+          <span class="cart-upsell-title">Pair With Another Attar</span>
+          <span class="cart-upsell-sub">1-Click Add</span>
+        </div>
+        <div class="cart-upsell-list">
+          {% for up_prod in collections.all.products limit: 8 %}
+            {% if up_prod.available %}
+              {%- assign up_var = up_prod.selected_or_first_available_variant -%}
+              <div class="cart-upsell-card" data-product-id="{{ up_prod.id }}">
+                <a href="{{ up_prod.url }}" class="cart-upsell-img-wrap">
+                  {% if up_prod.featured_media != blank %}
+                    <img src="{{ up_prod.featured_media | image_url: width: 140 }}" alt="{{ up_prod.title | escape }}" width="52" height="52" loading="lazy">
+                  {% else %}
+                    {{ 'product-1' | placeholder_svg_tag: 'w-full h-full object-cover' }}
+                  {% endif %}
+                </a>
+                <div class="cart-upsell-info">
+                  <a href="{{ up_prod.url }}" class="cart-upsell-name">{{ up_prod.title | split: '–' | first | split: '-' | first | strip }}</a>
+                  <span class="cart-upsell-price">{{ up_var.price | money }}</span>
+                </div>
+                <button
+                  type="button"
+                  class="cart-upsell-add"
+                  onclick="addUpsellToCart({{ up_var.id }}, this)"
+                >
+                  + Add
+                </button>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
   </div>
 
-  <!-- Drawer Footer (Subtotal, Trust & Royal Gold Checkout CTA) -->
-  <div id="CartDrawerFooter" style="padding:1.15rem 1.25rem; border-top:1px solid #E5D9C3; background:#FFFDF9;">
-    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.45rem;">
-      <span style="font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:#6B5B4B;">Estimated Subtotal</span>
+  <!-- Drawer Footer (Pinned at bottom, always visible) -->
+  <div id="CartDrawerFooter" class="cart-drawer-footer">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.35rem;">
+      <span style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#6B5B4B;">Estimated Subtotal</span>
       <span id="CartDrawerSubtotal" style="font-size:1.25rem; font-weight:800; color:#1E140B; font-variant-numeric:tabular-nums;">₹0</span>
     </div>
     <p style="margin:0 0 0.85rem; font-size:11px; color:#6B5B4B;">

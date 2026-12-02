@@ -814,9 +814,9 @@ h1, h2, h3, h4, .font-serif {
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: rgba(23, 17, 11, 0.65);
   backdrop-filter: blur(4px);
-  z-index: 50;
+  z-index: 900;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -826,7 +826,7 @@ h1, h2, h3, h4, .font-serif {
   visibility: visible;
 }
 
-/* Menu & Cart Drawer */
+/* Menu & Cart Drawer (Always renders cleanly above PDP Sticky Bar) */
 .side-drawer {
   position: fixed;
   top: 0;
@@ -836,34 +836,140 @@ h1, h2, h3, h4, .font-serif {
   max-width: 420px;
   background-color: var(--bg-drawer);
   border-left: 1px solid var(--border-gold);
-  z-index: 55;
+  z-index: 950;
   transform: translateX(100%);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
-  box-shadow: 0 0 50px rgba(44, 29, 14, 0.25);
-  overflow-y: auto;
+  box-shadow: 0 0 50px rgba(44, 29, 14, 0.28);
+  overflow: hidden;
 }
 .side-drawer.active {
   transform: translateX(0);
 }
 
 .drawer-header {
-  padding: 1rem 1.25rem;
+  padding: 0.95rem 1.25rem;
   border-bottom: 1px solid var(--border-light);
   background-color: #FFFDF9;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  flex-shrink: 0;
 }
 
 .drawer-body {
-  padding: 1.25rem;
+  padding: 0.9rem 1.25rem 1.25rem;
   flex: 1;
   overflow-y: auto;
+}
+
+.cart-drawer-footer {
+  padding: 1rem 1.25rem;
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  border-top: 1px solid #E5D9C3;
+  background: #FFFDF9;
+  flex-shrink: 0;
+}
+
+/* Smart Cart Upsells Section */
+.cart-upsell-section {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed #DFCBA0;
+}
+.cart-upsell-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+.cart-upsell-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #8A5F1A;
+}
+.cart-upsell-sub {
+  font-size: 10px;
+  font-weight: 600;
+  color: #6B5B4B;
+}
+.cart-upsell-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.cart-upsell-card {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 0.6rem;
+  background: #FFFDF9;
+  border: 1px solid #E5D9C3;
+  border-radius: 4px;
+}
+.cart-upsell-img-wrap {
+  width: 46px;
+  height: 46px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #FAF6EE;
+  border: 1px solid #EFE6D5;
+  flex-shrink: 0;
+  display: block;
+}
+.cart-upsell-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cart-upsell-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.cart-upsell-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1E140B;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cart-upsell-price {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #8A5F1A;
+  font-variant-numeric: tabular-nums;
+}
+.cart-upsell-add {
+  padding: 0.4rem 0.75rem;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #F3CD68 0%, #FFE9A3 48%, #DDA837 100%);
+  border: 1px solid #C99726;
+  color: #1E140B;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+.cart-upsell-add:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.cart-upsell-add:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 /* Product Page Layout */
@@ -2219,8 +2325,8 @@ h1, h2, h3, h4, .font-serif {
   width: 100%;
   max-width: 100vw;
   box-sizing: border-box;
-  z-index: 60;
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+  z-index: 45;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.14);
   animation: slideUpSticky 0.25s ease-out;
 }
 @keyframes slideUpSticky {
@@ -2241,25 +2347,26 @@ h1, h2, h3, h4, .font-serif {
 .pdp-sarkar-sticky-body {
   background: #FFFDF9;
   border-top: 1px solid #DFCBA0;
-  padding: 0.6rem 1rem;
-  padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+  padding: 0.55rem 0.75rem;
+  padding-bottom: max(0.55rem, env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.65rem;
   width: 100%;
   box-sizing: border-box;
 }
 .pdp-sarkar-sticky-meta {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.1rem;
   min-width: 0;
+  flex: 1;
 }
 .pdp-ssticky-name {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
-  color: #2C1D0E;
+  color: #1E140B;
   text-transform: uppercase;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -2269,18 +2376,28 @@ h1, h2, h3, h4, .font-serif {
 .pdp-ssticky-prices {
   display: flex;
   align-items: baseline;
-  gap: 0.45rem;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 0.35rem;
+  font-variant-numeric: tabular-nums;
 }
 .pdp-ssticky-cur {
-  font-size: 15px;
-  font-weight: 900;
-  color: #2C1D0E;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #1E140B;
+  white-space: nowrap;
 }
 .pdp-ssticky-mrp {
-  font-size: 11.5px;
-  color: #9CA3AF;
+  font-size: 10px;
+  color: #8C7A65;
   text-decoration: line-through;
   font-weight: 500;
+  white-space: nowrap;
+}
+@media (max-width: 419px) {
+  .pdp-ssticky-mrp {
+    display: none;
+  }
 }
 .pdp-sarkar-sticky-btn {
   height: 42px;
