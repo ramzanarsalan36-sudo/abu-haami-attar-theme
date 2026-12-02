@@ -61,6 +61,10 @@ function initDrawersAndModals() {
     if (reviewModal) {
       reviewModal.classList.remove('open');
     }
+    const homeReviewModal = document.getElementById('HomeReviewModal');
+    if (homeReviewModal) {
+      homeReviewModal.classList.remove('open');
+    }
     document.body.style.overflow = '';
   }
 

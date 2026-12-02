@@ -62,11 +62,19 @@
         "subtitle": "Discover Timeless Fragrances",
         "products_to_show": 8
       }
+    },
+    "luxury_reviews": {
+      "type": "luxury-reviews",
+      "settings": {
+        "heading": "Worn & Remembered",
+        "show_write_btn": true
+      }
     }
   },
   "order": [
     "hero_video",
     "circle_categories",
-    "featured_collection"
+    "featured_collection",
+    "luxury_reviews"
   ]
 }

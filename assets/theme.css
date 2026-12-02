@@ -2076,30 +2076,397 @@ h1, h2, h3, h4, .font-serif {
   border-color: var(--gold-accent);
 }
 
-/* Footer */
-.site-footer {
-  background-color: var(--bg-drawer);
-  color: var(--text-muted);
-  padding: 3rem 0;
-  border-top: 1px solid var(--border-gold);
+/* ========================================================================== */
+/* EDITORIAL CLIENT REVIEWS SECTION (Homepage Showcase)                       */
+/* ========================================================================== */
+.luxury-reviews-section {
+  padding: 3.5rem 0 4.25rem;
+  border-top: 1px solid #E5D9C3;
+  background-color: #F8F4EC;
 }
-
-.footer-trust-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+.luxury-reviews-header {
+  display: flex;
+  flex-direction: column;
   gap: 1rem;
-  padding: 1.25rem 1rem;
-  border-radius: 10px;
-  background: #FCF9F2;
-  border: 1px solid rgba(184, 131, 37, 0.28);
-  margin-bottom: 2.75rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #E5D9C3;
+}
+@media (min-width: 768px) {
+  .luxury-reviews-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+.luxury-reviews-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8A5F1A;
+  margin-bottom: 0.35rem;
+}
+.luxury-reviews-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: #1E140B;
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 @media (min-width: 1024px) {
-  .footer-trust-grid {
-    grid-template-columns: repeat(4, 1fr);
-    padding: 1.5rem 2rem;
-    gap: 1.75rem;
+  .luxury-reviews-heading {
+    font-size: 2.25rem;
   }
+}
+.luxury-reviews-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+.luxury-reviews-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.luxury-stars-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #B88325;
+}
+.luxury-score-val {
+  font-size: 14px;
+  font-weight: 800;
+  color: #1E140B;
+}
+.luxury-score-count {
+  font-size: 12.5px;
+  color: #6B5B4B;
+}
+.luxury-write-btn {
+  background: transparent;
+  color: #1E140B;
+  border: 1px solid #1E140B;
+  border-radius: 2px;
+  padding: 0.5rem 1.1rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.luxury-write-btn:hover {
+  background: #1E140B;
+  color: #FAF6EE;
+}
+.luxury-reviews-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 768px) {
+  .luxury-reviews-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+.luxury-review-card {
+  background: #FFFDF9;
+  border: 1px solid #E5D9C3;
+  border-radius: 2px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.luxury-review-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.luxury-review-date {
+  font-size: 11px;
+  color: #8C7A65;
+  font-variant-numeric: tabular-nums;
+}
+.luxury-review-quote {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1E140B;
+  line-height: 1.4;
+  margin: 0 0 0.75rem;
+}
+.luxury-review-body {
+  font-size: 13px;
+  color: #4D3F31;
+  line-height: 1.65;
+  margin: 0 0 1.25rem;
+  flex: 1;
+}
+.luxury-review-footer {
+  padding-top: 0.9rem;
+  border-top: 1px solid #EFE6D5;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.luxury-reviewer {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+.luxury-reviewer-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1E140B;
+}
+.luxury-reviewer-city {
+  font-size: 11.5px;
+  color: #7D6C59;
+}
+.luxury-review-product {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8A5F1A;
+  letter-spacing: 0.02em;
+}
+.luxury-submit-review-btn {
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  border-radius: 2px;
+  border: 1px solid #1E140B;
+  background: #1E140B;
+  color: #FAF6EE;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.luxury-submit-review-btn:hover {
+  background: #3A2716;
+}
+
+/* ========================================================================== */
+/* HIGH-CRAFT EDITORIAL LUXURY FOOTER                                         */
+/* ========================================================================== */
+.luxury-footer {
+  background-color: #17110B;
+  color: #D4C8B8;
+  border-top: 1px solid #302418;
+  padding: 0;
+}
+.luxury-footer-trust-wrap {
+  border-bottom: 1px solid rgba(217, 185, 120, 0.14);
+}
+.luxury-footer-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 1024px) {
+  .luxury-footer-trust-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.luxury-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.5rem 1rem;
+  border-bottom: 1px solid rgba(217, 185, 120, 0.08);
+  color: #C8A45D;
+}
+@media (min-width: 1024px) {
+  .luxury-trust-item {
+    border-bottom: none;
+    border-right: 1px solid rgba(217, 185, 120, 0.12);
+    padding: 1.75rem 1.5rem;
+  }
+  .luxury-trust-item:first-child {
+    padding-left: 0;
+  }
+  .luxury-trust-item:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+.luxury-trust-item svg {
+  flex-shrink: 0;
+  color: #C8A45D;
+}
+.luxury-trust-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #F5EFE6;
+  letter-spacing: 0.01em;
+}
+.luxury-trust-sub {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: #9A8C7B;
+}
+
+.luxury-footer-main {
+  padding-top: 3.5rem;
+  padding-bottom: 2.25rem;
+}
+.luxury-footer-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  margin-bottom: 3.25rem;
+}
+@media (min-width: 640px) {
+  .luxury-footer-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .luxury-footer-cols {
+    grid-template-columns: 1.3fr 1fr 1fr 1.35fr;
+    gap: 3rem;
+  }
+}
+.luxury-footer-logo-link {
+  display: inline-block;
+  margin-bottom: 1.15rem;
+}
+.luxury-footer-bio {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #B6A999;
+  margin: 0 0 1rem;
+  max-width: 300px;
+}
+.luxury-footer-origin {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #C8A45D;
+  margin: 0;
+}
+.luxury-footer-heading {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #C8A45D;
+  margin: 0 0 1.25rem;
+}
+.luxury-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.luxury-footer-links a {
+  font-size: 13px;
+  color: #D4C8B8;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.luxury-footer-links a:hover {
+  color: #FFFFFF;
+}
+.luxury-footer-newsletter-copy {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #B6A999;
+  margin: 0 0 1rem;
+}
+.luxury-newsletter-row {
+  display: flex;
+  border: 1px solid rgba(217, 185, 120, 0.35);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+}
+.luxury-newsletter-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  padding: 0.75rem 0.9rem;
+  font-size: 13px;
+  color: #F5EFE6;
+  outline: none;
+}
+.luxury-newsletter-input::placeholder {
+  color: #8B7E6E;
+}
+.luxury-newsletter-btn {
+  background: #C8A45D;
+  color: #17110B;
+  border: none;
+  padding: 0 1.25rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.luxury-newsletter-btn:hover {
+  background: #D9B771;
+}
+.luxury-newsletter-status {
+  font-size: 12px;
+  margin: 0.6rem 0 0;
+}
+.luxury-newsletter-status.is-success {
+  color: #86EFAC;
+}
+.luxury-newsletter-status.is-error {
+  color: #FCA5A5;
+}
+.luxury-footer-payments {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.luxury-payments-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9A8C7B;
+}
+.luxury-payments-list {
+  font-size: 12px;
+  color: #D4C8B8;
+  letter-spacing: 0.02em;
+}
+.luxury-footer-bottom {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(217, 185, 120, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  font-size: 12px;
+  color: #8E8070;
+}
+.luxury-footer-bottom p {
+  margin: 0;
 }
 
 /* ========================================================================== */

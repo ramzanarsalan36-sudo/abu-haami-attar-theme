@@ -569,6 +569,17 @@
 
   <!-- 3. Customer Reviews Section -->
   <section class="pdp-reviews-section" id="CustomerReviewsSection" aria-label="Customer Reviews">
+    {%- assign has_pdp_app_reviews = false -%}
+    {% for block in section.blocks %}
+      {% if block.type == '@app' %}
+        {%- assign has_pdp_app_reviews = true -%}
+        <div {{ block.shopify_attributes }}>
+          {% render block %}
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    {% unless has_pdp_app_reviews %}
     <div class="pdp-reviews-header">
       <span class="pdp-reviews-badge">VERIFIED ARTISANAL EXPERIENCES</span>
       <h2 class="pdp-reviews-title">Customer Reviews &amp; Testimonials</h2>
@@ -662,7 +673,7 @@
         <div class="pdp-review-helpful">
           <span>Was this review helpful?</span>
           <button type="button" class="pdp-helpful-btn" onclick="toggleHelpfulVote(this)">
-            👍 <span class="pdp-helpful-count">34</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px; margin-right:3px;" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg><span class="pdp-helpful-count">34</span>
           </button>
         </div>
       </div>
@@ -686,7 +697,7 @@
         <div class="pdp-review-helpful">
           <span>Was this review helpful?</span>
           <button type="button" class="pdp-helpful-btn" onclick="toggleHelpfulVote(this)">
-            👍 <span class="pdp-helpful-count">28</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px; margin-right:3px;" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg><span class="pdp-helpful-count">28</span>
           </button>
         </div>
       </div>
@@ -710,7 +721,7 @@
         <div class="pdp-review-helpful">
           <span>Was this review helpful?</span>
           <button type="button" class="pdp-helpful-btn" onclick="toggleHelpfulVote(this)">
-            👍 <span class="pdp-helpful-count">23</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px; margin-right:3px;" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg><span class="pdp-helpful-count">23</span>
           </button>
         </div>
       </div>
@@ -734,7 +745,7 @@
         <div class="pdp-review-helpful">
           <span>Was this review helpful?</span>
           <button type="button" class="pdp-helpful-btn" onclick="toggleHelpfulVote(this)">
-            👍 <span class="pdp-helpful-count">19</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px; margin-right:3px;" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg><span class="pdp-helpful-count">19</span>
           </button>
         </div>
       </div>
@@ -758,7 +769,7 @@
         <div class="pdp-review-helpful">
           <span>Was this review helpful?</span>
           <button type="button" class="pdp-helpful-btn" onclick="toggleHelpfulVote(this)">
-            👍 <span class="pdp-helpful-count">16</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px; margin-right:3px;" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg><span class="pdp-helpful-count">16</span>
           </button>
         </div>
       </div>
@@ -782,11 +793,12 @@
         <div class="pdp-review-helpful">
           <span>Was this review helpful?</span>
           <button type="button" class="pdp-helpful-btn" onclick="toggleHelpfulVote(this)">
-            👍 <span class="pdp-helpful-count">14</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px; margin-right:3px;" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg><span class="pdp-helpful-count">14</span>
           </button>
         </div>
       </div>
     </div>
+    {% endunless %}
   </section>
 
   <!-- Interactive Write a Review Modal -->
@@ -1131,7 +1143,7 @@
         <div class="pdp-review-helpful">
           <span>Was this review helpful?</span>
           <button type="button" class="pdp-helpful-btn" onclick="toggleHelpfulVote(this)">
-            👍 <span class="pdp-helpful-count">1</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px; margin-right:3px;" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg><span class="pdp-helpful-count">1</span>
           </button>
         </div>
       `;
@@ -1148,6 +1160,11 @@
 {% schema %}
 {
   "name": "Main Product",
-  "settings": []
+  "settings": [],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
 }
 {% endschema %}

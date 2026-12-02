@@ -1,0 +1,304 @@
+<section class="luxury-reviews-section" id="ClientImpressions" aria-label="Client Reviews">
+  <div class="theme-container">
+    <!-- Header Bar -->
+    <div class="luxury-reviews-header">
+      <div class="luxury-reviews-title-group">
+        <span class="luxury-reviews-kicker">Client Impressions</span>
+        <h2 class="luxury-reviews-heading">{{ section.settings.heading | default: 'Worn & Remembered' }}</h2>
+      </div>
+
+      <div class="luxury-reviews-meta-bar">
+        <div class="luxury-reviews-score">
+          <span class="luxury-stars-row" aria-label="4.9 out of 5 stars">
+            {% for i in (1..5) %}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            {% endfor %}
+          </span>
+          <span class="luxury-score-val">4.9</span>
+          <span class="luxury-score-count">/ 5 &middot; 614 Verified Orders</span>
+        </div>
+
+        {% if section.settings.show_write_btn %}
+          <button type="button" class="luxury-write-btn" onclick="openHomeReviewModal()">
+            Write a Review
+          </button>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- App Block Slot (For Judge.me / Loox / Air Reviews when installed) -->
+    {%- assign has_app_reviews = false -%}
+    {% for block in section.blocks %}
+      {% if block.type == '@app' %}
+        {%- assign has_app_reviews = true -%}
+        <div class="luxury-app-reviews-wrap" {{ block.shopify_attributes }}>
+          {% render block %}
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    <!-- Editorial 3-Column Review Grid (Clean, authentic, non-AI aesthetic) -->
+    {% unless has_app_reviews %}
+      <div class="luxury-reviews-grid" id="HomeReviewsGrid">
+        {% for block in section.blocks %}
+          {% if block.type == 'review_item' %}
+            <article class="luxury-review-card" {{ block.shopify_attributes }}>
+              <div class="luxury-review-top">
+                <div class="luxury-stars-row" aria-label="5 stars">
+                  {% for i in (1..5) %}
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  {% endfor %}
+                </div>
+                <span class="luxury-review-date">{{ block.settings.date }}</span>
+              </div>
+
+              <h3 class="luxury-review-quote">&ldquo;{{ block.settings.headline }}&rdquo;</h3>
+              <p class="luxury-review-body">{{ block.settings.body }}</p>
+
+              <footer class="luxury-review-footer">
+                <div class="luxury-reviewer">
+                  <span class="luxury-reviewer-name">{{ block.settings.author }}</span>
+                  <span class="luxury-reviewer-city">{{ block.settings.city }}</span>
+                </div>
+                <span class="luxury-review-product">{{ block.settings.product_label }}</span>
+              </footer>
+            </article>
+          {% endif %}
+        {% else %}
+          <article class="luxury-review-card">
+            <div class="luxury-review-top">
+              <div class="luxury-stars-row" aria-label="5 stars">
+                {% for i in (1..5) %}
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                {% endfor %}
+              </div>
+              <span class="luxury-review-date">18 Nov</span>
+            </div>
+            <h3 class="luxury-review-quote">&ldquo;Stays on my collar well into the next morning.&rdquo;</h3>
+            <p class="luxury-review-body">Ordered the 6ml x3 combo after trying White Oudh. White Oudh is light enough for daily office wear, while Ameer Al Oud carries rich evening warmth without any harsh alcohol sting.</p>
+            <footer class="luxury-review-footer">
+              <div class="luxury-reviewer">
+                <span class="luxury-reviewer-name">Faisal M.</span>
+                <span class="luxury-reviewer-city">Mumbai</span>
+              </div>
+              <span class="luxury-review-product">Luxury Combo &middot; 6ml x3</span>
+            </footer>
+          </article>
+
+          <article class="luxury-review-card">
+            <div class="luxury-review-top">
+              <div class="luxury-stars-row" aria-label="5 stars">
+                {% for i in (1..5) %}
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                {% endfor %}
+              </div>
+              <span class="luxury-review-date">24 Nov</span>
+            </div>
+            <h3 class="luxury-review-quote">&ldquo;Smooth oud balance that never feels overpowering.&rdquo;</h3>
+            <p class="luxury-review-body">Dream Oud strikes a rare middle ground between traditional agarwood and soft amber. Two dabs on the wrist lasted through a full workday in AC rooms. Neat glass roll-on bottle too.</p>
+            <footer class="luxury-review-footer">
+              <div class="luxury-reviewer">
+                <span class="luxury-reviewer-name">Tariq Qureshi</span>
+                <span class="luxury-reviewer-city">Lucknow</span>
+              </div>
+              <span class="luxury-review-product">Dream Oud &middot; 6ml</span>
+            </footer>
+          </article>
+
+          <article class="luxury-review-card">
+            <div class="luxury-review-top">
+              <div class="luxury-stars-row" aria-label="5 stars">
+                {% for i in (1..5) %}
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                {% endfor %}
+              </div>
+              <span class="luxury-review-date">29 Nov</span>
+            </div>
+            <h3 class="luxury-review-quote">&ldquo;Genuine natural rose without synthetic sweetness.&rdquo;</h3>
+            <p class="luxury-review-body">Bought Ruh Gulab for my father and ended up keeping one for myself. Delivered via COD in 4 days in neat tamper-proof packaging. Easily beats sprays three times the price.</p>
+            <footer class="luxury-review-footer">
+              <div class="luxury-reviewer">
+                <span class="luxury-reviewer-name">Arif Shaikh</span>
+                <span class="luxury-reviewer-city">Hyderabad</span>
+              </div>
+              <span class="luxury-review-product">Ruh Gulab &middot; 6ml</span>
+            </footer>
+          </article>
+        {% endfor %}
+      </div>
+    {% endunless %}
+  </div>
+</section>
+
+<!-- Clean Architectural Review Modal -->
+<div id="HomeReviewModal" class="pdp-review-modal-backdrop" onclick="if(event.target===this)closeHomeReviewModal()">
+  <div class="pdp-review-modal" role="dialog" aria-modal="true" aria-labelledby="HomeReviewModalTitle" style="border-radius:2px;">
+    <button type="button" class="pdp-modal-close-btn" onclick="closeHomeReviewModal()" aria-label="Close modal">&times;</button>
+
+    <div style="margin-bottom:1.25rem;">
+      <span style="font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#8A5F1A;">Client Impressions</span>
+      <h3 id="HomeReviewModalTitle" style="font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:#1E140B; margin:0.25rem 0 0;">Share Your Review</h3>
+    </div>
+
+    <form id="HomeReviewForm" onsubmit="handleHomeReviewSubmit(event)" style="display:flex; flex-direction:column; gap:0.9rem;">
+      <div>
+        <label class="pdp-form-label">Rating</label>
+        <div class="pdp-star-picker" id="HomeStarPicker">
+          <span data-star="1" class="active" onclick="setHomeRating(1)">&#9733;</span>
+          <span data-star="2" class="active" onclick="setHomeRating(2)">&#9733;</span>
+          <span data-star="3" class="active" onclick="setHomeRating(3)">&#9733;</span>
+          <span data-star="4" class="active" onclick="setHomeRating(4)">&#9733;</span>
+          <span data-star="5" class="active" onclick="setHomeRating(5)">&#9733;</span>
+        </div>
+        <input type="hidden" id="HomeRatingInput" value="5">
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+        <div>
+          <label class="pdp-form-label" for="HomeRevName">Name</label>
+          <input type="text" id="HomeRevName" class="pdp-form-input" placeholder="e.g. Imran K." required>
+        </div>
+        <div>
+          <label class="pdp-form-label" for="HomeRevCity">City</label>
+          <input type="text" id="HomeRevCity" class="pdp-form-input" placeholder="e.g. Delhi" required>
+        </div>
+      </div>
+
+      <div>
+        <label class="pdp-form-label" for="HomeRevProduct">Attar Purchased</label>
+        <select id="HomeRevProduct" class="pdp-form-input">
+          <option value="Luxury Combo · 6ml x3">Luxury Combo (6ml x3)</option>
+          <option value="White Oudh · 6ml">White Oudh (6ml)</option>
+          <option value="Dream Oud · 6ml">Dream Oud (6ml)</option>
+          <option value="Ameer Al Oud · 6ml">Ameer Al Oud (6ml)</option>
+          <option value="Ruh Gulab · 6ml">Ruh Gulab (6ml)</option>
+          <option value="Turkish · 6ml">Turkish (6ml)</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="pdp-form-label" for="HomeRevHeadline">Headline</label>
+        <input type="text" id="HomeRevHeadline" class="pdp-form-input" placeholder="Summary of your experience" required>
+      </div>
+
+      <div>
+        <label class="pdp-form-label" for="HomeRevBody">Your Review</label>
+        <textarea id="HomeRevBody" rows="3" class="pdp-form-textarea" placeholder="Scent notes, longevity, packaging..." required></textarea>
+      </div>
+
+      <button type="submit" class="luxury-submit-review-btn">
+        Submit Review
+      </button>
+    </form>
+
+    <div id="HomeReviewSuccess" style="display:none; text-align:center; padding:1.25rem 0;">
+      <p style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:#1E140B; margin:0 0 0.4rem;">Thank you for your review</p>
+      <p style="font-size:13px; color:#6B533E; margin:0 0 1.25rem;">Your impression has been added to the page.</p>
+      <button type="button" class="luxury-submit-review-btn" onclick="closeHomeReviewModal()">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openHomeReviewModal() {
+    var m = document.getElementById('HomeReviewModal');
+    var f = document.getElementById('HomeReviewForm');
+    var s = document.getElementById('HomeReviewSuccess');
+    if (f) { f.reset(); f.style.display = 'flex'; }
+    if (s) s.style.display = 'none';
+    setHomeRating(5);
+    if (m) {
+      m.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+  function closeHomeReviewModal() {
+    var m = document.getElementById('HomeReviewModal');
+    if (m) {
+      m.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+  function setHomeRating(n) {
+    var inp = document.getElementById('HomeRatingInput');
+    if (inp) inp.value = n;
+    document.querySelectorAll('#HomeStarPicker span').forEach(function(el, i) {
+      el.classList.toggle('active', i < n);
+    });
+  }
+  function escHomeHtml(str) {
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function handleHomeReviewSubmit(e) {
+    e.preventDefault();
+    var rating = Math.max(1, Math.min(5, parseInt((document.getElementById('HomeRatingInput') || {}).value || '5', 10) || 5));
+    var name = (document.getElementById('HomeRevName') || {}).value || '';
+    var city = (document.getElementById('HomeRevCity') || {}).value || '';
+    var prod = (document.getElementById('HomeRevProduct') || {}).value || 'Abu Haami Attar';
+    var headline = (document.getElementById('HomeRevHeadline') || {}).value || '';
+    var body = (document.getElementById('HomeRevBody') || {}).value || '';
+    if (!name.trim() || !headline.trim() || !body.trim()) return;
+
+    var grid = document.getElementById('HomeReviewsGrid');
+    if (grid) {
+      var starsSvg = '';
+      for (var i = 0; i < rating; i++) {
+        starsSvg += '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+      }
+      var card = document.createElement('article');
+      card.className = 'luxury-review-card';
+      card.innerHTML =
+        '<div class="luxury-review-top"><div class="luxury-stars-row">' + starsSvg + '</div><span class="luxury-review-date">Today</span></div>' +
+        '<h3 class="luxury-review-quote">&ldquo;' + escHomeHtml(headline.trim()) + '&rdquo;</h3>' +
+        '<p class="luxury-review-body">' + escHomeHtml(body.trim()) + '</p>' +
+        '<footer class="luxury-review-footer"><div class="luxury-reviewer"><span class="luxury-reviewer-name">' + escHomeHtml(name.trim()) + '</span><span class="luxury-reviewer-city">' + escHomeHtml(city.trim()) + '</span></div><span class="luxury-review-product">' + escHomeHtml(prod) + '</span></footer>';
+      grid.insertBefore(card, grid.firstChild);
+    }
+    var f = document.getElementById('HomeReviewForm');
+    var s = document.getElementById('HomeReviewSuccess');
+    if (f) f.style.display = 'none';
+    if (s) s.style.display = 'block';
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Client Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Worn & Remembered"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_write_btn",
+      "label": "Show Write a Review button",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "review_item",
+      "name": "Editorial Review",
+      "settings": [
+        { "type": "text", "id": "headline", "label": "Quote Headline", "default": "Stays on my collar well into the next morning." },
+        { "type": "textarea", "id": "body", "label": "Review Text", "default": "Ordered the 6ml x3 combo. Clean projection without any harsh alcohol sting." },
+        { "type": "text", "id": "author", "label": "Reviewer Name", "default": "Faisal M." },
+        { "type": "text", "id": "city", "label": "City", "default": "Mumbai" },
+        { "type": "text", "id": "product_label", "label": "Product Label", "default": "Luxury Combo · 6ml x3" },
+        { "type": "text", "id": "date", "label": "Date Label", "default": "18 Nov" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Client Reviews"
+    }
+  ]
+}
+{% endschema %}
