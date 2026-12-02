@@ -280,6 +280,9 @@ async function fetchCartAndRender() {
     const subtotalEl = document.getElementById('CartDrawerSubtotal');
     const emptyStateEl = document.getElementById('CartDrawerEmpty');
     const footerEl = document.getElementById('CartDrawerFooter');
+    const shippingBarEl = document.getElementById('CartShippingBar');
+    const shippingTextEl = document.getElementById('CartShippingText');
+    const shippingFillEl = document.getElementById('CartShippingFill');
 
     if (!itemsContainer) return;
 
@@ -287,11 +290,28 @@ async function fetchCartAndRender() {
       itemsContainer.innerHTML = '';
       if (emptyStateEl) emptyStateEl.style.display = 'block';
       if (footerEl) footerEl.style.display = 'none';
+      if (shippingBarEl) shippingBarEl.style.display = 'none';
       return;
     }
 
     if (emptyStateEl) emptyStateEl.style.display = 'none';
     if (footerEl) footerEl.style.display = 'block';
+
+    // Update Live Free Shipping Milestone Progress Bar (₹999 threshold = 99900 cents)
+    if (shippingBarEl && shippingTextEl && shippingFillEl) {
+      const thresholdCents = 99900;
+      const pct = Math.min(100, Math.round((cart.total_price / thresholdCents) * 100));
+      const remaining = Math.max(0, thresholdCents - cart.total_price);
+      shippingBarEl.style.display = 'block';
+      shippingFillEl.style.width = pct + '%';
+      if (remaining === 0) {
+        shippingTextEl.innerHTML = '<strong>Unlocked:</strong> Free Insured Shipping across India';
+        shippingBarEl.classList.add('unlocked');
+      } else {
+        shippingTextEl.innerHTML = `Add <strong>${formatMoney(remaining)}</strong> more for <strong>Free Insured Shipping</strong>`;
+        shippingBarEl.classList.remove('unlocked');
+      }
+    }
 
     if (subtotalEl) {
       subtotalEl.innerText = formatMoney(cart.total_price);

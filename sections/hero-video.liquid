@@ -56,34 +56,34 @@
     {% endif %}
   </div>
 
-  <!-- 2. Calm Architectural Espresso Ticker Ribbon -->
+  <!-- 2. Royal Gold Moving Ticker Ribbon -->
   {% if section.settings.show_ticker %}
-    <div class="hero-espresso-ribbon" role="region" aria-label="Key Benefits">
-      <div class="animate-marquee-scroll hero-espresso-track">
+    <div class="announcement-bar hero-attached-ticker" role="region" aria-label="Key Benefits">
+      <div class="animate-marquee-scroll hero-gold-track">
         <!-- Loop 1 -->
         {% for block in section.blocks %}
-          <div class="hero-ribbon-item" {{ block.shopify_attributes }}>
-            <span class="hero-ribbon-dot" aria-hidden="true"></span>
+          <div class="announcement-item" {{ block.shopify_attributes }}>
+            <span class="hero-ticker-dot" aria-hidden="true"></span>
             <span>{{ block.settings.text }}</span>
           </div>
         {% else %}
-          <div class="hero-ribbon-item"><span class="hero-ribbon-dot" aria-hidden="true"></span><span>Free Insured Shipping on Orders ₹999+</span></div>
-          <div class="hero-ribbon-item"><span class="hero-ribbon-dot" aria-hidden="true"></span><span>100% Pure Non-Alcoholic Attar Oil</span></div>
-          <div class="hero-ribbon-item"><span class="hero-ribbon-dot" aria-hidden="true"></span><span>12–18+ Hours Longevity</span></div>
-          <div class="hero-ribbon-item"><span class="hero-ribbon-dot" aria-hidden="true"></span><span>Cash on Delivery Available</span></div>
+          <div class="announcement-item"><span class="hero-ticker-dot" aria-hidden="true"></span><span>Free Insured Shipping Across India on Orders ₹999+</span></div>
+          <div class="announcement-item"><span class="hero-ticker-dot" aria-hidden="true"></span><span>100% Pure Non-Alcoholic Artisanal Attar</span></div>
+          <div class="announcement-item"><span class="hero-ticker-dot" aria-hidden="true"></span><span>12–18+ Hours Royal Longevity</span></div>
+          <div class="announcement-item"><span class="hero-ticker-dot" aria-hidden="true"></span><span>Cash on Delivery Available</span></div>
         {% endfor %}
 
         <!-- Loop 2 -->
         {% for block in section.blocks %}
-          <div class="hero-ribbon-item" aria-hidden="true">
-            <span class="hero-ribbon-dot"></span>
+          <div class="announcement-item" aria-hidden="true">
+            <span class="hero-ticker-dot"></span>
             <span>{{ block.settings.text }}</span>
           </div>
         {% else %}
-          <div class="hero-ribbon-item" aria-hidden="true"><span class="hero-ribbon-dot"></span><span>Free Insured Shipping on Orders ₹999+</span></div>
-          <div class="hero-ribbon-item" aria-hidden="true"><span class="hero-ribbon-dot"></span><span>100% Pure Non-Alcoholic Attar Oil</span></div>
-          <div class="hero-ribbon-item" aria-hidden="true"><span class="hero-ribbon-dot"></span><span>12–18+ Hours Longevity</span></div>
-          <div class="hero-ribbon-item" aria-hidden="true"><span class="hero-ribbon-dot"></span><span>Cash on Delivery Available</span></div>
+          <div class="announcement-item" aria-hidden="true"><span class="hero-ticker-dot"></span><span>Free Insured Shipping Across India on Orders ₹999+</span></div>
+          <div class="announcement-item" aria-hidden="true"><span class="hero-ticker-dot"></span><span>100% Pure Non-Alcoholic Artisanal Attar</span></div>
+          <div class="announcement-item" aria-hidden="true"><span class="hero-ticker-dot"></span><span>12–18+ Hours Royal Longevity</span></div>
+          <div class="announcement-item" aria-hidden="true"><span class="hero-ticker-dot"></span><span>Cash on Delivery Available</span></div>
         {% endfor %}
       </div>
     </div>

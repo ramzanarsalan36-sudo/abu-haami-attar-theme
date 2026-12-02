@@ -1,5 +1,5 @@
 {% comment %}
-  Abu Haami Product Card Snippet — Editorial Parfumerie Standard
+  Abu Haami Product Card Snippet — Royal Luxury Parfumerie Standard
   Accepts:
   - product: {Object} Product Liquid object
 {% endcomment %}
@@ -30,20 +30,24 @@
     {% endif %}
   </div>
 
-  <!-- 2. Editorial Product Information -->
+  <!-- 2. Centered Luxury Product Information -->
   <div class="product-card-body">
     <div class="product-card-top">
-      <!-- Rating & Volume Meta Row -->
-      <div class="product-card-meta">
-        <span class="product-card-category">Pure Attar &middot; {{ card_volume_label }}</span>
-        <span class="product-card-rating" aria-label="Rated 4.9 out of 5">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span class="rating-num">4.9</span>
-          <span class="rating-count">(614)</span>
+      <!-- 5 Crisp SVG Stars + Rating -->
+      <div class="product-card-rating" aria-label="Rated 4.9 out of 5 from 614 reviews">
+        <span class="product-card-stars" aria-hidden="true">
+          {% for i in (1..5) %}
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          {% endfor %}
         </span>
+        <span class="rating-num">4.9</span>
+        <span class="rating-count">(614)</span>
       </div>
 
-      <!-- Crisp Editorial Serif Title -->
+      <!-- Single-Line Volume & Purity Label -->
+      <p class="product-card-category">Pure Attar &middot; {{ card_volume_label }}</p>
+
+      <!-- Balanced 2-Line Editorial Serif Title -->
       <h3 class="product-card-title">
         {{ product.title }}
       </h3>
@@ -60,11 +64,11 @@
         {% endif %}
       </div>
 
-      <!-- Clean Architectural CTA Button -->
+      <!-- Royal Gold CTA Button -->
       <div class="product-card-action">
         <span class="product-card-btn">
-          <span>Shop Now</span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          <span>Buy Now</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </span>
       </div>
     </div>
