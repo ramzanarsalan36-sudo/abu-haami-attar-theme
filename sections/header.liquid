@@ -31,14 +31,22 @@
         {% endfor %}
       </nav>
 
-      <!-- 3. Right Icons: Search, Cart Badge, Menu Button -->
+      <!-- 3. Right Icons: Search, Account (KwikPass), Cart Badge, Menu Button -->
       <div class="header-actions">
         <!-- Search Trigger -->
         <button type="button" data-action="open-search" class="icon-button" aria-label="Search">
-          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg width="21" height="21" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </button>
+
+        <!-- Account / KwikPass OTP Login Trigger -->
+        <a href="{{ routes.account_login_url }}" id="HeaderAccountBtn" class="icon-button kp-login-trigger" aria-label="Account Login">
+          <svg width="21" height="21" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </a>
 
         <!-- Cart Trigger -->
         <button type="button" data-action="open-cart" class="icon-button" style="position:relative;" aria-label="Shopping Cart">

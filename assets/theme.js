@@ -8,7 +8,20 @@ document.addEventListener('DOMContentLoaded', () => {
   initCartActions();
   initProductGallery();
   initVariantSelection();
+  initKwikPassTrigger();
 });
+
+function initKwikPassTrigger() {
+  const loginTriggers = document.querySelectorAll('.kp-login-trigger');
+  loginTriggers.forEach(el => {
+    el.addEventListener('click', (e) => {
+      if (window.KP_LOGIN_SDK_INSTANCE && typeof window.KP_LOGIN_SDK_INSTANCE.handleKpLogin === 'function') {
+        e.preventDefault();
+        window.KP_LOGIN_SDK_INSTANCE.handleKpLogin();
+      }
+    });
+  });
+}
 
 // Reset button states when returning via browser Back button (bfcache)
 window.addEventListener('pageshow', () => {
