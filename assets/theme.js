@@ -183,6 +183,7 @@ function initCartActions() {
 
         if (res.ok) {
           await fetchCartAndRender();
+          notifyCartUpdated();
           if (typeof window.openAbuHaamiCart === 'function') {
             window.openAbuHaamiCart();
           }
@@ -223,6 +224,7 @@ function initCartActions() {
         });
         if (res.ok) {
           await fetchCartAndRender();
+          notifyCartUpdated();
           if (typeof window.openAbuHaamiCart === 'function') {
             window.openAbuHaamiCart();
           }
@@ -262,7 +264,14 @@ function initCartActions() {
         });
 
         if (res.ok) {
-          window.location.href = '/checkout';
+          await fetchCartAndRender();
+          notifyCartUpdated();
+          triggerGoKwikOrCheckout();
+          setTimeout(() => {
+            btn.innerHTML = btn.dataset.originalHtml;
+            btn.style.opacity = '';
+            btn.disabled = false;
+          }, 2500);
         } else {
           const err = await res.json().catch(() => ({}));
           alert(err.description || err.message || 'This item could not be added for checkout.');
@@ -275,6 +284,42 @@ function initCartActions() {
       }
     });
   });
+}
+
+function notifyCartUpdated() {
+  document.dispatchEvent(new CustomEvent('cart:updated'));
+  document.dispatchEvent(new CustomEvent('cart:refresh'));
+}
+
+function triggerGoKwikOrCheckout() {
+  // 1. Prefer GoKwik global SDK trigger if exposed
+  if (window.goKwik && typeof window.goKwik.triggerCheckout === 'function') {
+    window.goKwik.triggerCheckout();
+    return;
+  }
+  if (window.gokwikSdk && typeof window.gokwikSdk.initCheckout === 'function') {
+    window.gokwikSdk.initCheckout();
+    return;
+  }
+
+  // 2. Prefer GoKwik-injected checkout button inside Cart Drawer Footer or page
+  const injectedGokwikBtn = document.querySelector(
+    '#CartDrawerFooter [id*="gokwik"], #CartDrawerFooter [class*="gkc"], #CartDrawerFooter .gokwik-checkout:not(#CartDrawerCheckoutBtn), #ProductForm [id*="gokwik"], #ProductForm [class*="gkc"]'
+  );
+  if (injectedGokwikBtn) {
+    injectedGokwikBtn.click();
+    return;
+  }
+
+  // 3. Trigger Cart Drawer's standard button[name="checkout"].gokwik-checkout
+  // (Opens GoKwik if bound, otherwise submits POST /cart -> Shopify /checkout)
+  const cartCheckoutBtn = document.getElementById('CartDrawerCheckoutBtn');
+  if (cartCheckoutBtn) {
+    cartCheckoutBtn.click();
+    return;
+  }
+
+  window.location.href = '/checkout';
 }
 
 // Fetch and render items in Cart Drawer
@@ -410,6 +455,7 @@ window.addUpsellToCart = async function(variantId, btnEl) {
     });
     if (res.ok) {
       await fetchCartAndRender();
+      notifyCartUpdated();
     } else {
       const err = await res.json().catch(() => ({}));
       alert(err.description || 'Could not add product.');
