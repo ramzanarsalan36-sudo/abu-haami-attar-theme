@@ -252,8 +252,8 @@ function initCartActions() {
       if (!btn.dataset.originalHtml) {
         btn.dataset.originalHtml = btn.innerHTML;
       }
-      btn.innerHTML = '<span>Proceeding...</span>';
-      btn.style.opacity = '0.75';
+      btn.innerHTML = '<span>Opening Checkout...</span>';
+      btn.style.opacity = '0.85';
       btn.disabled = true;
 
       try {
@@ -264,9 +264,9 @@ function initCartActions() {
         });
 
         if (res.ok) {
-          await fetchCartAndRender();
           notifyCartUpdated();
           triggerGoKwikOrCheckout();
+          fetchCartAndRender();
           setTimeout(() => {
             btn.innerHTML = btn.dataset.originalHtml;
             btn.style.opacity = '';
